@@ -590,6 +590,7 @@ function buildGlobe(){
    .ringLat('lat').ringLng('lng').ringColor(()=>t=>`rgba(255,138,61,${1-t})`).ringMaxRadius(5).ringPropagationSpeed(2.5).ringRepeatPeriod(1400)
    .htmlLat('lat').htmlLng('lng').htmlAltitude(0.01).htmlElement(d=>{const b=document.createElement('button');b.className='tlab';b.style.borderColor=d.color;b.innerHTML=`<span class="c">${esc(d.city)} </span>${esc(d.t)}`;b.setAttribute('aria-label',d.title);b.onclick=e=>{e.stopPropagation();select(d)};return b});
   globe.pointOfView(DEFAULT_POV,0);
+  {const im=new Image();im.crossOrigin='anonymous';im.onerror=()=>{try{globe.globeImageUrl(null);globe.globeMaterial().color.set('#1d5a78')}catch(e){}};im.src=EARTH}
   const c=globe.controls();c.autoRotate=store.get('rot',true);c.autoRotateSpeed=0.45;
   $('#zRot').setAttribute('aria-pressed',c.autoRotate);
   sizeGlobe();
