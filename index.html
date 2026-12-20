@@ -796,9 +796,11 @@ async function wikiSearch(q){
   out.innerHTML='<div class="card" style="margin-top:14px"><p class="mute" style="margin:0">Ищу в Википедии…</p></div>';
   const api=(lang,qq)=>`https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(qq)}&srlimit=7&format=json&origin=*`;
   try{
-    const kw=/ураган|тайфун|циклон|шторм|hurricane|typhoon|cyclone|storm/i.test(q)?q:q+' ураган OR тайфун OR циклон OR шторм';
-    let lang='ru',d=await getJSON(api('ru',kw));let r=(d.query&&d.query.search)||[];
-    if(!r.length){lang='en';d=await getJSON(api('en',/[a-z]/i.test(q)?q+' hurricane OR typhoon OR cyclone':q));r=(d.query&&d.query.search)||[]}
+    const SW=/ураган|тайфун|циклон|шторм|hurricane|typhoon|cyclone|storm/i,has=SW.test(q);
+    const multi=async(lang,qs)=>{const res=await Promise.all(qs.map(x=>getJSON(api(lang,x)).then(d=>(d.query&&d.query.search)||[]).catch(()=>[])));const seen=new Set(),out=[];res.flat().forEach(x=>{if(!seen.has(x.title)){seen.add(x.title);out.push(x)}});
+      return out.filter(x=>SW.test(x.title+' '+x.snippet)).sort((a,b)=>SW.test(b.title)-SW.test(a.title)).slice(0,8)};
+    let lang='ru',r=await multi('ru',has?[q]:[q+' тайфун',q+' ураган',q+' циклон']);
+    if(!r.length&&/[a-z]/i.test(q)){lang='en';r=await multi('en',has?[q]:[q+' hurricane',q+' typhoon',q+' cyclone'])}
     if(!r.length){out.innerHTML='<div class="card" style="margin-top:14px"><p style="margin:0">Ничего не нашлось. Попробуй написать имя по-другому или по-английски: «Matthew», «Haishen».</p></div>';return}
     out.innerHTML=`<div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><p class="lbl" style="margin:0">Нашлось в Википедии — выбери:</p><button class="btn" id="wClose" style="min-height:40px">Закрыть</button></div><div class="wres">${r.map((x,i)=>`<button class="btn" data-w="${i}">${esc(x.title)}</button>`).join('')}</div><div id="wCard"></div></div>`;
     $('#wClose').onclick=()=>out.innerHTML='';
@@ -809,7 +811,7 @@ async function wikiOpen(lang,title){
   const box=$('#wCard');box.innerHTML='<p class="mute">Загружаю статью…</p>';
   try{
     const d=await getJSON(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`);
-    const img=d.thumbnail&&d.thumbnail.source.replace(/\/\d+px-/,'/640px-');const url=d.content_urls&&d.content_urls.desktop.page;const co=d.coordinates;
+    const img=d.thumbnail&&d.thumbnail.source.replace(/\/\d+px-/,'/500px-');const url=d.content_urls&&d.content_urls.desktop.page;const co=d.coordinates;
     box.innerHTML=`<div class="wcard">${img?`<img src="${esc(img)}" alt="${esc(d.title)}" onerror="this.remove()">`:''}<div><h3 style="font-size:22px;margin-bottom:6px">${esc(d.title)}</h3>${d.description?`<p class="lbl">${esc(d.description)}</p>`:''}<p style="margin:0">${esc(d.extract||'')}</p>
      <div class="row" style="margin-top:12px">${co?'<button class="btn pri" id="wFly">На глобусе</button>':''}<a class="btn" href="${esc(url||'#')}" target="_blank" rel="noopener">Читать в Википедии</a><button class="btn" id="wDiary">В дневник</button></div>
      ${co?'':'<p class="mute" style="font-size:14px;margin:10px 0 0">У этой статьи нет координат, поэтому точку на глобусе не поставить.</p>'}</div></div>`;
@@ -858,7 +860,7 @@ function cardHtml(s){
 /* фото из Википедии */
 const photoCache={};
 async function wikiThumb(titles){for(const t of titles){if(photoCache[t]!==undefined){if(photoCache[t])return photoCache[t];continue}
-  try{const d=await getJSON('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t),9000);const src=d.type!=='disambiguation'&&(d.originalimage||d.thumbnail);photoCache[t]=src?{src:(d.thumbnail&&d.thumbnail.source||src.source).replace(/\/\d+px-/,'/800px-'),full:src.source,url:d.content_urls&&d.content_urls.desktop.page}:null;if(photoCache[t])return photoCache[t]}catch(e){photoCache[t]=null}}return null}
+  try{const d=await getJSON('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t),9000);const src=d.type!=='disambiguation'&&(d.originalimage||d.thumbnail);photoCache[t]=src?{src:(d.thumbnail&&d.thumbnail.source||src.source).replace(/\/\d+px-/,'/960px-'),full:(d.thumbnail||src).source,url:d.content_urls&&d.content_urls.desktop.page}:null;if(photoCache[t])return photoCache[t]}catch(e){photoCache[t]=null}}return null}
 async function showPhoto(card,s){const f=card.querySelector('[data-box=photo]');if(!f||f.dataset.done)return;f.dataset.done=1;
   const p=await wikiThumb(s.wiki);if(!p){f.innerHTML='<figcaption style="position:static;background:none;padding:14px">Снимок не загрузился. Нужен интернет.</figcaption>';return}
   f.innerHTML=`<img src="${esc(p.src)}" alt="Снимок: ${esc(s.type)} ${esc(s.name)}" loading="lazy" onerror="this.src='${esc(p.full)}';this.onerror=null"><figcaption>Снимок из Википедии${p.url?` · <a href="${esc(p.url)}" target="_blank" rel="noopener" style="color:#e2f6f1">источник</a>`:''}</figcaption>`}
