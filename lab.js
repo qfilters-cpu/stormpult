@@ -1,4 +1,4 @@
-/* Лаборатория стихий: 3D-ураган, 3D-вулкан, 3D-землетрясение, пожар, наводнение, град */
+/* Лаборатория стихий: ураган, вулкан, землетрясение, торнадо (3D), пожар, наводнение, град, цунами, сияние, молния */
 (function(){
 'use strict';
 const $=s=>document.querySelector(s);
@@ -9,7 +9,10 @@ function loadScript(src){return new Promise((res,rej)=>{const s=document.createE
 
 /* ---------- стили и разметка ---------- */
 const css=`
-.labtabs{margin:14px 0}
+.labtabs{margin:14px 0;display:grid!important;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.labtabs .lt{flex-direction:column;gap:6px;aspect-ratio:1/1;min-height:0;padding:6px;font-size:13px;font-weight:600}
+.labtabs .lt svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:900px){.labtabs{grid-template-columns:repeat(10,minmax(0,1fr))}}
 .labgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
 @media(max-width:960px){.labgrid{grid-template-columns:minmax(0,1fr)}}
 .labstage{position:relative;height:min(70vh,600px);min-height:380px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 35%,#103644 0,#041015 75%);touch-action:none}
@@ -39,13 +42,28 @@ if(!sec)return;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
 const TOPICS=[
- {id:'hurricane',t:'Ураган в 3D',d3:true,layer:'storm'},
- {id:'volcano',t:'Вулкан в 3D',d3:true,layer:'volcano'},
- {id:'quake',t:'Землетрясение в 3D',d3:true,layer:'quake'},
+ {id:'hurricane',t:'Ураган',d3:true,layer:'storm'},
+ {id:'volcano',t:'Вулкан',d3:true,layer:'volcano'},
+ {id:'quake',t:'Землетрясение',d3:true,layer:'quake'},
  {id:'fire',t:'Пожар',layer:'fire'},
  {id:'flood',t:'Наводнение',layer:'flood'},
- {id:'hail',t:'Гроза и град',layer:null}
+ {id:'hail',t:'Гроза и град',layer:null},
+ {id:'tornado',t:'Торнадо',d3:true,layer:'storm'},
+ {id:'tsunami',t:'Цунами',layer:'quake'},
+ {id:'aurora',t:'Сияние',layer:null,find:'aurora'},
+ {id:'lightning',t:'Молния',layer:null}
 ];
+const LIC={
+ hurricane:'<circle cx="12" cy="12" r="2"/><path d="M12 4a8 8 0 0 1 8 8M12 20a8 8 0 0 1-8-8M17 5.5A9 9 0 0 0 6 4M7 18.5A9 9 0 0 0 18 20"/>',
+ volcano:'<path d="M3 20h18L15 9h-6Z"/><path d="M9 9l1.5-2h3L15 9M11 5c0-1.5 1-2 2-2M13 4c1 0 2 .5 2 1.5"/>',
+ quake:'<path d="M2 12h3l2-5 3 10 3-12 3 9 2-2h4"/>',
+ fire:'<path d="M12 21c-4 0-6-3-6-6 0-4 4-6 4-10 3 2 4 4 4 6 1-1 2-2 2-3 2 2 2 5 2 7 0 3-2 6-6 6Z"/>',
+ flood:'<path d="M3 15c2 0 2-1.5 4.5-1.5S10 15 12 15s2.5-1.5 4.5-1.5S19 15 21 15M3 19c2 0 2-1.5 4.5-1.5S10 19 12 19s2.5-1.5 4.5-1.5S19 19 21 19"/><path d="M8 11V6l4-3 4 3v5"/>',
+ hail:'<path d="M7 14a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 7a3.5 3.5 0 0 1 0 7Z"/><circle cx="8" cy="18" r="1.3"/><circle cx="12" cy="20" r="1.3"/><circle cx="16" cy="18" r="1.3"/>',
+ tornado:'<path d="M3 4h18M5 8h14M7 12h9M9 16h5M11 20h2"/>',
+ tsunami:'<path d="M2 18c3 0 4-2 6-2s3 2 6 2 5-2 8-2"/><path d="M3 13c0-5 4-8 9-8 2 0 4 .5 5 2-3-1-6 0-6 3 0 2 2 3 4 3"/>',
+ aurora:'<path d="M3 20c2-6 4-12 6-14M8 20c1-5 3-10 6-13M13 20c1-4 3-8 7-11"/><path d="M2 21h20"/>',
+ lightning:'<path d="M13 2 5 13h6l-1 9 8-12h-6Z"/>'};
 const INFO={
  hurricane:{title:'Как устроен ураган',
   intro:'Ураган — огромный тепловой насос. Внизу тёплый влажный воздух со всего океана стекается к центру, в стене глаза взлетает на 15 км, а наверху растекается обратно. Включи «Разрез», чтобы заглянуть внутрь.',
@@ -67,6 +85,22 @@ const INFO={
   intro:'Река переполняется, когда воды приходит больше, чем русло успевает унести. Выбери сценарий и посмотри, что станет с домами в пойме и на холме. Переключи «Лес» и «Город»: от этого зависит, сколько воды впитается.',
   steps:['Вода приходит с дождём, тающим снегом или с моря.','Часть впитывается в почву. Лес работает как губка, асфальт не впитывает почти ничего.','Остальное стекает в реку, и уровень поднимается.','Когда вода выходит из русла, она заливает пойму — низкую ровную долину вдоль реки.','Дома на возвышенности остаются сухими, поэтому строиться в пойме опасно.'],
   facts:['Всего 15 см быстро текущей воды могут сбить с ног взрослого, а 60 см — унести машину. Никогда не заходи в поток.','Весеннее половодье от таяния снега — обычное дело для рек России: уровень может подняться на несколько метров.','Ливневый паводок опаснее: вода поднимается за минуты и часы, а не за дни.','Штормовой нагон при урагане — это тоже наводнение, только вода приходит с моря.']},
+ tornado:{title:'Как рождается торнадо',
+  intro:'Торнадо — самый быстрый ветер на Земле, но маленький: воронка обычно шириной от десятков до сотен метров. Он опускается из особого грозового облака — суперячейки, которое само медленно вращается.',
+  steps:['Тёплый влажный воздух у земли и холодный сухой наверху — атмосфера становится неустойчивой, как пружина.','Ветер внизу и на высоте дует с разной скоростью и в разные стороны, и воздух закручивается горизонтальным валом.','Мощный восходящий поток грозы поднимает этот вал и ставит вертикально — облако начинает вращаться. Это мезоциклон.','Вращение сжимается и ускоряется, как фигуристка, прижавшая руки, и из облака опускается воронка.','Когда воронка касается земли, это уже торнадо. Он поднимает облако обломков и пыли.'],
+  facts:['Силу торнадо оценивают по шкале Фудзиты (EF0–EF5) — по разрушениям, потому что приборы редко переживают встречу с воронкой.','Больше всего торнадо в США, на Великих равнинах. Это место называют «Аллеей торнадо».','Торнадо бывают и в России: в 1984 году под Ивановом прошли сильнейшие смерчи в истории страны.','Над водой торнадо называют смерчем. Летом их нередко видно у побережья Чёрного моря, в том числе у Сочи и Батуми.','Радар видит торнадо по «крючку» на краю грозы и по ветру, который в соседних точках дует в противоположные стороны.']},
+ tsunami:{title:'Как идёт цунами',
+  intro:'Цунами — волна, которая захватывает всю толщу океана от дна до поверхности. Её рождает землетрясение под водой, оползень или извержение. Посмотри, как она мчится через океан и вырастает у берега.',
+  steps:['Под дном океана плиты резко сдвигаются, и участок дна подскакивает на метры вверх.','Над ним поднимается вся вода — на поверхности появляется пологий холм шириной в сотню километров.','Холм расползается волнами. В открытом океане они бегут со скоростью около 700–800 км/ч, но высотой меньше метра.','У берега глубина падает, волна тормозит, задние части нагоняют передние — и она растёт в высоту.','Часто перед волной море отступает от берега. Это сигнал: нужно сразу уходить повыше.'],
+  facts:['Скорость цунами зависит только от глубины: на 4 км глубины — как у пассажирского самолёта.','Цунами 2004 года в Индийском океане за 7 часов дошло до Африки.','В 1952 году цунами разрушило город Северо-Курильск на Курилах. После этого в СССР создали службу предупреждения о цунами.','Цунами — это серия волн с промежутками в 10–60 минут. Первая часто не самая большая.','Японское слово «цунами» значит «волна в гавани»: рыбаки в море её не замечали, а на берегу находили разрушения.']},
+ aurora:{title:'Откуда берётся полярное сияние',
+  intro:'Солнце всё время выдувает поток заряженных частиц — солнечный ветер. Магнитное поле Земли ловит их и направляет к полюсам. Там они врезаются в воздух на высоте 100–300 км и заставляют его светиться.',
+  steps:['На Солнце происходит вспышка или выброс плазмы, и в сторону Земли летит облако частиц.','Через 1–3 дня оно долетает и раскачивает магнитное поле Земли — начинается магнитная буря.','Частицы скользят вдоль линий магнитного поля к полярным районам.','Они сталкиваются с атомами кислорода и азота, а те отдают энергию светом: зелёным и красным — кислород, синим и фиолетовым — азот.','Чем сильнее буря (индекс Kp), тем шире овал сияния и тем южнее его видно.'],
+  facts:['Индекс Kp от 0 до 9 показывает силу магнитной бури. При Kp 7–8 сияние бывает видно даже под Москвой.','В мае и октябре 2024 года сильные бури показали сияние в Москве и даже на юге России.','Зелёный цвет даёт кислород на высоте около 100–150 км, красный — кислород выше 200 км.','Камера телефона видит сияние ярче, чем глаз: попробуй снять северную часть неба при Kp от 6.','Сияние бывает и на других планетах: на Юпитере и Сатурне оно огромное.']},
+ lightning:{title:'Как работает молния',
+  intro:'В грозовом облаке ледяные крупинки и градинки трутся и сталкиваются, и облако заряжается, как гигантская батарейка: низ отрицательно, верх положительно. Когда напряжение становится слишком большим, проскакивает искра длиной в километры.',
+  steps:['Восходящие потоки поднимают капли и лёд. При столкновениях лёгкие кристаллики уносят вверх плюс, а тяжёлая крупа — минус вниз.','Между облаком и землёй накапливается напряжение в сотни миллионов вольт.','Из облака вниз ступеньками ползёт слабый «лидер», а навстречу ему с высоких предметов тянутся искры.','Когда они встречаются, по каналу проходит главный удар — ток в десятки тысяч ампер.','Воздух в канале за миг нагревается до 30 000 °C и взрывообразно расширяется. Этот хлопок мы слышим как гром.'],
+  facts:['Свет молнии приходит мгновенно, а звук идёт около 3 секунд на километр. Посчитай секунды и раздели на 3 — получишь расстояние в км.','Правило 30/30: если гром пришёл меньше чем через 30 секунд, пора в укрытие. Выходить можно через 30 минут после последнего грома.','На Земле бьёт около 40–50 молний каждую секунду.','Молния может ударить в одно место дважды: в Останкинскую башню она попадает десятки раз в год.','Больше всего гроз над озером Маракайбо в Венесуэле: там молнии сверкают почти каждую ночь.']},
  hail:{title:'Как растёт градина',
   intro:'В грозовом облаке мощный восходящий поток подбрасывает ледяные крупинки вверх и вниз. Каждый круг добавляет новый слой льда. Сделай поток сильнее — и градина вырастет больше, прежде чем упадёт.',
   steps:['Летом тёплый влажный воздух поднимается, и вырастает высокое грозовое облако.','Наверху холоднее нуля даже летом, и капли превращаются в ледяные крупинки.','Восходящий поток снова и снова подбрасывает крупинку через слой переохлаждённых капель.','Капли намерзают на неё слоями, как кольца у дерева. Это видно на разрезе градины.','Когда градина становится слишком тяжёлой и поток больше не может её держать, она падает.'],
@@ -74,8 +108,8 @@ const INFO={
 };
 
 sec.innerHTML=`<h2 style="font-size:clamp(24px,4vw,34px);margin-bottom:8px">Лаборатория стихий</h2>
-<p class="mute" style="margin:0;max-width:72ch">Как устроены и почему случаются ураганы, извержения, землетрясения, пожары, наводнения и град. Трёхмерные модели можно крутить пальцем или мышкой и приближать. Модели упрощены, а высота для наглядности увеличена.</p>
-<div class="labtabs row" id="labTabs" role="group" aria-label="Темы лаборатории">${TOPICS.map(t=>`<button class="btn" data-lt="${t.id}" aria-pressed="false">${t.t}</button>`).join('')}</div>
+<p class="mute" style="margin:0;max-width:72ch">Как устроены и почему случаются ураганы, торнадо, извержения, землетрясения, цунами, пожары, наводнения, град, молнии и полярное сияние. Ураган, вулкан, землетрясение и торнадо — объёмные модели: их можно крутить пальцем или мышкой и приближать. Модели упрощены, а высота для наглядности увеличена.</p>
+<div class="labtabs row" id="labTabs" role="group" aria-label="Темы лаборатории">${TOPICS.map(t=>`<button class="btn lt" data-lt="${t.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">${LIC[t.id]}</svg><span>${t.t}</span></button>`).join('')}</div>
 <div class="labgrid">
  <div class="labstage" id="labStage">
   <canvas id="labCanvas" aria-label="Трёхмерная модель. Описание есть рядом."></canvas>
@@ -94,6 +128,7 @@ sec.innerHTML=`<h2 style="font-size:clamp(24px,4vw,34px);margin-bottom:8px">Ла
 </div>`;
 
 /* ---------- общий 3D-движок ---------- */
+let simOpt=null;
 let T=null,R=null,cam=null,cur=null,curId=null,visible=false,raf=0,last=0,t0=0,threeFail=false;
 const orb={th:0.5,ph:1.05,r:22,tr:22,target:[0,1,0],auto:true,shake:0};
 const canvas=$('#labCanvas'),stage=$('#labStage'),labelsEl=$('#labLabels');
@@ -147,22 +182,25 @@ function lights(s,warm){s.add(new T.AmbientLight(0xffffff,0.75));const d=new T.D
 const hex=h=>{const c=new T.Color(h);return [c.r,c.g,c.b]};
 
 /* ---------- 3D: ураган ---------- */
-function buildHurricane(){
+function buildHurricane(o){
+  o=o||{st:5,hemi:'N'};const SG=o.st,hs=[0.45,0.55,0.7,0.85,1,1][SG],eyeOn=SG>=3,eyeR=SG>=5?1.0:SG===4?1.2:1.45;
   const s=new T.Scene();lights(s);
   const cut=new T.Plane(new T.Vector3(0,0,-1),0);const st={cut:false,flow:true,clip:[]};
   const ocean=new T.Mesh(new T.CircleGeometry(15,72),new T.MeshStandardMaterial({color:0x0b4f6c,roughness:.55,metalness:.15}));ocean.rotation.x=-PI/2;s.add(ocean);
   const ring=new T.Mesh(new T.RingGeometry(14.7,15,72),new T.MeshBasicMaterial({color:0x38e2c6,transparent:true,opacity:.4}));ring.rotation.x=-PI/2;ring.position.y=0.01;s.add(ring);
   const N=9000,clouds=pointsObj(N,0.62,0.5,[]);const P=clouds.geometry.attributes.position.array,C=clouds.geometry.attributes.color.array;
   for(let i=0;i<N;i++){let r,th,y,b;const k=rnd();
-    if(k<0.24){r=1.05+rnd()*0.75;th=rnd()*2*PI;y=rnd()**0.8*3.1;b=0.97}
-    else if(k<0.72){const arm=i%4,sN=rnd();th=arm*PI/2-sN*2.4*PI+(rnd()-0.5)*0.4;r=1.9+sN*8.6+(rnd()-0.5)*0.9;y=0.25+rnd()*(2.1*(1-sN)+0.45);b=0.82}
-    else{r=1.0+Math.sqrt(rnd())*6.2;th=rnd()*2*PI;y=2.75+rnd()*0.45-r*0.04;b=1}
+    if(SG===0){const c=i%5,ca=c*1.3+0.4,cr=2.5+c*1.4;r=Math.sqrt(rnd())*2.2;th=rnd()*2*PI;const px=cr*Math.cos(ca)+r*Math.cos(th),pz=cr*Math.sin(ca)+r*Math.sin(th);r=Math.hypot(px,pz);th=Math.atan2(pz,px);y=0.3+rnd()*1.6;b=0.85}
+    else if(k<0.24){r=(eyeOn?eyeR:0.05)+rnd()*(eyeOn?0.75:1.8);th=rnd()*2*PI;y=rnd()**0.8*3.1;b=0.97}
+    else if(k<0.72){const arm=i%(SG<=1?2:4),sN=rnd();th=arm*2*PI/(SG<=1?2:4)-sN*(SG<=2?1.4:2.4)*PI+(rnd()-0.5)*(SG<=2?0.9:0.4);r=1.9+sN*8.6+(rnd()-0.5)*0.9;y=0.25+rnd()*(2.1*(1-sN)+0.45);b=0.82}
+    else{r=(eyeOn?eyeR:0.1)+Math.sqrt(rnd())*6.2;th=rnd()*2*PI;y=2.75+rnd()*0.45-r*0.04;b=1}
+    if(SG<5)y*=hs;
     P[i*3]=r*Math.cos(th);P[i*3+1]=y;P[i*3+2]=r*Math.sin(th);const v=b*(0.82+0.18*rnd());C[i*3]=v;C[i*3+1]=v;C[i*3+2]=Math.min(1,v*1.04)}
-  const cg=new T.Group();cg.add(clouds);s.add(cg);
+  const cg=new T.Group();cg.add(clouds);s.add(cg);const sgn=o.hemi==='S'?-1:1;cg.scale.z=-sgn;
   const F=900,flow=pointsObj(F,0.32,0.95,null);const FP=flow.geometry.attributes.position.array,FC=flow.geometry.attributes.color.array;
   const fu=Float32Array.from({length:F},()=>rnd()),fa=Float32Array.from({length:F},()=>rnd()*2*PI),fy=Float32Array.from({length:F},()=>rnd());
   const cIn=hex('#ff9a4d'),cUp=hex('#ffe27a'),cOut=hex('#7fdcff'),cEye=hex('#b7e6ff');
-  s.add(flow);
+  s.add(flow);flow.scale.z=-sgn;flow.visible=SG>0;st.flow=SG>0;
   function setFlow(i,dt){let u=(fu[i]+=dt*0.045);if(u>=1)u=fu[i]=u-1;const a=fa[i];let r,th,y,c;
     if(i<80){const yy=3-((fy[i]+u*2)%1)*3;r=0.55*Math.sqrt((i%10)/10+0.05);th=a;y=yy;c=cEye}
     else if(u<0.45){const q=u/0.45;r=10.8-9.2*q;th=a+q*2.2*PI;y=0.14+0.05*fy[i];c=cIn}
@@ -172,12 +210,12 @@ function buildHurricane(){
   for(let i=0;i<F;i++)setFlow(i,0);
   function applyCut(){clouds.material.clippingPlanes=st.cut?[cut]:[];clouds.material.needsUpdate=true}
   return {scene:s,view:{th:0.55,ph:1.0,r:31,target:[0,1.2,0]},rMin:7,rMax:45,phMax:1.5,
-    hint:'Крути модель пальцем или мышкой. Высота урагана увеличена в 10 раз, иначе он был бы тонким, как блин.',
+    hint:o.sim?['Из симулятора: облака без вращения — шторм не родился.','Из симулятора: тропическая депрессия, облака только начинают закручиваться.','Из симулятора: тропический шторм, глаза пока нет.','Из симулятора: ураган 1–2 категории.','Из симулятора: сильный ураган 3–4 категории.','Из симулятора: ураган 5 категории.'][SG]+(o.hemi==='S'?' Южное полушарие — крутится по часовой.':''):'Крути модель пальцем или мышкой. Высота урагана увеличена в 10 раз, иначе он был бы тонким, как блин.',
     controls:[{t:'Разрез',get:()=>st.cut,set:v=>{st.cut=v;applyCut()}},{t:'Потоки воздуха',get:()=>st.flow,set:v=>{st.flow=v;flow.visible=v}}],
-    labels:[{t:'Глаз — здесь тихо',p:[0,0.6,0]},{t:'Стена глаза: самый сильный ветер',p:[1.4,2.4,0.2],warm:1},{t:'Спиральные полосы дождя',p:[5.5,1.1,4.5]},
+    labels:[{t:'Глаз — здесь тихо',p:[0,0.6,0],when:()=>eyeOn},{t:'Стена глаза: самый сильный ветер',p:[1.4,2.4,0.2],warm:1},{t:'Спиральные полосы дождя',p:[5.5,1.1,4.5]},
       {t:'Облачная крышка',p:[-3.5,3.4,-2.5],when:()=>!st.cut},{t:'Тёплый влажный воздух стекается к центру',p:[9.5,0.25,-3.5],warm:1,when:()=>st.flow},
       {t:'Наверху холодный воздух уходит от центра',p:[-8,3.6,4],when:()=>st.flow},{t:'В глазе воздух опускается',p:[0,2.9,0.3],when:()=>st.flow&&st.cut}],
-    update(dt){cg.rotation.y+=dt*0.18;if(st.flow){for(let i=0;i<F;i++)setFlow(i,dt);flow.geometry.attributes.position.needsUpdate=true}}};
+    update(dt){cg.rotation.y+=dt*(0.06+0.024*SG)*sgn;if(st.flow){for(let i=0;i<F;i++)setFlow(i,dt);flow.geometry.attributes.position.needsUpdate=true}}};
 }
 
 /* ---------- 3D: вулкан ---------- */
@@ -389,14 +427,142 @@ function buildHail(host){
       const el=$('#labStat');el.hidden=false;el.textContent=`Поток вверх: ${['около 40','около 60','около 90'][st.up]} км/ч`}};
 }
 
+/* ---------- 3D: торнадо ---------- */
+function buildTornado(){
+  const s=new T.Scene();lights(s);const st={ef:1};
+  const EF=[{t:'Слабый (EF0–1)',r:0.55,spin:4,deb:0.5,wind:'105–177 км/ч'},{t:'Сильный (EF2–3)',r:0.95,spin:6,deb:1,wind:'178–265 км/ч'},{t:'Жестокий (EF4–5)',r:1.5,spin:8,deb:1.6,wind:'266–320+ км/ч'}];
+  const gtex=fields();gtex.colorSpace=T.SRGBColorSpace;
+  const ground=new T.Mesh(new T.CircleGeometry(16,72),new T.MeshStandardMaterial({map:gtex,roughness:1}));ground.rotation.x=-PI/2;s.add(ground);
+  for(let i=0;i<7;i++){const h=new T.Mesh(new T.BoxGeometry(0.6,0.5,0.6),new T.MeshStandardMaterial({color:[0xd9cbb3,0xb85c38,0xe8e2d0][i%3]}));const a=i*0.9+0.3,r=6+(i%3)*2.2;h.position.set(r*Math.cos(a),0.25,r*Math.sin(a));s.add(h);
+    const roof=new T.Mesh(new T.ConeGeometry(0.5,0.4,4),new T.MeshStandardMaterial({color:0x7a2e1f}));roof.position.set(h.position.x,0.7,h.position.z);roof.rotation.y=PI/4;s.add(roof)}
+  const N=6000,cl=pointsObj(N,0.9,0.55,null),P=cl.geometry.attributes.position.array,C=cl.geometry.attributes.color.array;
+  for(let i=0;i<N;i++){const k=rnd();let r,th=rnd()*2*PI,y,b;
+    if(k<0.75){r=Math.sqrt(rnd())*11;y=6.6+rnd()*1.2+(r<6?0.6*(1-r/6):0);b=0.5+0.25*rnd()}
+    else{r=Math.sqrt(rnd())*2.6;y=5.7+rnd()*1.0+r*0.25;b=0.42+0.15*rnd()}
+    P[i*3]=r*Math.cos(th);P[i*3+1]=y;P[i*3+2]=r*Math.sin(th);C[i*3]=b;C[i*3+1]=b*1.02;C[i*3+2]=b*1.1}
+  const cg=new T.Group();cg.add(cl);s.add(cg);
+  const F=3200,fn=pointsObj(F,0.34,0.85,null),FP=fn.geometry.attributes.position.array,FC=fn.geometry.attributes.color.array;
+  const fu=Float32Array.from({length:F},()=>rnd()),fa=Float32Array.from({length:F},()=>rnd()*2*PI);
+  for(let i=0;i<F;i++){const v=0.75+0.2*rnd();FC[i*3]=v;FC[i*3+1]=v;FC[i*3+2]=v*1.05}
+  s.add(fn);
+  const D=900,db=pointsObj(D,0.22,0.95,null),DP=db.geometry.attributes.position.array,DC=db.geometry.attributes.color.array;const da=Float32Array.from({length:D},()=>rnd()*2*PI),dr=Float32Array.from({length:D},()=>rnd()),dy=Float32Array.from({length:D},()=>rnd());
+  for(let i=0;i<D;i++){const c=hex(['#6e5844','#8a6d4c','#4e3c2f','#a08a6a'][i%4]);DC[i*3]=c[0];DC[i*3+1]=c[1];DC[i*3+2]=c[2]}s.add(db);
+  const I=500,inf=pointsObj(I,0.26,0.95,null),IP=inf.geometry.attributes.position.array,IC=inf.geometry.attributes.color.array;const iu=Float32Array.from({length:I},()=>rnd()),ia=Float32Array.from({length:I},()=>rnd()*2*PI);
+  const cIn=hex('#ff9a4d');for(let i=0;i<I;i++){IC[i*3]=cIn[0];IC[i*3+1]=cIn[1];IC[i*3+2]=cIn[2]}s.add(inf);
+  const RN=1400,rain=pointsObj(RN,0.12,0.7,null),RP=rain.geometry.attributes.position.array,RC=rain.geometry.attributes.color.array;
+  for(let i=0;i<RN;i++){RP[i*3]=-7+rnd()*4.5;RP[i*3+1]=rnd()*6.5;RP[i*3+2]=-3+rnd()*6;RC[i*3]=0.6;RC[i*3+1]=0.8;RC[i*3+2]=1}s.add(rain);
+  function stat(){const el=$('#labStat');el.hidden=false;el.textContent=`Ветер в воронке: ${EF[st.ef].wind}`}
+  stat();
+  return {scene:s,view:{th:0.75,ph:1.28,r:24,target:[0,3,0]},rMin:8,rMax:40,phMax:1.52,
+    hint:'Крути модель. Воронка опускается из вращающегося облака-гиганта. Переключай силу торнадо.',
+    buttons:EF.map((e,i)=>({t:e.t,on:()=>st.ef===i,fn:()=>{st.ef=i;stat()}})),
+    labels:[{t:'Суперячейка: грозовое облако-гигант',p:[-6,7.6,-3]},{t:'Мезоциклон: облако вращается',p:[1.5,6.0,1.5],warm:1},{t:'Воронка торнадо',p:[0.9,3.2,0]},{t:'Облако обломков',p:[1.8,0.6,1.2],warm:1},{t:'Тёплый влажный воздух втягивается',p:[7.5,0.3,4],warm:1},{t:'Холодный ливень и град',p:[-5.5,2.5,0]}],
+    update(dt,t){const E=EF[st.ef];cg.rotation.y+=dt*0.25;
+      for(let i=0;i<F;i++){let u=fu[i]+=dt*0.08;if(u>1)u=fu[i]=u-1;const y=u*5.8;const r=E.r*(0.18+Math.pow(u,1.7)*1.25)+(rnd()-0.5)*0.05;const a=(fa[i]+=dt*E.spin*(1.6-u));const wob=0.25*Math.sin(t*0.7+u*3)*u;
+        FP[i*3]=r*Math.cos(a)+wob;FP[i*3+1]=y;FP[i*3+2]=r*Math.sin(a)}fn.geometry.attributes.position.needsUpdate=true;
+      for(let i=0;i<D;i++){const a=(da[i]+=dt*E.spin*0.9);let y=(dy[i]+=dt*0.4);if(y>1)y=dy[i]=0;const r=E.r*(0.6+dr[i]*1.6)*E.deb;DP[i*3]=r*Math.cos(a);DP[i*3+1]=y*1.2*E.deb;DP[i*3+2]=r*Math.sin(a)}db.geometry.attributes.position.needsUpdate=true;
+      for(let i=0;i<I;i++){let u=iu[i]+=dt*0.12;if(u>1)u=iu[i]=u-1;const r=12-11*u;const a=ia[i]+u*3;IP[i*3]=r*Math.cos(a);IP[i*3+1]=0.15+u*0.4;IP[i*3+2]=r*Math.sin(a)}inf.geometry.attributes.position.needsUpdate=true;
+      for(let i=0;i<RN;i++){RP[i*3+1]-=dt*6;if(RP[i*3+1]<0)RP[i*3+1]=6.3}rain.geometry.attributes.position.needsUpdate=true}};
+}
+
+/* ---------- цунами ---------- */
+function buildTsunami(host){
+  const M=[{t:'M7',a:0.3},{t:'M8',a:0.8},{t:'M9',a:2}];const st={m:2,phase:'idle',X:300,lift:0,run:0};
+  host.innerHTML=`<svg viewBox="0 0 1000 340" preserveAspectRatio="xMidYMid meet" aria-label="Разрез океана: как идёт цунами">
+   <defs><linearGradient id="tsSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b6f8f"/><stop offset="1" stop-color="#062a3a"/></linearGradient></defs>
+   <rect width="1000" height="340" fill="#0d2430"/><path id="tsWater" fill="url(#tsSea)"/><path id="tsFloor" fill="#5b4636"/><path id="tsLift" fill="#7d6a55"/>
+   <g id="tsHouses"></g><text x="16" y="96" fill="#93b7b0" font-size="22">океан, 4 км</text><text x="760" y="96" fill="#93b7b0" font-size="22" text-anchor="middle">мелко</text><text x="990" y="96" fill="#93b7b0" font-size="22" text-anchor="end">берег</text>
+   <g id="tsStar" opacity="0"><circle cx="300" cy="300" r="10" fill="#ffd166"/><text x="300" y="334" text-anchor="middle" fill="#ffd166" font-size="20">очаг</text></g>
+   <text id="tsTxt" x="16" y="40" fill="#e2f6f1" font-size="24"></text></svg>`;
+  const SL=120,dep=x=>x<640?4000:x<840?4000-3800*(x-640)/200:x<950?200-190*(x-840)/110:10,floorY=x=>x<950?SL+dep(x)/4000*190:SL-(x-950)*0.9;
+  const svg=host.querySelector('svg'),water=svg.querySelector('#tsWater'),floor=svg.querySelector('#tsFloor'),lift=svg.querySelector('#tsLift'),txt=svg.querySelector('#tsTxt'),houses=svg.querySelector('#tsHouses'),star=svg.querySelector('#tsStar');
+  const HX=[968,985];houses.innerHTML=HX.map(x=>{const y=floorY(x);return `<g><rect x="${x-7}" y="${y-14}" width="14" height="14" fill="#e8e2d0"/><path d="M${x-9},${y-14} L${x},${y-22} L${x+9},${y-14}Z" fill="#b85c38"/></g>`}).join('');
+  let fl='M0,340';for(let x=0;x<=1000;x+=10)fl+=` L${x},${floorY(x).toFixed(1)}`;floor.setAttribute('d',fl+' L1000,340 Z');
+  const g=x=>Math.exp(-x*x);
+  function eta(x){if(st.phase==='idle'||st.phase==='quake')return 0;const d=dep(Math.min(x,950));const A=M[st.m].a*Math.pow(4000/Math.max(d,10),0.25);const sg=8+70*Math.sqrt(Math.min(d,4000)/4000);return A*(g((x-st.X)/sg)-0.6*g((x-st.X-1.5*sg)/sg))}
+  const vpx=m=>m*14;
+  function draw(){let p='M0,340',top=[];for(let x=0;x<=1000;x+=4){let y=SL-vpx(eta(Math.min(x,955)));if(x>950){const runY=st.phase==='surge'?SL-vpx(st.run):SL;y=Math.min(Math.max(runY,floorY(x)),floorY(x))}top.push([x,y])}
+    top.forEach(([x,y])=>p+=` L${x},${y.toFixed(1)}`);water.setAttribute('d',p+' L1000,340 Z');
+    lift.setAttribute('d',st.lift?`M260,${floorY(260)} L340,${floorY(340)} L340,${floorY(340)-st.lift} L260,${floorY(260)-st.lift} Z`:'')}
+  function info(){const d=dep(Math.min(st.X,950));const v=Math.sqrt(9.81*d)*3.6;const A=M[st.m].a*Math.pow(4000/Math.max(d,10),0.25);
+    if(st.phase==='idle')txt.textContent='Нажми «Землетрясение!» и следи за скоростью и высотой волны.';
+    else if(st.phase==='go')txt.textContent=`Скорость ${Math.round(v)} км/ч · высота ~${A<1?A.toFixed(1):Math.round(A*10)/10} м · глубина ${Math.round(d)} м`;
+    const el=$('#labStat');el.hidden=false;el.textContent=(st.phase==='go'?`${Math.round(v)} км/ч, волна ~${A<1?A.toFixed(1):Math.round(A*10)/10} м. `:'')+(st.phase==='go'?(d>1000?'В открытом океане волна мчится со скоростью самолёта, но корабль её даже не заметит.':st.X>870?'У берега волна тормозит и растёт. Море перед ней отступает!':'Мелеет: волна замедляется и становится выше.'):st.phase==='surge'?'Вода заливает берег. Цунами — это не одна волна, а целая серия.':'Цунами рождается, когда дно океана резко поднимается или опускается.')}
+  function start(){if(st.phase!=='idle'&&st.phase!=='done')return;st.phase='quake';st.lift=0;st.X=300;st.run=0;star.setAttribute('opacity',1);setTimeout(()=>{st.phase='go'},700)}
+  draw();info();
+  return {hint:'Это разрез океана сбоку. Высота волны на рисунке сильно увеличена — в настоящем океане она была бы невидимой на таком масштабе.',
+    buttons:M.map((m,i)=>({t:'Магнитуда '+m.t.slice(1),on:()=>st.m===i,fn:()=>{st.m=i}})).concat([{t:'Землетрясение!',pri:1,fn:start}]),
+    update(dt){if(st.phase==='quake'){st.lift=Math.min(10,st.lift+dt*40)}
+      else if(st.phase==='go'){const d=dep(Math.min(st.X,950));st.X+=dt*(18+Math.sqrt(d)*2.3);if(st.X>960){st.phase='surge';st.run=0}}
+      else if(st.phase==='surge'){const A=M[st.m].a*Math.pow(400,0.25)*1.4;st.run=Math.min(A,st.run+dt*A*0.8);if(st.run>=A){st.phase='done';st.lift=0;star.setAttribute('opacity',0);txt.textContent=`Волна у берега поднялась примерно на ${Math.round(A*10)/10} м. Нажми ещё раз.`}}
+      if(st.phase!=='done')info();draw()}};
+}
+
+/* ---------- полярное сияние ---------- */
+function buildAurora(host){
+  const CITIES=[['Мурманск',64],['Санкт-Петербург',56],['Солнечногорск',51.6],['Москва',51],['Батуми',37]];
+  const st={kp:5,city:2,live:null};
+  const hb=host.getBoundingClientRect(),W=Math.max(480,Math.round(hb.width*1.5)),H=Math.max(400,Math.round(hb.height*1.5));
+  host.innerHTML=`<canvas width="${W}" height="${H}" aria-label="Ночное небо и полярное сияние"></canvas>`;
+  const cv=host.querySelector('canvas'),x=cv.getContext('2d');
+  const stars=Array.from({length:180},()=>[rnd()*W,rnd()*H*0.75,rnd()*1.4+0.3,rnd()*6]);
+  const bound=kp=>66.5-2.05*kp;
+  function vis(){const lat=CITIES[st.city][1],b=bound(st.kp);if(lat>=b)return 2;if(lat>=b-6)return 1;return 0}
+  function stat(){const v=vis(),c=CITIES[st.city][0];const el=$('#labStat');el.hidden=false;
+    el.textContent=`Kp ${st.kp}: ${v===2?`в небе над городом ${c} — сияние высоко!`:v===1?`${c}: низко над северным горизонтом, лучше за городом`:`${c}: сияния не видно`}${st.live!=null?` · сейчас по данным NOAA Kp ≈ ${st.live}`:''}`}
+  async function loadKp(){try{const r=await fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json');const d=await r.json();const last=d[d.length-1];const v=Array.isArray(last)?parseFloat(last[1]):parseFloat(last.Kp??last.kp_index??last.estimated_kp);if(isFinite(v)){st.live=Math.round(v*10)/10;stat();return st.live}}catch(e){}return null}
+  loadKp();stat();
+  function draw(t){const v=vis();x.fillStyle='#030a14';x.fillRect(0,0,W,H);
+    const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#02060f');gr.addColorStop(1,'#0a2030');x.fillStyle=gr;x.fillRect(0,0,W,H);
+    stars.forEach(s=>{x.globalAlpha=0.5+0.5*Math.sin(t*1.5+s[3]);x.fillStyle='#fff';x.fillRect(s[0],s[1],s[2],s[2])});x.globalAlpha=1;
+    if(v>0){const base=v===2?H*0.62:H*0.78,hgt=v===2?H*0.5:H*0.2,str=Math.min(1,0.35+st.kp/9);x.globalCompositeOperation='lighter';
+      for(let band=0;band<3;band++){for(let px=0;px<W;px+=3){const off=band*120;const yb=base-40*Math.sin(px*0.006+t*0.25+band)-20*Math.sin(px*0.017-t*0.4+band*2);
+        const a=str*(0.25+0.75*Math.pow(0.5+0.5*Math.sin(px*0.05+t*1.3+off),2))*(v===1?0.6:1)*(band===0?1:0.55);const top=yb-hgt*(0.7+0.3*Math.sin(px*0.01+t*0.3+band));
+        const g=x.createLinearGradient(0,yb,0,top);g.addColorStop(0,`rgba(80,255,150,${a*0.9})`);g.addColorStop(0.45,`rgba(60,230,140,${a*0.5})`);g.addColorStop(0.8,`rgba(200,60,140,${a*0.35*(st.kp>=6?1.6:1)})`);g.addColorStop(1,'rgba(200,40,90,0)');
+        x.fillStyle=g;x.fillRect(px,top,3,yb-top+6)}}x.globalCompositeOperation='source-over'}
+    x.fillStyle='#02070b';x.beginPath();x.moveTo(0,H);for(let px=0;px<=W;px+=24){const tree=(px/24)%3===0;x.lineTo(px,H-60-(tree?40:12)*Math.abs(Math.sin(px*0.37)))}x.lineTo(W,H);x.fill();
+    x.fillStyle='#e2f6f1';x.font='600 20px Onest,sans-serif';x.fillText('север ↑',W/2-36,H-18);
+    x.fillStyle='rgba(6,17,23,.86)';const my=Math.round(H*0.4);x.fillRect(W-250,my,234,62);x.fillStyle='#93b7b0';x.font='14px Onest,sans-serif';x.fillText('Геомагнитная буря, Kp',W-238,my+22);
+    for(let k=0;k<=9;k++){x.fillStyle=k<=st.kp?(k>=7?'#ff4d6d':k>=5?'#ffb347':'#38e2c6'):'#1b3a46';x.fillRect(W-238+k*22,my+32,18,18)}}
+  return {hint:'Выбери город и силу магнитной бури Kp. Чем сильнее буря, тем южнее видно сияние.',
+    buttons:CITIES.map((c,i)=>({t:c[0],on:()=>st.city===i,fn:()=>{st.city=i;stat()}})).concat([{t:'Kp −',fn:()=>{st.kp=Math.max(0,st.kp-1);stat()}},{t:'Kp +',fn:()=>{st.kp=Math.min(9,st.kp+1);stat()}},{t:'Kp сейчас',pri:1,fn:async()=>{const v=st.live!=null?st.live:await loadKp();if(v!=null){st.kp=Math.min(9,Math.round(v));stat()}else toast('Не получилось загрузить текущий Kp. Нужен интернет.')}}]),
+    update(dt,t){draw(t)}};
+}
+
+/* ---------- молния и гром ---------- */
+function buildLightning(host){
+  const hb=host.getBoundingClientRect(),W=Math.max(480,Math.round(hb.width*1.5)),H=Math.max(400,Math.round(hb.height*1.5));
+  host.innerHTML=`<canvas width="${W}" height="${H}" aria-label="Гроза: молния и гром"></canvas>`;
+  const cv=host.querySelector('canvas'),x=cv.getContext('2d');
+  const st={bolt:null,flash:0,wait:null,dist:0,real:null,shake:0};
+  let ac=null;
+  function thunder(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const n=ac.sampleRate*2.5,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=(l+0.02*(Math.random()*2-1))/1.02;d[i]=l*3.5*Math.exp(-i/n*2.2)*(0.6+0.4*Math.sin(i/n*30))}
+    const s=ac.createBufferSource();s.buffer=b;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=260+400/(1+st.dist);const gn=ac.createGain();gn.gain.value=Math.min(0.9,1.6/(0.6+st.dist));s.connect(f).connect(gn).connect(ac.destination);s.start()}catch(e){}}
+  function makeBolt(x0,y0,y1){const segs=[];function br(xa,ya,len,ang,w,depth){let xx=xa,yy=ya;while(yy<y1&&len>0){const nx=xx+Math.sin(ang)*14+(rnd()-0.5)*18,ny=yy+Math.cos(ang)*14;segs.push([xx,yy,nx,ny,w]);xx=nx;yy=ny;len-=14;ang+=(rnd()-0.5)*0.35;if(depth<3&&rnd()<0.06)br(xx,yy,len*0.4,ang+(rnd()<0.5?-0.7:0.7),w*0.5,depth+1)}}br(x0,y0,900,(rnd()-0.5)*0.3,4,0);return segs}
+  function strike(){if(st.wait)return;st.dist=Math.round((1+rnd()*5)*10)/10;const bx=W*0.15+rnd()*W*0.7;st.bolt=makeBolt(bx,150,H-70);st.flash=1;const delay=st.dist/0.343;st.wait={t0:performance.now(),delay}}
+  function realBtn(){if(st.real==null){st.real=performance.now();toast('Считаю… Нажми «Гром!», когда услышишь гром.')}else{const s=(performance.now()-st.real)/1000;st.real=null;const km=s*0.343;const el=$('#labStat');el.hidden=false;el.textContent=`Гром через ${s.toFixed(1)} с → гроза примерно в ${km.toFixed(1)} км.${km<10?' Это близко: уходи в здание!':''}`}}
+  function draw(t){const sh=st.shake>0?(rnd()-0.5)*st.shake*14:0;x.save();x.translate(sh,0);
+    x.fillStyle='#0a1622';x.fillRect(-20,0,W+40,H);
+    for(let i=0;i<9;i++){x.fillStyle=`rgba(${60+i*6},${72+i*6},${88+i*6},.95)`;x.beginPath();x.ellipse(W*(0.1+i*0.1)+Math.sin(t*0.2+i)*10,110+(i%3)*18,150,70,0,0,7);x.fill()}
+    x.fillStyle='#07110a';x.fillRect(-20,H-70,W+40,70);for(let i=0;i<6;i++){const hx=W*(0.08+i*0.16);x.fillStyle='#1a1410';x.fillRect(hx,H-100,40,30);x.beginPath();x.moveTo(hx-6,H-100);x.lineTo(hx+20,H-120);x.lineTo(hx+46,H-100);x.fill()}
+    if(st.bolt&&st.flash>0){x.strokeStyle=`rgba(255,250,210,${st.flash})`;x.shadowColor='#ffe066';x.shadowBlur=24;st.bolt.forEach(s=>{x.lineWidth=s[4];x.beginPath();x.moveTo(s[0],s[1]);x.lineTo(s[2],s[3]);x.stroke()});x.shadowBlur=0;x.fillStyle=`rgba(255,255,255,${st.flash*0.25})`;x.fillRect(-20,0,W+40,H)}
+    x.restore();
+    if(st.wait){const s=(performance.now()-st.wait.t0)/1000;x.fillStyle='rgba(6,17,23,.86)';x.fillRect(W/2-170,H/2-40,340,80);x.fillStyle='#e2f6f1';x.font=`700 ${Math.round(W/22)}px Onest,sans-serif`;x.textAlign='center';x.fillText(`считаем: ${s.toFixed(1)} с`,W/2,H/2+10);x.textAlign='left'}}
+  return {hint:'Свет долетает мгновенно, а звук идёт около 3 секунд на каждый километр. Нажми «Молния!» и дождись грома.',
+    buttons:[{t:'Молния!',pri:1,fn:strike},{t:'Засечь настоящую грозу: вспышка / гром',fn:realBtn}],
+    update(dt,t){st.flash=Math.max(0,st.flash-dt*2.2);st.shake=Math.max(0,st.shake-dt*2);
+      if(st.wait){const s=(performance.now()-st.wait.t0)/1000;if(s>=st.wait.delay){st.wait=null;st.shake=Math.max(0.3,1-st.dist/6);thunder();const el=$('#labStat');el.hidden=false;el.textContent=`БАХ! Гром пришёл через ${(st.dist/0.343).toFixed(1)} с → молния ударила в ${st.dist} км (раздели секунды на 3).`}}
+      draw(t)}};
+}
+
 /* ---------- переключение тем ---------- */
 let side=$('#labSide');
 function renderSide(id){const I=INFO[id],tp=TOPICS.find(t=>t.id===id);
   side.innerHTML=`<h3>${esc(I.title)}</h3><p style="margin:0">${esc(I.intro)}</p><div class="labctl" id="labCtl"></div>
    <p class="lbl" style="margin-top:12px">Шаг за шагом</p><ol>${I.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
    <details open><summary>Интересные факты</summary><ul>${I.facts.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></details>
-   <div class="row" style="margin-top:10px">${tp.layer?`<button class="btn pri" id="labFind">Найти на глобусе сейчас</button>`:`<button class="btn pri" id="labFind">Проверить прогноз грозы</button>`}</div>`;
-  $('#labFind').onclick=()=>findLive(tp.layer)}
+   <div class="row" style="margin-top:10px">${tp.layer?`<button class="btn pri" id="labFind">Найти на глобусе сейчас</button>`:tp.find==='aurora'?`<a class="btn pri" href="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast" target="_blank" rel="noopener">Прогноз сияния (NOAA)</a>`:`<button class="btn pri" id="labFind">Проверить прогноз грозы</button>`}</div>`;
+  const lf=$('#labFind');if(lf)lf.onclick=()=>findLive(tp.layer)}
 function renderCtl(){const box=$('#labCtl');if(!box||!cur)return;
   box.innerHTML=(cur.controls||[]).map((c,i)=>`<button class="btn" data-ci="${i}" aria-pressed="${!!c.get()}">${esc(c.t)}</button>`).join('')+(cur.buttons||[]).map((b,i)=>`<button class="btn${b.pri?' pri':''}" data-bi="${i}"${b.on?` aria-pressed="${!!b.on()}"`:''}>${esc(b.t)}</button>`).join('');
   box.onclick=e=>{const c=e.target.closest('[data-ci]'),b=e.target.closest('[data-bi]');if(c){const k=cur.controls[+c.dataset.ci];k.set(!k.get())}if(b)cur.buttons[+b.dataset.bi].fn();renderCtl()}}
@@ -406,18 +572,18 @@ function findLive(layer){
   setTimeout(()=>{const ml=document.getElementById('mLive');if(ml&&ml.getAttribute('aria-pressed')!=='true')ml.click();
     setTimeout(()=>{const b=document.querySelector(`[data-layer="${layer}"]`);if(b&&b.getAttribute('aria-pressed')!=='true')b.click();toast('Включил этот слой. Список событий справа или ниже глобуса.')},400)},300)}
 async function pick(id){
-  curId=id;document.querySelectorAll('[data-lt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lt===id));
+  curId=id;try{dispatchEvent(new CustomEvent('sp:act',{detail:'lab:'+id}))}catch(e){}document.querySelectorAll('[data-lt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lt===id));
   try{localStorage.setItem('stormpult:labTopic',id)}catch(e){}
   renderSide(id);const tp=TOPICS.find(t=>t.id===id);const host=$('#lab2d');$('#labStat').hidden=true;labelsEl.innerHTML='';labelEls=[];
   if(tp.d3){host.style.display='none';canvas.style.display='block';$('#labCam').style.display='flex';$('#labHint').textContent='Загружаю 3D…';
     const ok=await ensureThree();if(curId!==id)return;
     if(!ok){cur=null;canvas.style.display='none';$('#labCam').style.display='none';$('#labHint').textContent='3D-модель не загрузилась: нужен интернет и браузер с поддержкой WebGL. Описание и факты — рядом.';return}
     if(cur&&cur.scene)disposeScene(cur.scene);
-    cur=id==='hurricane'?buildHurricane():id==='volcano'?buildVolcano():buildQuake();
+    cur=id==='hurricane'?buildHurricane(simOpt):id==='volcano'?buildVolcano():id==='tornado'?buildTornado():buildQuake();simOpt=null;
     Object.assign(orb,{th:cur.view.th,ph:cur.view.ph,r:cur.view.r*1.6,tr:cur.view.r,target:cur.view.target.slice()});
     setAuto(!matchMedia('(prefers-reduced-motion:reduce)').matches);makeLabels(cur.labels);
   }else{if(cur&&cur.scene)disposeScene(cur.scene);canvas.style.display='none';$('#labCam').style.display='none';host.style.display='block';
-    cur=id==='fire'?buildFire(host):id==='flood'?buildFlood(host):buildHail(host)}
+    cur=id==='fire'?buildFire(host):id==='flood'?buildFlood(host):id==='tsunami'?buildTsunami(host):id==='aurora'?buildAurora(host):id==='lightning'?buildLightning(host):buildHail(host)}
   $('#labHint').textContent=cur.hint;renderCtl();
 }
 function disposeScene(s){s.traverse(o=>{o.geometry&&o.geometry.dispose();const m=o.material;(Array.isArray(m)?m:m?[m]:[]).forEach(mm=>{mm.map&&mm.map.dispose();mm.dispose()})})}
@@ -425,6 +591,6 @@ $('#labTabs').addEventListener('click',e=>{const b=e.target.closest('[data-lt]')
 /* 2D-обновление без three.js */
 function loop2d(now){requestAnimationFrame(loop2d);if(!visible||!cur||cur.scene)return;const dt=Math.min(0.05,(now-(loop2d.l||now))/1000);loop2d.l=now;cur.update&&cur.update(dt,now/1000)}
 requestAnimationFrame(loop2d);
-window.LAB={show(){visible=true;last=0;if(!curId){let id='hurricane';try{id=localStorage.getItem('stormpult:labTopic')||id}catch(e){}pick(TOPICS.some(t=>t.id===id)?id:'hurricane')}if(!raf){t0=performance.now();raf=requestAnimationFrame(loop)}if(R)size()},hide(){visible=false}};
+window.LAB={simStorm(stage,hemi){simOpt={st:stage,hemi,sim:1};pick('hurricane')},show(){visible=true;last=0;if(!curId&&!simOpt){let id='hurricane';try{id=localStorage.getItem('stormpult:labTopic')||id}catch(e){}pick(TOPICS.some(t=>t.id===id)?id:'hurricane')}if(!raf){t0=performance.now();raf=requestAnimationFrame(loop)}if(R)size()},hide(){visible=false}};
 if(location.hash==='#lab')window.LAB.show();
 })();

@@ -58,6 +58,9 @@ html.hc .top{background:#000}
 .brand svg{flex:none}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 14px;max-width:1240px;margin:0 auto;scrollbar-width:thin}
 .tabs .btn{flex:none}
+.tabs .tb{flex-direction:column;gap:4px;min-height:64px;min-width:74px;padding:6px 8px;font-size:12.5px;font-weight:600}
+.tabs .tb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:900px){.tabs{justify-content:center}.tabs .tb{min-width:96px;font-size:13.5px}}
 </style>
 <header class="top">
   <div class="wrap">
@@ -69,15 +72,17 @@ html.hc .top{background:#000}
       </div>
     </div>
     <button class="btn pri" id="instBtn" hidden>Установить приложение</button>
+    <button class="btn" id="giftBtn" hidden aria-label="Праздничный квест"><span aria-hidden="true" style="font-size:24px">🎁</span><span id="giftTxt">Квест</span><i id="giftDot" class="gdot" hidden></i></button>
   </div>
   <nav class="tabs" role="tablist" aria-label="Разделы пульта" id="tabs">
-    <button class="btn" role="tab" id="t-globe" aria-controls="globe" data-tab="globe">3D-глобус</button>
-    <button class="btn" role="tab" id="t-radar" aria-controls="radar" data-tab="radar">Радар и погода</button>
-    <button class="btn" role="tab" id="t-archive" aria-controls="archive" data-tab="archive">Архив штормов</button>
-    <button class="btn" role="tab" id="t-sim" aria-controls="sim" data-tab="sim">Симулятор</button>
-    <button class="btn" role="tab" id="t-lab" aria-controls="lab" data-tab="lab">Лаборатория</button>
-    <button class="btn" role="tab" id="t-units" aria-controls="units" data-tab="units">Величины и шкалы</button>
-    <button class="btn" role="tab" id="t-quiz" aria-controls="quiz" data-tab="quiz">Квиз</button>
+    <button class="btn tb" role="tab" id="t-globe" aria-controls="globe" data-tab="globe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Глобус</span></button>
+    <button class="btn tb" role="tab" id="t-radar" aria-controls="radar" data-tab="radar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5Z"/><path d="M12 13v8M9 18l3 3 3-3"/></svg><span>Погода</span></button>
+    <button class="btn tb" role="tab" id="t-archive" aria-controls="archive" data-tab="archive"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></svg><span>Архив</span></button>
+    <button class="btn tb" role="tab" id="t-sim" aria-controls="sim" data-tab="sim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M12 4a8 8 0 0 1 8 8M12 20a8 8 0 0 1-8-8M17 5.5A9 9 0 0 0 6 4M7 18.5A9 9 0 0 0 18 20"/></svg><span>Симулятор</span></button>
+    <button class="btn tb" role="tab" id="t-lab" aria-controls="lab" data-tab="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg><span>Лаборатория</span></button>
+    <button class="btn tb" role="tab" id="t-diary" aria-controls="diary" data-tab="diary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg><span>Дневник</span></button>
+    <button class="btn tb" role="tab" id="t-units" aria-controls="units" data-tab="units"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21Z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span>Величины</span></button>
+    <button class="btn tb" role="tab" id="t-quiz" aria-controls="quiz" data-tab="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>Квиз</span></button>
   </nav>
 </header>
 
@@ -90,6 +95,7 @@ html.hc .top{background:#000}
 .stage{position:relative;height:min(72vh,640px);min-height:380px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#0b2a35 0,#041015 70%);border:1px solid var(--line)}
 html.hc .stage{background:#000}
 #globeEl{position:absolute;inset:0}
+#stage #globeEl{z-index:0!important;isolation:isolate}
 .gctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px;z-index:20}
 .gctl .btn{background:rgba(6,20,26,.85)}
 .gctl .btn[aria-pressed=true]{background:var(--acc)}
@@ -112,6 +118,9 @@ html.hc .gstatus,html.hc .gctl .btn,html.hc .gmode .btn{background:#000}
 .map2d img{width:100%;height:100%;display:block}
 .map2d svg{position:absolute;inset:0;width:100%;height:100%}
 .map2d .mk{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;border:2px solid #fff;padding:0;cursor:pointer}
+.tlab[data-key="Солнечногорск"]{transform:translate(-25%,-110%)}.tlab[data-key="Москва"]{transform:translate(25%,45%)}.tlab[data-key="Тбилиси"]{transform:translate(45%,55%)}.tlab[data-key="Батуми"]{transform:translate(-45%,-55%)}
+.tlab .wi{display:none;margin-right:3px}.z2 .tlab .wi{display:inline}.tlab.home{font-weight:700}
+@media(max-width:600px){.z1 .tlab .c,.tlab.home .c{display:inline}}
 .tlab{pointer-events:auto;cursor:pointer;background:rgba(6,17,23,.82);color:#e2f6f1;border:1.5px solid;border-radius:999px;padding:3px 9px;font:500 12px Onest,sans-serif;white-space:nowrap}
 @media(max-width:600px){.tlab .c{display:none}.tlab{padding:2px 6px;font-size:11px}}
 .letter{background:linear-gradient(160deg,#2a2208,#0b1c24);border:1.5px solid var(--gold);border-radius:16px;padding:16px;margin-top:12px;white-space:pre-line}
@@ -201,9 +210,9 @@ html.hc .tlab{pointer-events:auto;cursor:pointer;background:rgba(6,17,23,.82);co
         <p class="mute" id="favEmpty" style="margin:6px 0 0;font-size:14px">Найди место и нажми «В избранное». Список хранится в этом браузере.</p>
       </div>
       <div class="card">
-        <label class="lbl" for="notes">Заметки исследователя</label>
-        <textarea class="inp" id="notes" placeholder="Что заметил сегодня? Например: «Давление в Солнечногорске упало до 990 гПа, обещают метель»"></textarea>
-        <p class="mute" id="notesSaved" style="margin:6px 0 0;font-size:14px">Сохраняется само.</p>
+        <p class="lbl">Дневник наблюдений</p>
+        <p class="mute" style="margin:0 0 10px;font-size:15px">Запиши, что видишь за окном. Пульт сам добавит дату и погоду из места, которое открыто слева.</p>
+        <button class="btn pri" id="wxDiary" style="width:100%">Записать в дневник</button>
       </div>
     </div>
   </div>
@@ -220,6 +229,14 @@ html.hc .tlab{pointer-events:auto;cursor:pointer;background:rgba(6,17,23,.82);co
 .stats div{flex:1 1 110px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
 .stats b{display:block;font-size:20px}
 .stats span{font-size:13px;color:var(--mute)}
+.sc figure{margin:0;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#04151b;aspect-ratio:16/10}
+.sc figure img{width:100%;height:100%;object-fit:cover;display:block}
+.sc figure figcaption{position:absolute;left:0;right:0;bottom:0;padding:6px 10px;font-size:12px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#e2f6f1}
+.ph{display:flex;gap:6px}.ph .btn{min-height:40px;font-size:14px;padding:0 12px}
+.trkleg{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mute);flex-wrap:wrap}.trkleg i{width:14px;height:6px;border-radius:3px;display:inline-block}
+.wres{display:grid;gap:8px;margin-top:12px}.wres .btn{justify-content:flex-start;text-align:left;min-height:48px}
+.wcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px;margin-top:14px}@media(max-width:700px){.wcard{grid-template-columns:minmax(0,1fr)}}
+.wcard img{width:100%;border-radius:14px;border:1px solid var(--line)}
 .chip{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
 .sc.gold{border-color:var(--gold);background:linear-gradient(160deg,#211c08,var(--panel))}
 html.hc .sc.gold{background:#000}
@@ -230,16 +247,18 @@ html.hc #ovSvg{background:#000}
 </style>
 <section id="archive" role="tabpanel" aria-labelledby="t-archive" hidden>
   <h2 style="font-size:clamp(24px,4vw,34px);margin-bottom:8px">Архив штормов</h2>
-  <p class="mute" style="margin:0 0 14px;max-width:70ch">Самые знаменитые ураганы, тайфуны и циклоны. Маршруты упрощены по ключевым точкам, цифры округлены. Ветер указан как устойчивый, по оценке за 1 минуту.</p>
+  <p class="mute" style="margin:0 0 14px;max-width:70ch">Самые знаменитые ураганы, тайфуны и циклоны. Маршруты упрощены по ключевым точкам, цифры округлены. Ветер указан как устойчивый, по оценке за 1 минуту. Нет нужного шторма? Нажми «В Википедии» — найдём любой.</p>
   <form id="arForm" class="row" style="flex-wrap:nowrap" autocomplete="off" role="search">
     <label for="arQ" style="position:absolute;left:-9999px">Поиск по архиву</label>
     <input class="inp" id="arQ" name="arQ" placeholder="Имя, год, океан или слово: «рекорд», «Флорида», «2005»">
+    <button class="btn" type="button" id="arWiki">В Википедии</button>
     <button class="btn" type="button" id="arClear">Сброс</button>
   </form>
   <p class="lbl" style="margin-top:14px">Океан</p>
   <div class="row" id="fOcean" role="group" aria-label="Фильтр по океану"></div>
   <p class="lbl" style="margin-top:12px">Сила</p>
   <div class="row" id="fCat" role="group" aria-label="Фильтр по силе"></div>
+  <div id="wikiOut" aria-live="polite"></div>
   <p id="arCount" class="mute" style="margin:14px 0 0" aria-live="polite"></p>
   <div class="cards" id="arCards"></div>
 
@@ -258,7 +277,7 @@ html.hc #ovSvg{background:#000}
         <button class="btn" type="submit">Ок</button>
       </form>
       <p class="lbl" style="margin-top:14px">Шторм</p>
-      <div class="row" id="ovStorms" role="group" aria-label="Какой шторм"></div>
+      <select class="inp" id="ovStorms" aria-label="Какой шторм"></select>
       <div id="ovText" style="margin-top:14px" aria-live="polite"></div>
     </div>
   </div>
@@ -281,15 +300,15 @@ html.hc #ovSvg{background:#000}
 </style>
 <section id="sim" role="tabpanel" aria-labelledby="t-sim" hidden>
   <h2 style="font-size:clamp(24px,4vw,34px);margin-bottom:8px">Симулятор циклона</h2>
-  <p class="mute" style="margin:0 0 16px;max-width:70ch">Собери погоду над океаном и посмотри, родится ли шторм. Это упрощённая модель: она показывает, какие условия важны, но не прогнозирует настоящую погоду.</p>
+  <p class="mute" style="margin:0 0 16px;max-width:70ch">Собери погоду над океаном и посмотри, родится ли шторм. Кнопки «−» и «+» можно зажать, чтобы значение менялось быстро. Ниже — игра «Веди шторм». Это упрощённая модель: она показывает, какие условия важны, но не прогнозирует настоящую погоду.</p>
   <div class="sim">
     <div class="card">
       <p class="lbl">Готовые сценарии</p>
       <div class="row" id="simPresets" role="group" aria-label="Сценарии"></div>
       <div style="display:grid;gap:14px;margin-top:18px">
-        <div><p class="lbl">Температура поверхности океана</p><div class="param"><button class="btn sq" data-p="sst" data-d="-1" aria-label="Холоднее">−</button><output id="oSst" aria-live="polite"></output><button class="btn sq" data-p="sst" data-d="1" aria-label="Теплее">+</button></div></div>
-        <div><p class="lbl">Влажность воздуха</p><div class="param"><button class="btn sq" data-p="hum" data-d="-10" aria-label="Суше">−</button><output id="oHum" aria-live="polite"></output><button class="btn sq" data-p="hum" data-d="10" aria-label="Влажнее">+</button></div></div>
-        <div><p class="lbl">Широта (расстояние от экватора)</p><div class="param"><button class="btn sq" data-p="lat" data-d="-5" aria-label="Ближе к экватору">−</button><output id="oLat" aria-live="polite"></output><button class="btn sq" data-p="lat" data-d="5" aria-label="Дальше от экватора">+</button></div></div>
+        <div><p class="lbl">Температура поверхности океана</p><div class="param"><button class="btn sq" data-p="sst" data-d="-0.5" aria-label="Холоднее на полградуса">−</button><output id="oSst" aria-live="polite"></output><button class="btn sq" data-p="sst" data-d="0.5" aria-label="Теплее на полградуса">+</button></div></div>
+        <div><p class="lbl">Влажность воздуха</p><div class="param"><button class="btn sq" data-p="hum" data-d="-1" aria-label="Суше на 1 процент">−</button><output id="oHum" aria-live="polite"></output><button class="btn sq" data-p="hum" data-d="1" aria-label="Влажнее на 1 процент">+</button></div></div>
+        <div><p class="lbl">Широта (расстояние от экватора)</p><div class="param"><button class="btn sq" data-p="lat" data-d="-1" aria-label="Ближе к экватору на 1 градус">−</button><output id="oLat" aria-live="polite"></output><button class="btn sq" data-p="lat" data-d="1" aria-label="Дальше от экватора на 1 градус">+</button></div></div>
         <div><p class="lbl">Сдвиг ветра (разница ветра внизу и на высоте)</p><div class="row" id="shearBtns" role="group" aria-label="Сдвиг ветра"></div></div>
         <div><p class="lbl">Полушарие</p><div class="row" id="hemiBtns" role="group" aria-label="Полушарие"></div></div>
       </div>
@@ -300,15 +319,19 @@ html.hc #ovSvg{background:#000}
       <h3 id="stName" style="font-size:22px;margin:8px 0 4px"></h3>
       <p id="stSub" class="mute" style="margin:0"></p>
       <ul class="why" id="stWhy" style="padding-left:20px;margin:12px 0 0"></ul>
+      <button class="btn pri" id="sim3d" style="margin-top:14px;width:100%">Посмотреть этот шторм в 3D</button>
     </div>
   </div>
   <div class="card" style="margin-top:16px">
     <h3 style="font-size:20px;margin-bottom:12px">Как из тёплой воды получается ураган</h3>
     <ol id="howSteps" style="margin:0;padding-left:22px;display:grid;gap:8px"></ol>
   </div>
+  <div id="steer"></div>
 </section>
 
 <section id="lab" role="tabpanel" aria-labelledby="t-lab" hidden></section>
+
+<section id="diary" role="tabpanel" aria-labelledby="t-diary" hidden></section>
 
 <!-- ============ UNITS ============ -->
 <style>
@@ -379,29 +402,13 @@ html.hc .ruler .bar{background:#fff}
 .fb{margin-top:14px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line)}
 .fb.ok{border-color:var(--acc)}.fb.no{border-color:var(--warn)}
 </style>
-<section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
-  <h2 style="font-size:clamp(24px,4vw,34px);margin-bottom:8px">Квиз</h2>
-  <p class="mute" style="margin:0 0 16px">Отвечай кнопкой или пиши словами. После ответа будет короткое объяснение.</p>
-  <div class="card" style="max-width:860px">
-    <p class="lbl" id="qNum"></p>
-    <h3 id="qText" style="font-size:clamp(20px,3vw,26px);line-height:1.25"></h3>
-    <div class="qopts" id="qOpts"></div>
-    <form id="qForm" class="row" style="flex-wrap:nowrap;margin-top:12px" autocomplete="off">
-      <label for="qIn" style="position:absolute;left:-9999px">Ответ текстом</label>
-      <input class="inp" id="qIn" name="qIn" placeholder="…или напиши ответ сам">
-      <button class="btn" type="submit">Ответить</button>
-    </form>
-    <div id="qFb" aria-live="polite"></div>
-    <div class="row" style="margin-top:14px">
-      <button class="btn pri" id="qNext">Следующий вопрос</button>
-    </div>
-  </div>
-</section>
+<section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden></section>
 </main>
 
-<footer class="wrap mute" style="padding-bottom:32px;font-size:14px">Данные: NASA EONET, USGS, Open-Meteo. Архивные цифры: NOAA, JMA, JTWC и метеослужбы стран, округлённо. Текстура Земли: NASA Blue Marble.</footer>
+<footer class="wrap mute" style="padding-bottom:32px;font-size:14px">Данные: NASA EONET, USGS, Open-Meteo. Архивные цифры: NOAA, JMA, JTWC и метеослужбы стран, округлённо. Текстура Земли: NASA Blue Marble. Снимки штормов и статьи: Википедия.</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="storms2.js"></script>
 <script src="lab.js"></script>
 <script>
 {
@@ -412,6 +419,7 @@ const fmt=(n,d=0)=>Number(n).toLocaleString('ru-RU',{maximumFractionDigits:d,min
 const toast=(t)=>{const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',4200)};
 const norm=s=>String(s||'').toLowerCase().replace(/ё/g,'е').trim();
 
+const emit=a=>{try{dispatchEvent(new CustomEvent('sp:act',{detail:a}))}catch(e){}};
 let EARTH='https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-day.jpg';
 
 /* speech */
@@ -440,7 +448,7 @@ const OCEANS={atl:'Атлантика',epac:'Тихий, восток',wpac:'Т�
 const STORMS=[
 {id:'katrina',name:'Катрина',en:'Katrina',year:2005,type:'Ураган',ocean:'atl',wind:280,pres:902,dates:'23–31 августа 2005',place:'Багамы, Флорида, Луизиана',
  radii:{gale:370,hurr:165,eye:40},tags:'новый орлеан нагон дамбы сша',
- story:'Пик пришёлся на 5-ю категорию над Мексиканским заливом. К берегу Луизианы Катрина ослабла до 3-й, но штормовой нагон прорвал дамбы Нового Орлеана, и 80% города ушло под воду. Около 1800 погибших, один из самых дорогих ураганов в истории США.',
+ story:'Пик пришёлся на 5-ю категорию над Мексиканским заливом. К берегу Луизианы Катрина ослабла до 3-й, но штормовой нагон прорвал дамбы Нового Орлеана, и 80% города ушло под воду. По разным подсчётам, погибли от 1400 до 1800 человек. Один из самых дорогих ураганов в истории США.',
  sci:['Мексиканский залив в конце августа прогрелся почти до 30 °C. Для урагана это как запасной бак топлива: тёплая вода испаряется, а пар, превращаясь в облака, отдаёт тепло и раскручивает шторм.','Нагон — это не волна, а горб из воды. Низкое давление в центре чуть приподнимает море, а ветер толкает этот горб на берег.'],
  trk:[[23.1,-75.1],[24.5,-77.5],[26.0,-79.6],[25.6,-81.2],[24.8,-83.0],[25.0,-84.6],[25.7,-86.0],[26.9,-88.1],[28.2,-89.6],[29.3,-89.6],[30.2,-89.6],[31.9,-89.1],[34.1,-88.6],[37.0,-87.0]],peak:7},
 {id:'haiyan',name:'Хайян',en:'Haiyan (Yolanda)',year:2013,type:'Тайфун',ocean:'wpac',wind:315,pres:895,dates:'3–11 ноября 2013',place:'Филиппины, Вьетнам',
@@ -509,15 +517,17 @@ const STORMS=[
  sci:['В Южной Атлантике вода холоднее, а сдвиг ветра почти всегда сильный. Две причины, почему ураганы там почти невозможны.','Катарина родилась не из тропической волны, а из обычного циклона умеренных широт, который «перестроился» над тёплой водой.'],
  trk:[[-28.5,-41.0],[-29.3,-42.5],[-29.6,-44.0],[-29.4,-45.5],[-29.0,-47.0],[-28.6,-48.6],[-28.3,-49.8]],peak:5}
 ];
+if(window.EXTRA_STORMS)STORMS.push(...window.EXTRA_STORMS);
+STORMS.forEach(s=>Object.assign(s,(window.STORM_META||{})[s.id]||{}));
 const ARTEM={id:'artem',name:'Артём',en:'Artyom',year:'∞',type:'Ураган',ocean:'home',wind:null,pres:760,dates:'формируется каждый год 10 января',place:'Солнечногорск и Москва',
  tags:'артем артём пасхалка новый год день рождения',gold:true,
  story:'Редчайшее явление: формируется в Подмосковье, хотя тёплого океана рядом нет. Энергию берёт из любопытства и с каждым годом набирает силу. Маршрут предсказать невозможно, но метеорологи уверены, что он будет интересным.',
  sci:['Ветер: попутный, всегда.','Давление: 760 мм рт. ст. — идеально спокойное, ведь давить на него никто не собирается.','Категория: шкала Саффира–Симпсона заканчивается на 5, дальше начинается Артём.'],
- letter:"Артём, с Новым годом!\n\nЭто твой собственный штормовой пульт. Здесь живые шторма и землетрясения со всей планеты, архив великих ураганов и симулятор, в котором можно самому собрать циклон из тёплой воды и ветра.\n\nПусть в новом году у тебя будет попутный ветер, давление только нормальное, а все бури — интересные и на экране.\n\nА 10 января — с днём рождения! Ураган твоего имени набирает силу, и я этому очень рад.\n\nПапа",
+ letter:'',
  trk:[[56.86,35.9],[56.6,36.4],[56.33,36.73],[56.18,36.98],[55.99,37.21],[55.76,37.62],[55.62,37.35],[55.8,36.95],[56.05,36.9],[56.18,36.98]],peak:3};
 
 /* ======== tabs ======== */
-const TABS=['globe','radar','archive','sim','lab','units','quiz'];
+const TABS=['globe','radar','archive','sim','lab','diary','units','quiz'];
 let globeReady=false;
 function go(id,push=true){
   if(!TABS.includes(id))id='globe';
@@ -528,6 +538,9 @@ function go(id,push=true){
   if(id==='archive')drawOverlay();
   if(id==='sim')renderSim();
   if(window.LAB){if(id==='lab')LAB.show();else LAB.hide()}
+  if(id==='diary'&&window.DIARY)DIARY.show();
+  if(id==='quiz'&&window.QUIZ)QUIZ.show();
+  if(window.STEER){if(id==='sim')STEER.show();else STEER.hide()}
 }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab)});
 $('#tabs').addEventListener('keydown',e=>{const i=TABS.findIndex(t=>document.getElementById('t-'+t)===document.activeElement);if(i<0)return;let j=null;if(e.key==='ArrowRight')j=(i+1)%TABS.length;if(e.key==='ArrowLeft')j=(i+TABS.length-1)%TABS.length;if(j!=null){e.preventDefault();document.getElementById('t-'+TABS[j]).focus();go(TABS[j])}});
@@ -550,15 +563,21 @@ function renderLayerBtns(){
 }
 $('#layerBtns').addEventListener('click',e=>{const b=e.target.closest('[data-layer]');if(!b)return;layerOn[b.dataset.layer]=!layerOn[b.dataset.layer];store.set('layers',layerOn);renderLayerBtns();refresh()});
 
+let wikiMarks=[];
 function archiveMarkers(){
   const all=[...STORMS,ARTEM];
-  return all.map(s=>{const p=s.trk[s.peak]||s.trk[0];const c=s.gold?'#ffd166':CATCOL[sscat(s.wind)];
+  return wikiMarks.concat(all.map(s=>{const p=s.trk[s.peak]||s.trk[0];const c=s.gold?'#ffd166':CATCOL[sscat(s.wind)];
     return {kind:'archive',id:s.id,lat:p[0],lng:p[1],color:c,size:s.gold?0.7:0.55,alt:0.03,title:`${s.type} ${s.name}, ${s.year}`,
       sub:s.gold?'Секретный объект':`${OCEANS[s.ocean]} · ${catName(sscat(s.wind))}`,
       lines:s.gold?[['Где','Солнечногорск и Москва'],['Когда','10 января'],['Сила','растёт']]:[['Ветер в пике',fmt(s.wind)+' км/ч'],['Давление',fmt(s.pres)+' гПа'],['Даты',s.dates],['Где',s.place]],
-      summary:s.story,storm:s,path:s.trk}})
+      summary:s.story,storm:s,path:s.trk}}))
 }
-function liveMarkers(){let m=[];LAYERS.forEach(l=>{if(layerOn[l.k])m=m.concat(live[l.k])});return m}
+let zTier=0;
+function declutter(){if(document.getElementById('globe').hidden)return;if(globe)setZoom(globe.pointOfView().altitude);const els=[...document.querySelectorAll('#globeEl .tlab')].sort((a,b)=>(+b.dataset.p||0)-(+a.dataset.p||0));const kept=[];
+  els.forEach(el=>{el.style.visibility='';const r=el.getBoundingClientRect();if(!r.width)return;const hit=kept.some(v=>!(r.right<v.left-2||r.left>v.right+2||r.bottom<v.top-1||r.top>v.bottom+1));if(hit&&el.dataset.p!=='100')el.style.visibility='hidden';else kept.push(r)})}
+setInterval(declutter,350);
+function liveMarkers(){let m=[];LAYERS.forEach(l=>{if(layerOn[l.k])m=m.concat(l.k==='temp'?live.temp.filter(x=>x.tier<=zTier):live[l.k])});return m}
+function setZoom(alt){const t=alt>1.75?0:alt>0.95?1:2;const el=$('#globeEl');if(el){el.classList.toggle('z1',t>=1);el.classList.toggle('z2',alt<1.25)}if(t!==zTier){zTier=t;if(mode==='live')refresh()}}
 function current(){return mode==='live'?liveMarkers():archiveMarkers()}
 
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
@@ -588,8 +607,9 @@ function buildGlobe(){
    .pathPoints('path').pathPointLat(p=>p[0]).pathPointLng(p=>p[1]).pathPointAlt(0.012).pathColor(d=>d.color).pathStroke(2.2)
    .pathDashLength(0.12).pathDashGap(0.012).pathDashAnimateTime(14000).onPathClick(d=>select(d))
    .ringLat('lat').ringLng('lng').ringColor(()=>t=>`rgba(255,138,61,${1-t})`).ringMaxRadius(5).ringPropagationSpeed(2.5).ringRepeatPeriod(1400)
-   .htmlLat('lat').htmlLng('lng').htmlAltitude(0.01).htmlElement(d=>{const b=document.createElement('button');b.className='tlab';b.style.borderColor=d.color;b.innerHTML=`<span class="c">${esc(d.city)} </span>${esc(d.t)}`;b.setAttribute('aria-label',d.title);b.onclick=e=>{e.stopPropagation();select(d)};return b});
+   .htmlLat('lat').htmlLng('lng').htmlAltitude(0.01).htmlElement(d=>{const w=document.createElement('div');const b=document.createElement('button');w.appendChild(b);b.className='tlab';b.style.borderColor=d.color;b.innerHTML=`<span class="wi" aria-hidden="true">${d.wi||''}</span><span class="c">${esc(d.city)} </span>${esc(d.t)}`;b.dataset.key=d.city;b.dataset.p=d.rank>=90?100:d.tier===0?50:d.tier===1?20:10;if(d.rank>=90)b.classList.add('home');b.setAttribute('aria-label',d.title);b.onclick=e=>{e.stopPropagation();select(d)};return w});
   globe.pointOfView(DEFAULT_POV,0);
+  try{globe.onZoom(p=>{clearTimeout(setZoom.t);setZoom.t=setTimeout(()=>setZoom(p.altitude),120)})}catch(e){}
   {const alts=[EARTH,'https://unpkg.com/three-globe@2.31.0/example/img/earth-day.jpg','https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-dark.jpg'];const tryI=i=>{if(i>=alts.length){try{globe.globeImageUrl(null);globe.globeMaterial().color.set('#1d5a78')}catch(e){}return}const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{if(i>0)globe.globeImageUrl(alts[i])};im.onerror=()=>tryI(i+1);im.src=alts[i]};tryI(0)}
   const c=globe.controls();c.autoRotate=store.get('rot',true);c.autoRotateSpeed=0.45;
   $('#zRot').setAttribute('aria-pressed',c.autoRotate);
@@ -606,7 +626,7 @@ function buildFlat(){
   $('#zRot').disabled=true;
   toast('3D недоступно на этом устройстве, показываю плоскую карту.');
 }
-function flatApply(){const z=$('#zoomer');if(!z)return;z.style.transformOrigin=`${flat.cx}% ${flat.cy}%`;z.style.transform=`scale(${flat.scale})`}
+function flatApply(){const z=$('#zoomer');if(!z)return;setZoom(flat.scale>=4?0.6:flat.scale>=2?1.2:2.4);z.style.transformOrigin=`${flat.cx}% ${flat.cy}%`;z.style.transform=`scale(${flat.scale})`}
 function drawFlat(ms){
   const pathsSvg=ms.filter(m=>m.path).map(m=>{let segs=[[]];m.path.forEach((p,i)=>{if(i&&Math.abs(p[1]-m.path[i-1][1])>180)segs.push([]);segs[segs.length-1].push(`${(p[1]+180).toFixed(2)},${(90-p[0]).toFixed(2)}`)});return segs.map(s=>`<polyline points="${s.join(' ')}" fill="none" stroke="${m.color}" stroke-width="0.6" vector-effect="non-scaling-stroke" style="stroke-width:3px"/>`).join('')}).join('');
   $('#flatSvg').innerHTML=pathsSvg;
@@ -632,13 +652,14 @@ function renderList(ms){
    :`<p class="mute" style="margin:0">Сейчас здесь пусто. Включи другие слои или переключись на «Архив».</p>`;
   $('#evList').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const m=ms.find(x=>(x.uid||x.id)===b.dataset.id);if(m)select(m)};
 }
-function zoomLinks(m){const la=m.lat.toFixed(2),lo=m.lng.toFixed(2);return `<div class="row" style="margin-top:12px"><a class="btn" href="https://zoom.earth/maps/satellite/#view=${la},${lo},6z" target="_blank" rel="noopener">Zoom Earth</a><a class="btn" href="https://www.windy.com/?${la},${lo},6" target="_blank" rel="noopener">Windy</a>${m.storm?`<button class="btn" id="evArch">В архиве</button>`:''}</div>`}
+function zoomLinks(m){const la=m.lat.toFixed(2),lo=m.lng.toFixed(2);return `<div class="row" style="margin-top:12px"><a class="btn" href="https://zoom.earth/maps/satellite/#view=${la},${lo},6z" target="_blank" rel="noopener">Zoom Earth</a><a class="btn" href="https://www.windy.com/?${la},${lo},6" target="_blank" rel="noopener">Windy</a>${m.storm?`<button class="btn" id="evArch">В архиве</button>`:''}<button class="btn" id="evDiary">В дневник</button></div>`}
 function select(m){
-  selected=m;
+  selected=m;if(m.storm&&m.storm.id==='artem')emit('artem-globe');
   const latS=`${Math.abs(m.lat).toFixed(2)}° ${m.lat>=0?'с. ш.':'ю. ш.'}, ${Math.abs(m.lng).toFixed(2)}° ${m.lng>=0?'в. д.':'з. д.'}`;
   const lines=[['Координаты',latS],...(m.lines||[])];
   if(m.kind==='temp'&&liveLoaded)m.summary=nearText(m);
   $('#evCard').innerHTML=`<p class="lbl" style="color:${m.color}">${esc(m.sub||'')}</p><h3>${esc(m.title)}</h3><dl class="kv">${lines.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>${m.summary?`<p style="margin:0">${esc(m.summary)}</p>`:''}${m.storm&&m.storm.letter?`<div class="letter">${esc(m.storm.letter)}</div>`:''}${zoomLinks(m)}`;
+  const ed=$('#evDiary');if(ed)ed.onclick=()=>{if(!window.DIARY)return;const tc=m.kind==='temp';DIARY.compose({tag:tc?'':m.title,place:tc?m.city:'',lat:m.lat,lon:m.lng,ev:tc?null:{title:m.title,sub:m.sub||'',lines:(m.lines||[]).slice(0,4)}})};
   const ea=$('#evArch');if(ea)ea.onclick=()=>{go('archive');setTimeout(()=>{const c=document.getElementById('sc-'+m.storm.id);if(c){c.scrollIntoView({behavior:'smooth',block:'start'});c.focus()}},60)};
   if(globe){const c=globe.controls();c.autoRotate=false;$('#zRot').setAttribute('aria-pressed','false');globe.pointOfView({lat:m.lat,lng:m.lng,altitude:m.path?1.3:1.1},1200)}
   else if(flat){flat.scale=2.5;flat.cx=(m.lng+180)/3.6;flat.cy=(90-m.lat)/1.8;flatApply()}
@@ -662,7 +683,7 @@ async function eonet(cat,limit){const d=await getJSON(`https://eonet.gsfc.nasa.g
 let liveErr=[];
 async function loadLive(){
   if(liveLoaded)return;liveLoaded=true;liveErr=[];
-  setStatus('Связываюсь с NASA, USGS и Open-Meteo…');
+  if(!liveAt)setStatus('Связываюсь с NASA, USGS и Open-Meteo…');
   const jobs=[
    eonet('severeStorms',50).then(evs=>{live.storm=evs.map(e=>{const gs=(e.geometry||[]).filter(g=>g.type==='Point').sort((a,b)=>new Date(a.date)-new Date(b.date));if(!gs.length)return null;const g=gs[gs.length-1];const kt=g.magnitudeUnit==='kts'?g.magnitudeValue:null;const kmh=kt?kt*1.852:null;const cat=kmh?sscat(kmh):-1;const p=[g.coordinates[1],g.coordinates[0]];
      return {kind:'storm',uid:e.id,lat:p[0],lng:p[1],color:CATCOL[cat],size:0.6,alt:0.04,rank:100+(kt||0),title:ruStorm(e.title),sub:`Активный шторм · ${kmh?catName(cat):'сила уточняется'}`,
@@ -675,10 +696,15 @@ async function loadLive(){
      lines:[['Магнитуда',m.toFixed(1)],['Глубина',fmt(c[2])+' км'],['Время',when(f.properties.time)]],summary:m>=6?'Сильное землетрясение: такое ощущается на сотни километров.':'Умеренный толчок. Каждый шаг магнитуды — примерно в 32 раза больше энергии.'}})}).catch(()=>liveErr.push('землетрясения')),
    loadTemps()
   ];
-  await Promise.all(jobs);
+  await Promise.all(jobs);liveAt=Date.now();
   refresh();liveStatus();
 }
-const TCITIES=[['Солнечногорск',56.18,36.98],['Москва',55.76,37.62],['Батуми',41.64,41.63],['Санкт-Петербург',59.94,30.31],['Мурманск',68.97,33.08],['Оймякон',63.46,142.79],['Якутск',62.03,129.73],['Новосибирск',55.03,82.92],['Владивосток',43.12,131.89],['Сочи',43.6,39.73],['Рейкьявик',64.15,-21.94],['Лондон',51.51,-0.13],['Каир',30.04,31.24],['Найроби',-1.29,36.82],['Кейптаун',-33.92,18.42],['Дубай',25.2,55.27],['Дели',28.61,77.21],['Пекин',39.9,116.4],['Токио',35.68,139.69],['Манила',14.6,120.98],['Сингапур',1.35,103.82],['Дарвин',-12.46,130.84],['Сидней',-33.87,151.21],['Окленд',-36.85,174.76],['Анкоридж',61.22,-149.9],['Нью-Йорк',40.71,-74.01],['Майами',25.76,-80.19],['Мехико',19.43,-99.13],['Рио-де-Жанейро',-22.91,-43.17],['Буэнос-Айрес',-34.6,-58.38],['Станция Восток',-78.46,106.84]];
+let liveAt=0;
+function reloadLive(){if(!liveAt)return;liveLoaded=false;loadLive()}
+setInterval(()=>{if(!document.hidden&&liveAt&&Date.now()-liveAt>15*60e3)reloadLive()},60e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&liveAt&&Date.now()-liveAt>15*60e3)reloadLive()});
+const TCITIES=[['Солнечногорск',56.18,36.98,0],['Москва',55.76,37.62,0],['Батуми',41.64,41.63,0],['Тбилиси',41.72,44.79,0],['Санкт-Петербург',59.94,30.31,0],['Оймякон',63.46,142.79,0],['Новосибирск',55.03,82.92,0],['Владивосток',43.12,131.89,0],['Рейкьявик',64.15,-21.94,0],['Лондон',51.51,-0.13,0],['Париж',48.86,2.35,0],['Каир',30.04,31.24,0],['Найроби',-1.29,36.82,0],['Кейптаун',-33.92,18.42,0],['Дубай',25.2,55.27,0],['Дели',28.61,77.21,0],['Пекин',39.9,116.4,0],['Токио',35.68,139.69,0],['Сидней',-33.87,151.21,0],['Анкоридж',61.22,-149.9,0],['Нью-Йорк',40.71,-74.01,0],['Лос-Анджелес',34.05,-118.24,0],['Мехико',19.43,-99.13,0],['Рио-де-Жанейро',-22.91,-43.17,0],['Буэнос-Айрес',-34.6,-58.38,0],['Станция Восток',-78.46,106.84,0],['Мурманск',68.97,33.08,1],['Якутск',62.03,129.73,1],['Сочи',43.6,39.73,1],['Екатеринбург',56.84,60.6,1],['Казань',55.8,49.1,1],['Красноярск',56.01,92.87,1],['Иркутск',52.29,104.3,1],['Мадрид',40.42,-3.7,1],['Лиссабон',38.72,-9.14,1],['Берлин',52.52,13.4,1],['Рим',41.9,12.5,1],['Стамбул',41.01,28.98,1],['Тегеран',35.69,51.39,1],['Эр-Рияд',24.71,46.68,1],['Лагос',6.52,3.38,1],['Аддис-Абеба',9.03,38.74,1],['Мумбаи',19.08,72.88,1],['Бангкок',13.76,100.5,1],['Сингапур',1.35,103.82,1],['Манила',14.6,120.98,1],['Шанхай',31.23,121.47,1],['Сеул',37.57,126.98,1],['Дарвин',-12.46,130.84,1],['Перт',-31.95,115.86,1],['Окленд',-36.85,174.76,1],['Майами',25.76,-80.19,1],['Чикаго',41.88,-87.63,1],['Торонто',43.65,-79.38,1],['Ванкувер',49.28,-123.12,1],['Хьюстон',29.76,-95.37,1],['Гавана',23.11,-82.37,1],['Богота',4.71,-74.07,1],['Лима',-12.05,-77.04,1],['Сантьяго',-33.45,-70.67,1],['Зеленоград',55.99,37.21,2],['Тверь',56.86,35.9,2],['Клин',56.33,36.73,2],['Кутаиси',42.27,42.7,2],['Ереван',40.18,44.51,2],['Баку',40.41,49.87,2],['Нижний Новгород',56.33,44.0,2],['Самара',53.2,50.15,2],['Ростов-на-Дону',47.23,39.72,2],['Краснодар',45.04,38.98,2],['Калининград',54.71,20.51,2],['Архангельск',64.54,40.54,2],['Минск',53.9,27.56,2],['Киев',50.45,30.52,2],['Хельсинки',60.17,24.94,2],['Стокгольм',59.33,18.07,2],['Осло',59.91,10.75,2],['Варшава',52.23,21.01,2],['Прага',50.08,14.44,2],['Вена',48.21,16.37,2],['Барселона',41.39,2.17,2],['Ницца',43.7,7.27,2],['Афины',37.98,23.73,2],['Касабланка',33.57,-7.59,2],['Тунис',36.81,10.18,2],['Йоханнесбург',-26.2,28.05,2],['Антананариву',-18.88,47.51,2],['Алматы',43.24,76.89,2],['Ташкент',41.3,69.24,2],['Улан-Батор',47.89,106.91,2],['Карачи',24.86,67.0,2],['Калькутта',22.57,88.36,2],['Гонконг',22.32,114.17,2],['Хошимин',10.82,106.63,2],['Джакарта',-6.2,106.85,2],['Мельбурн',-37.81,144.96,2],['Брисбен',-27.47,153.03,2],['Гонолулу',21.31,-157.86,2],['Сиэтл',47.61,-122.33,2],['Сан-Франциско',37.77,-122.42,2],['Денвер',39.74,-104.99,2],['Новый Орлеан',29.95,-90.07,2],['Монреаль',45.5,-73.57,2],['Сан-Паулу',-23.55,-46.63,2],['Каракас',10.48,-66.9,2]];
+const WICON=c=>c==null?'':c===0||c===1?'☀️':c===2?'⛅':c===3?'☁️':c<=48?'🌫️':c<=57?'🌦️':c<=67?'🌧️':c<=77?'❄️':c<=82?'🌧️':c<=86?'🌨️':'⛈️';
 const tcol=t=>t<=-20?'#9ec5ff':t<=-5?'#6ec6ff':t<=5?'#38e2c6':t<=18?'#ffe066':t<=28?'#ffb347':'#ff4d6d';
 async function loadTemps(){
   try{
@@ -686,15 +712,16 @@ async function loadTemps(){
     let d=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m,weather_code,pressure_msl&timezone=auto`);
     if(!Array.isArray(d))d=[d];
     live.temp=d.map((r,i)=>{const t=r.current?.temperature_2m;if(t==null)return null;const c=TCITIES[i];const r0=Math.round(t);const s=(r0>0?'+':r0<0?'−':'')+Math.abs(r0)+'°';
-      return {kind:'temp',uid:'t'+i,lat:c[1],lng:c[2],color:tcol(t),label:`${c[0]} ${s}`,city:c[0],t:s,rank:i<3?90:1,title:`${c[0]}: ${s}`,sub:'Температура сейчас · Open-Meteo',city:c[0],t:s,raw:r.current,lines:[['Температура',s+'C'],['Погода',WMO[r.current.weather_code]||'—'],['Ветер',fmt(r.current.wind_speed_10m)+' км/ч']],summary:''}}).filter(Boolean);
+      return {kind:'temp',uid:'t'+i,lat:c[1],lng:c[2],tier:c[3],wi:WICON(r.current.weather_code),color:tcol(t),label:`${c[0]} ${s}`,city:c[0],t:s,rank:i<4?90:c[3]===0?5:1,title:`${c[0]}: ${s}`,sub:'Температура сейчас · Open-Meteo',city:c[0],t:s,raw:r.current,lines:[['Температура',s+'C'],['Погода',WMO[r.current.weather_code]||'—'],['Ветер',fmt(r.current.wind_speed_10m)+' км/ч']],summary:''}}).filter(Boolean);
   }catch(e){liveErr.push('температура')}
 }
 function liveStatus(){
   if(mode!=='live')return;
+  const upd=liveAt?` Обновлено в ${new Date(liveAt).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}, обновляется каждые 15 минут.`:'';
   const n=live.storm.length;
   let t=n?`Активных штормов: ${n}. Нажми на оранжевые круги.`:'Активных тропических штормов сейчас нет. В декабре–апреле сезон идёт в Южном полушарии: у Австралии, Мадагаскара и Фиджи. Загляни в «Архив».';
   if(liveErr.length){t=liveErr.length>=5?'Не получилось загрузить живые данные (нет интернета или сервисы недоступны). Включаю «Архив», он работает всегда.':`${t} Не загрузилось: ${liveErr.join(', ')}.`;if(liveErr.length>=5){setStatus(t);setMode('archive');setStatus(t);return}}
-  setStatus(t);
+  setStatus(t+upd);
 }
 
 
@@ -729,7 +756,7 @@ async function weather(name,lat,lon){
   $('#wxOut').innerHTML='<p class="mute">Запрашиваю погоду…</p>';$('#wxOut').onclick=null;
   try{
     const d=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_gusts_10m_max&timezone=auto&forecast_days=7`);
-    const c=d.current,dl=d.daily;lastWx={name,lat,lon};
+    const c=d.current,dl=d.daily;lastWx={name,lat,lon};emit('wx:'+name);
     const t=v=>(v>0?'+':'')+Math.round(v)+'°';
     const danger=dl.weather_code.map((w,i)=>({w,i})).filter(x=>x.w>=95||dl.wind_gusts_10m_max[x.i]>=72);
     const days=dl.time.map((dt,i)=>{const dd=new Date(dt+'T12:00');return `<div><b>${dd.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric'})}</b><br>${t(dl.temperature_2m_max[i])} / ${t(dl.temperature_2m_min[i])}<br><span class="mute">${esc(WMO[dl.weather_code[i]]||'')}</span><br><span class="mute">порывы ${fmt(dl.wind_gusts_10m_max[i])} км/ч</span></div>`}).join('');
@@ -749,8 +776,7 @@ function renderFavs(){const f=store.get('favs',[]);$('#favEmpty').style.display=
   $('#favs').innerHTML=f.map((x,i)=>`<span class="fav"><button class="btn" data-f="${i}">${esc(x.name)}</button><button class="btn" data-x="${i}" aria-label="Убрать ${esc(x.name)} из избранного">×</button></span>`).join('')}
 $('#favs').onclick=e=>{const f=store.get('favs',[]);const a=e.target.closest('[data-f]'),x=e.target.closest('[data-x]');if(a){const p=f[+a.dataset.f];weather(p.name,p.lat,p.lon)}if(x){f.splice(+x.dataset.x,1);store.set('favs',f);renderFavs()}};
 renderFavs();
-$('#notes').value=store.get('notes','');
-$('#notes').addEventListener('input',()=>{store.set('notes',$('#notes').value);$('#notesSaved').textContent='Сохранено '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})});
+$('#wxDiary').onclick=()=>{if(!window.DIARY)return;const w=lastWx;DIARY.compose(w?{place:w.name,lat:w.lat,lon:w.lon}:{})};
 
 /* ======== ARCHIVE ======== */
 const fO=[['all','Все'],...Object.entries(OCEANS)];
@@ -762,8 +788,39 @@ $('#fOcean').onclick=e=>{const b=e.target.closest('[data-o]');if(b){arF.o=b.data
 $('#fCat').onclick=e=>{const b=e.target.closest('[data-c]');if(b){arF.c=b.dataset.c;renderFilters();renderArchive()}};
 $('#arQ').addEventListener('input',renderArchive);
 $('#arForm').addEventListener('submit',e=>e.preventDefault());
-$('#arClear').onclick=()=>{$('#arQ').value='';arF={o:'all',c:'all'};renderFilters();renderArchive()};
+$('#arWiki').onclick=()=>wikiSearch($('#arQ').value.trim());
+$('#arForm').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#arCards').children.length){e.preventDefault();wikiSearch($('#arQ').value.trim())}});
+async function wikiSearch(q){
+  const out=$('#wikiOut');
+  if(!q){toast('Напиши имя шторма, например «Хайшен» или «Ураган Мэтью».');$('#arQ').focus();return}
+  out.innerHTML='<div class="card" style="margin-top:14px"><p class="mute" style="margin:0">Ищу в Википедии…</p></div>';
+  const api=(lang,qq)=>`https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(qq)}&srlimit=7&format=json&origin=*`;
+  try{
+    const kw=/ураган|тайфун|циклон|шторм|hurricane|typhoon|cyclone|storm/i.test(q)?q:q+' ураган OR тайфун OR циклон OR шторм';
+    let lang='ru',d=await getJSON(api('ru',kw));let r=(d.query&&d.query.search)||[];
+    if(!r.length){lang='en';d=await getJSON(api('en',/[a-z]/i.test(q)?q+' hurricane OR typhoon OR cyclone':q));r=(d.query&&d.query.search)||[]}
+    if(!r.length){out.innerHTML='<div class="card" style="margin-top:14px"><p style="margin:0">Ничего не нашлось. Попробуй написать имя по-другому или по-английски: «Matthew», «Haishen».</p></div>';return}
+    out.innerHTML=`<div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><p class="lbl" style="margin:0">Нашлось в Википедии — выбери:</p><button class="btn" id="wClose" style="min-height:40px">Закрыть</button></div><div class="wres">${r.map((x,i)=>`<button class="btn" data-w="${i}">${esc(x.title)}</button>`).join('')}</div><div id="wCard"></div></div>`;
+    $('#wClose').onclick=()=>out.innerHTML='';
+    out.querySelector('.wres').onclick=e=>{const b=e.target.closest('[data-w]');if(b)wikiOpen(lang,r[+b.dataset.w].title)};
+  }catch(e){out.innerHTML='<div class="card" style="margin-top:14px"><p style="margin:0">Википедия не ответила. Проверь интернет и попробуй ещё раз.</p></div>'}
+}
+async function wikiOpen(lang,title){
+  const box=$('#wCard');box.innerHTML='<p class="mute">Загружаю статью…</p>';
+  try{
+    const d=await getJSON(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`);
+    const img=d.thumbnail&&d.thumbnail.source.replace(/\/\d+px-/,'/640px-');const url=d.content_urls&&d.content_urls.desktop.page;const co=d.coordinates;
+    box.innerHTML=`<div class="wcard">${img?`<img src="${esc(img)}" alt="${esc(d.title)}" onerror="this.remove()">`:''}<div><h3 style="font-size:22px;margin-bottom:6px">${esc(d.title)}</h3>${d.description?`<p class="lbl">${esc(d.description)}</p>`:''}<p style="margin:0">${esc(d.extract||'')}</p>
+     <div class="row" style="margin-top:12px">${co?'<button class="btn pri" id="wFly">На глобусе</button>':''}<a class="btn" href="${esc(url||'#')}" target="_blank" rel="noopener">Читать в Википедии</a><button class="btn" id="wDiary">В дневник</button></div>
+     ${co?'':'<p class="mute" style="font-size:14px;margin:10px 0 0">У этой статьи нет координат, поэтому точку на глобусе не поставить.</p>'}</div></div>`;
+    if(co)$('#wFly').onclick=()=>{const id='w-'+d.pageid;wikiMarks=wikiMarks.filter(x=>x.id!==id);const mk={kind:'archive',id,lat:co.lat,lng:co.lon,color:'#ffffff',size:0.6,alt:0.03,title:d.title,sub:'Найдено в Википедии',lines:[],summary:d.extract||''};wikiMarks.push(mk);go('globe');setTimeout(()=>{if(mode!=='archive')setMode('archive');else refresh();const wait=()=>{if(!globeReady)return setTimeout(wait,150);refresh();select(mk)};wait()},60)};
+    $('#wDiary').onclick=()=>window.DIARY&&DIARY.compose({tag:d.title,text:''});
+  }catch(e){box.innerHTML='<p>Статья не загрузилась. Попробуй ещё раз.</p>'}
+}
+$('#arClear').onclick=()=>{$('#wikiOut').innerHTML='';$('#arQ').value='';arF={o:'all',c:'all'};renderFilters();renderArchive()};
 
+function ptWind(s,i){const n=s.trk.length-1,p=s.peak;if(i<=p)return s.wind*(0.4+0.6*(p?i/p:1));return s.wind*(1-0.62*(i-p)/Math.max(1,n-p))}
+function segs(s,unwrap,px,py,sw){let o='';for(let i=1;i<s.trk.length;i++){const w=(ptWind(s,i-1)+ptWind(s,i))/2;o+=`<line x1="${px(unwrap[i-1]).toFixed(1)}" y1="${py(s.trk[i-1][0]).toFixed(1)}" x2="${px(unwrap[i]).toFixed(1)}" y2="${py(s.trk[i][0]).toFixed(1)}" stroke="${CATCOL[sscat(w)]}" stroke-width="${sw}" stroke-linecap="round"/>`}return o}
 function trackSvg(s){
   const W=1400,H=700;const xs=s.trk.map(p=>p[1]),ys=s.trk.map(p=>p[0]);
   let unwrap=s.trk.map(p=>p[1]);if(Math.max(...xs)-Math.min(...xs)>180)unwrap=unwrap.map(x=>x<0?x+360:x);
@@ -776,24 +833,35 @@ function trackSvg(s){
   const pk=s.trk[s.peak];
   const imgs=[0,x1>180?W:null].filter(v=>v!=null).map(o=>`<image href="${EARTH}" x="${o}" y="0" width="${W}" height="${H}" opacity=".85"/>`).join('');
   return `<svg class="trk" viewBox="${vb.map(v=>v.toFixed(1)).join(' ')}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Маршрут шторма ${esc(s.name)}">${imgs}
-   <polyline points="${pts}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>
+   ${s.gold?`<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`:segs(s,unwrap,px,py,sw)}
    <circle cx="${px(unwrap[0])}" cy="${py(s.trk[0][0])}" r="${sw*1.4}" fill="#fff"/>
    <circle cx="${px(unwrap[s.peak])}" cy="${py(pk[0])}" r="${sw*2.4}" fill="none" stroke="#fff" stroke-width="${sw/2}"/></svg>`;
 }
 function cardHtml(s){
   const cat=s.gold?null:sscat(s.wind);
-  return `<article class="card sc${s.gold?' gold':''}" id="sc-${s.id}" tabindex="-1" aria-labelledby="h-${s.id}">
-   <div class="row" style="gap:6px"><span class="chip" style="border-color:${s.gold?'#ffd166':CATCOL[cat]}">${s.gold?'Секретный объект':catName(cat)}</span><span class="chip">${esc(s.gold?'Подмосковье':OCEANS[s.ocean])}</span></div>
+  const leg=s.gold?'':`<div class="trkleg">Цвет пути — примерная сила: ${[0,1,3,5].map(c=>`<i style="background:${CATCOL[c]}"></i>${c?c+' кат.':'шторм'}`).join(' ')}</div>`;
+  const extra=s.gold?'':[s.days?`<div><b>${s.days}</b><span>${s.days%10===1&&s.days!==11?'день':(s.days%10>=2&&s.days%10<=4&&(s.days<12||s.days>14))?'дня':'дней'} жизни</span></div>`:'',s.deaths?`<div><b style="font-size:16px">${esc(s.deaths)}</b><span>погибших</span></div>`:'',s.dmg&&s.dmg!=='—'?`<div><b style="font-size:16px">${esc(s.dmg)}</b><span>ущерб</span></div>`:''].join('');
+  return `<article class="card sc${s.gold?' gold':''}" id="sc-${s.id}" tabindex="-1" aria-labelledby="h-${s.id}" data-sid="${s.id}">
+   <div class="row" style="gap:6px"><span class="chip" style="border-color:${s.gold?'#ffd166':CATCOL[cat]}">${s.gold?'Секретный объект':catName(cat)}</span><span class="chip">${esc(s.gold?'Подмосковье':OCEANS[s.ocean])}</span>${s.retired?'<span class="chip" title="Имя больше никогда не дадут другому шторму">Имя вычеркнуто</span>':''}</div>
    <h3 id="h-${s.id}">${esc(s.type)} ${esc(s.name)} <span class="mute" style="font-size:15px">${esc(s.en)}, ${esc(s.year)}</span></h3>
-   <p class="meta" style="margin:0">${esc(s.dates)} · ${esc(s.place)}</p>
-   ${trackSvg(s)}
-   <div class="stats">${s.gold?`<div><b>∞</b><span>ветер, км/ч</span></div><div><b>760</b><span>мм рт. ст.</span></div>`:`<div><b>${fmt(s.wind)}</b><span>ветер, км/ч</span></div><div><b>${fmt(s.pres)}</b><span>давление, гПа</span></div>`}</div>
+   <p class="meta" style="margin:0">${esc(s.dates)} · ${esc(s.countries||s.place)}</p>
+   ${s.wiki?`<div class="ph" role="group" aria-label="Что показать"><button class="btn" data-view="map" aria-pressed="true">Маршрут</button><button class="btn" data-view="photo" aria-pressed="false">Снимок</button></div>`:''}
+   <div data-box="map">${trackSvg(s)}</div>${s.wiki?`<figure data-box="photo" hidden><figcaption>Загружаю снимок…</figcaption></figure>`:''}
+   ${leg}
+   <div class="stats">${s.gold?`<div><b>∞</b><span>ветер, км/ч</span></div><div><b>760</b><span>мм рт. ст.</span></div>`:`<div><b>${fmt(s.wind)}</b><span>ветер, км/ч</span></div><div><b>${fmt(s.pres)}</b><span>давление, гПа</span></div>${extra}`}</div>
    <p style="margin:0">${esc(s.story)}</p>
    ${s.letter?`<details><summary>Открыть секретное сообщение</summary><div class="letter">${esc(s.letter)}</div></details>`:''}
-   <details><summary>${s.gold?'Секретные характеристики':'Под капотом науки'}</summary><ul style="margin:0;padding-left:20px">${s.sci.map(x=>`<li style="margin:6px 0">${esc(x)}</li>`).join('')}</ul></details>
+   <details><summary>${s.gold?'Секретные характеристики':'Под капотом науки'}</summary><ul style="margin:0;padding-left:20px">${s.sci.map(x=>`<li style="margin:6px 0">${esc(x)}</li>`).join('')}${s.retired?'<li style="margin:6px 0">Имя этого шторма вычеркнули из списков навсегда: так делают после самых разрушительных бурь, чтобы имя не напоминало о беде.</li>':''}</ul></details>
    <div class="row"><button class="btn" data-fly="${s.id}">На глобусе</button>${s.gold?'':`<button class="btn" data-ov="${s.id}">Над моим городом</button>`}</div>
   </article>`;
 }
+/* фото из Википедии */
+const photoCache={};
+async function wikiThumb(titles){for(const t of titles){if(photoCache[t]!==undefined){if(photoCache[t])return photoCache[t];continue}
+  try{const d=await getJSON('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t),9000);const src=d.type!=='disambiguation'&&(d.originalimage||d.thumbnail);photoCache[t]=src?{src:(d.thumbnail&&d.thumbnail.source||src.source).replace(/\/\d+px-/,'/800px-'),full:src.source,url:d.content_urls&&d.content_urls.desktop.page}:null;if(photoCache[t])return photoCache[t]}catch(e){photoCache[t]=null}}return null}
+async function showPhoto(card,s){const f=card.querySelector('[data-box=photo]');if(!f||f.dataset.done)return;f.dataset.done=1;
+  const p=await wikiThumb(s.wiki);if(!p){f.innerHTML='<figcaption style="position:static;background:none;padding:14px">Снимок не загрузился. Нужен интернет.</figcaption>';return}
+  f.innerHTML=`<img src="${esc(p.src)}" alt="Снимок: ${esc(s.type)} ${esc(s.name)}" loading="lazy" onerror="this.src='${esc(p.full)}';this.onerror=null"><figcaption>Снимок из Википедии${p.url?` · <a href="${esc(p.url)}" target="_blank" rel="noopener" style="color:#e2f6f1">источник</a>`:''}</figcaption>`}
 function renderArchive(){
   const q=norm($('#arQ').value);
   let list=STORMS.filter(s=>{
@@ -808,8 +876,9 @@ function renderArchive(){
   $('#arCards').innerHTML=list.map(cardHtml).join('');
 }
 $('#arCards').addEventListener('click',e=>{
-  const a=e.target.closest('[data-say]'),f=e.target.closest('[data-fly]'),o=e.target.closest('[data-ov]');
-  const find=id=>id==='artem'?ARTEM:STORMS.find(s=>s.id===id);
+  const a=e.target.closest('[data-say]'),f=e.target.closest('[data-fly]'),o=e.target.closest('[data-ov]'),v=e.target.closest('[data-view]');
+  if(v){const card=v.closest('.sc'),s=STORMS.find(x=>x.id===card.dataset.sid);card.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b===v));card.querySelectorAll('[data-box]').forEach(x=>x.hidden=x.dataset.box!==v.dataset.view);if(v.dataset.view==='photo')showPhoto(card,s);return}
+  const find=id=>id==='artem'?ARTEM:STORMS.find(s=>s.id===id)||wikiMarks.find(s=>s.id===id);
   if(f){const id=f.dataset.fly;go('globe');setTimeout(()=>{if(mode!=='archive')setMode('archive');const wait=()=>{if(!globeReady)return setTimeout(wait,150);const m=archiveMarkers().find(x=>x.id===id);if(m)select(m)};wait()},50)}
   if(o){ov.storm=o.dataset.ov;renderOvBtns();drawOverlay();$('#overlay').scrollIntoView({behavior:'smooth',block:'start'})}
 });
@@ -820,10 +889,10 @@ let ov={storm:'katrina',c:[56.18,36.98],cname:'Солнечногорск'};
 const OVC=[['Солнечногорск',56.18,36.98],['Москва',55.76,37.62]];
 function renderOvBtns(){
   $('#ovCenters').innerHTML=OVC.map((c,i)=>`<button class="btn" data-ci="${i}" aria-pressed="${ov.cname===c[0]}">${c[0]}</button>`).join('');
-  $('#ovStorms').innerHTML=STORMS.map(s=>`<button class="btn" data-os="${s.id}" aria-pressed="${ov.storm===s.id}">${s.name}</button>`).join('');
+  $('#ovStorms').innerHTML=[...STORMS].sort((a,b)=>a.name.localeCompare(b.name,'ru')).map(s=>`<option value="${s.id}"${ov.storm===s.id?' selected':''}>${esc(s.type)} ${esc(s.name)}, ${s.year}</option>`).join('');
 }
 $('#ovCenters').onclick=e=>{const b=e.target.closest('[data-ci]');if(b){const c=OVC[+b.dataset.ci];ov.c=[c[1],c[2]];ov.cname=c[0];renderOvBtns();drawOverlay()}};
-$('#ovStorms').onclick=e=>{const b=e.target.closest('[data-os]');if(b){ov.storm=b.dataset.os;renderOvBtns();drawOverlay()}};
+$('#ovStorms').onchange=e=>{ov.storm=e.target.value;drawOverlay()};
 $('#ovForm').addEventListener('submit',e=>{e.preventDefault();const ll=parseLL($('#ovQ').value);if(!ll){toast('Введи координаты так: 55.75, 37.62');return}ov.c=ll;ov.cname=`${ll[0]}, ${ll[1]}`;renderOvBtns();drawOverlay()});
 function drawOverlay(){
   const s=STORMS.find(x=>x.id===ov.storm);if(!s)return;
@@ -858,7 +927,12 @@ const sim=Object.assign({sst:28,hum:70,lat:15,shear:1,hemi:'N'},store.get('sim',
 const SIMP=[['Сентябрь у Флориды',{sst:29,hum:80,lat:25,shear:0,hemi:'N'}],['Экватор',{sst:30,hum:80,lat:0,shear:0,hemi:'N'}],['Холодное море',{sst:23,hum:70,lat:20,shear:0,hemi:'N'}],['Сильный сдвиг',{sst:29,hum:80,lat:15,shear:2,hemi:'N'}],['Пыль Сахары',{sst:28,hum:40,lat:15,shear:1,hemi:'N'}],['Лето у Австралии',{sst:30,hum:80,lat:15,shear:0,hemi:'S'}]];
 $('#simPresets').innerHTML=SIMP.map((p,i)=>`<button class="btn" data-sp="${i}">${p[0]}</button>`).join('');
 $('#simPresets').onclick=e=>{const b=e.target.closest('[data-sp]');if(b){Object.assign(sim,SIMP[+b.dataset.sp][1]);renderSim()}};
-document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.p,d=+b.dataset.d;const lim={sst:[20,32],hum:[30,90],lat:[0,40]}[p];sim[p]=Math.min(lim[1],Math.max(lim[0],sim[p]+d));renderSim()}));
+function simStep(b){const p=b.dataset.p,d=+b.dataset.d;const lim={sst:[20,32],hum:[30,95],lat:[0,40]}[p];sim[p]=Math.round(Math.min(lim[1],Math.max(lim[0],sim[p]+d))*10)/10;renderSim()}
+document.querySelectorAll('[data-p]').forEach(b=>{let t1=0,t2=0,held=false;const stop=()=>{clearTimeout(t1);clearInterval(t2)};
+  b.addEventListener('pointerdown',e=>{held=false;stop();t1=setTimeout(()=>{held=true;t2=setInterval(()=>simStep(b),90)},450)});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,stop));
+  b.addEventListener('click',()=>{if(held){held=false;return}simStep(b)})});
+$('#sim3d').onclick=()=>{const {st}=simCalc(sim);go('lab');setTimeout(()=>window.LAB&&LAB.simStorm&&LAB.simStorm(st,sim.hemi),80)};
 $('#shearBtns').onclick=e=>{const b=e.target.closest('[data-sh]');if(b){sim.shear=+b.dataset.sh;renderSim()}};
 $('#hemiBtns').onclick=e=>{const b=e.target.closest('[data-h]');if(b){sim.hemi=b.dataset.h;renderSim()}};
 const STAGES=[['Облачное скопление','Шторм не рождается: просто тучи над морем.'],['Тропическая депрессия','Ветер до 62 км/ч. Облака начинают закручиваться.'],['Тропический шторм','63–118 км/ч. Получает имя из списка.'],['Ураган 1–2 категории','119–177 км/ч. В центре появляется глаз.'],['Сильный ураган 3–4','178–251 км/ч. Глаз чёткий, стена облаков вокруг него как колодец.'],['Ураган 5 категории','252 км/ч и больше. Почти идеальная спираль.']];
@@ -892,10 +966,10 @@ function cycSvg(st,s){
 }
 function renderSim(){
   store.set('sim',sim);
-  $('#oSst').textContent=sim.sst+' °C';$('#oHum').textContent=sim.hum+' %';$('#oLat').textContent=sim.lat+'°';
+  $('#oSst').textContent=fmt(sim.sst,1)+' °C';$('#oHum').textContent=sim.hum+' %';$('#oLat').textContent=sim.lat+'°';
   $('#shearBtns').innerHTML=['Слабый','Средний','Сильный'].map((t,i)=>`<button class="btn" data-sh="${i}" aria-pressed="${sim.shear===i}">${t}</button>`).join('');
   $('#hemiBtns').innerHTML=[['N','Северное'],['S','Южное']].map(([k,t])=>`<button class="btn" data-h="${k}" aria-pressed="${sim.hemi===k}">${t}</button>`).join('');
-  const {st,why}=simCalc(sim);
+  const {st,why}=simCalc(sim);if(st===5)emit('sim5');
   $('#cyc').innerHTML=cycSvg(st,sim);
   $('#stBar').querySelectorAll('i').forEach((el,i)=>el.classList.toggle('on',i<=st));
   $('#stName').textContent=STAGES[st][0];$('#stSub').textContent=STAGES[st][1];
@@ -958,45 +1032,16 @@ function renderP(){
   ruler($('#pRuler'),860,1050,p,PMARK);$('#pRuler .bar').classList.add('p');$('#pMean').textContent=pMean(p);
 }
 
-/* ======== QUIZ ======== */
-const Q=[
- {q:'В какую сторону крутится ураган в Северном полушарии?',o:['Против часовой стрелки','По часовой стрелке','Каждый раз по-разному','Ураганы не вращаются'],a:0,t:['против'],e:'Против часовой. Сила Кориолиса отклоняет ветер вправо, и воздух, стекаясь к центру, закручивается против часовой. В Южном полушарии — наоборот.'},
- {q:'Какой тёплой должна быть вода, чтобы родился ураган?',o:['Хватит 15 °C','Около 20 °C','От 26,5 °C','Не меньше 40 °C'],a:2,t:['26','27'],e:'Примерно от 26,5 °C, причём тёплым должен быть слой глубиной хотя бы 50 метров. Иначе шторм перемешает воду, поднимет холодную снизу и сам себя заглушит.'},
- {q:'Чем тайфун отличается от урагана?',o:['Только океаном, где родился','Тайфун всегда сильнее','У тайфуна нет глаза','Тайфуны бывают только зимой'],a:0,t:['океан','место','ничем','назван'],e:'Ничем, кроме места. В Атлантике и на востоке Тихого океана — ураган, на западе Тихого — тайфун, в Индийском океане и у Австралии — циклон.'},
- {q:'Что обычно происходит в глазе бури?',o:['Тихо, иногда видно голубое небо','Самый сильный ливень','Самый сильный ветер','Падает град'],a:0,t:['тих','ясн','спокой','небо','штиль'],e:'В глазе тихо: воздух там медленно опускается и облака тают. Самый сильный ветер — рядом, в стене глаза. Поэтому опасно выходить на улицу, когда «всё кончилось»: вторая половина бури ещё впереди.'},
- {q:'У какого шторма было самое низкое давление в истории?',o:['Катрина','Тайфун Тип','Сэнди','Эндрю'],a:1,t:['тип','tip'],e:'Тайфун Тип в 1979 году: 870 гПа. Это примерно 653 мм рт. ст., почти как на высоте 1300 метров в горах.'},
- {q:'Почему у самого экватора почти не бывает ураганов?',o:['Сила Кориолиса там почти ноль','Вода там слишком холодная','На экваторе нет ветра','Мешают острова'],a:0,t:['кориолис','вращ','закрут'],e:'На экваторе сила Кориолиса почти ноль, и воздух не закручивается в вихрь. Поэтому ураганы рождаются обычно дальше 5° от экватора.'},
- {q:'Ураган начинается с 64 узлов. Сколько это в км/ч?',o:['Около 64 км/ч','Около 90 км/ч','Около 119 км/ч','Около 200 км/ч'],a:2,n:[115,123],e:'64 × 1,852 ≈ 119 км/ч, или около 33 м/с. Это 12 баллов по шкале Бофорта.'},
- {q:'Откуда ураган берёт энергию?',o:['Из тепла, которое выделяется, когда пар становится облаком','От молний внутри','От вращения Луны','От землетрясений на дне'],a:0,t:['конденс','пар','испар','тепл','вод'],e:'Главный «бензин» урагана — теплота парообразования. Вода, испаряясь с океана, забирает тепло, а в облаках, превращаясь обратно в капли, отдаёт его воздуху.'},
- {q:'Что такое сдвиг ветра?',o:['Разница ветра у поверхности и на высоте','Резкая смена погоды','Ветер вдоль берега','Внезапный порыв'],a:0,t:['высот','разниц','вверх'],e:'Когда на высоте ветер дует иначе, чем внизу. Он наклоняет и разрывает шторм. Поэтому сильный сдвиг — лучший друг жителей побережья.'},
- {q:'Что чаще всего опаснее всего, когда ураган выходит на берег?',o:['Штормовой нагон воды','Молнии','Град','Резкое похолодание'],a:0,t:['нагон','вод','волн','затоп'],e:'Нагон: ветер и низкое давление поднимают море на метры и гонят его на сушу. От воды обычно гибнет больше людей, чем от ветра.'},
- {q:'Был ли когда-нибудь ураган в Южной Атлантике?',o:['Да, один раз: Катарина в 2004 году','Никогда','Каждый год','Только в древности'],a:0,t:['да','катарин','2004','один'],e:'Да, Катарина в 2004 году у берегов Бразилии. Учёные до сих пор приводят его как редчайшее исключение.'},
- {q:'Секретный вопрос: какой ураган формируется каждый год 10 января?',o:['Ураган Ирма','Ураган Артём','Тайфун Тип','Циклон Трейси'],a:1,t:['артем','artem','artyom'],e:'Конечно, ураган Артём! Найди его на глобусе в режиме «Архив», золотой маршрут над Подмосковьем. Там тебя ждёт сообщение.'}
-];
-let qi=store.get('qi',0)%Q.length,qDone=false;
-function renderQ(){
-  const q=Q[qi];qDone=false;
-  $('#qNum').textContent=`Вопрос ${qi+1} из ${Q.length}`;$('#qText').textContent=q.q;
-  $('#qOpts').innerHTML=q.o.map((o,i)=>`<button class="btn" data-a="${i}">${esc(o)}</button>`).join('');
-  $('#qFb').innerHTML='';$('#qIn').value='';
-}
-function answer(ok){
-  if(qDone)return;qDone=true;const q=Q[qi];
-  $('#qOpts').querySelectorAll('[data-a]').forEach(b=>{const i=+b.dataset.a;if(i===q.a)b.classList.add('ok')});
-  $('#qFb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Верно!':'Не совсем.'}</b> ${esc(q.e)}</div>`;
-  store.set('qi',(qi+1)%Q.length);
-}
-$('#qOpts').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||qDone)return;const ok=+b.dataset.a===Q[qi].a;if(!ok)b.classList.add('no');answer(ok)};
-$('#qForm').addEventListener('submit',e=>{e.preventDefault();if(qDone)return;const v=norm($('#qIn').value);if(!v)return;const q=Q[qi];let ok;
-  if(q.n){const n=num(v);ok=n!=null&&n>=q.n[0]&&n<=q.n[1]}else ok=q.t.some(t=>v.includes(t))||norm(q.o[q.a]).includes(v)&&v.length>3;
-  answer(ok)});
-$('#qNext').onclick=()=>{qi=(qi+1)%Q.length;store.set('qi',qi);renderQ();$('#qText').focus?.()};
-
 /* ======== boot ======== */
-renderFilters();renderArchive();renderOvBtns();renderSim();renderWind();renderP();renderQ();
+renderFilters();renderArchive();renderOvBtns();renderSim();renderWind();renderP();
+window.SP={emit,weather,STORMS,ARTEM,go,select,store,esc,fmt,toast,norm,sscat,catName,CATCOL,OCEANS,getJSON,WMO,EARTH,simCalc,sim,renderSim,get lastWx(){return lastWx},get live(){return live}};
 go(location.hash.slice(1)||'globe',true);
 }
 </script>
+<script src="diary.js"></script>
+<script src="sim2.js"></script>
+<script src="quiz2.js"></script>
+<script src="holiday.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>
 (function(){
