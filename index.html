@@ -798,7 +798,7 @@ async function wikiSearch(q){
   try{
     const SW=/ураган|тайфун|циклон|шторм|hurricane|typhoon|cyclone|storm/i,has=SW.test(q);
     const multi=async(lang,qs)=>{const res=await Promise.all(qs.map(x=>getJSON(api(lang,x)).then(d=>(d.query&&d.query.search)||[]).catch(()=>[])));const seen=new Set(),out=[];res.flat().forEach(x=>{if(!seen.has(x.title)){seen.add(x.title);out.push(x)}});
-      return out.filter(x=>SW.test(x.title+' '+x.snippet)).sort((a,b)=>SW.test(b.title)-SW.test(a.title)).slice(0,8)};
+      const root=norm(q).replace(/(ураган|тайфун|циклон|шторм)\s*/g,'').slice(0,4);return out.filter(x=>SW.test(x.title)||(root&&norm(x.title).includes(root)&&SW.test(x.snippet))).sort((a,b)=>(norm(b.title).includes(root)-norm(a.title).includes(root))||(SW.test(b.title)-SW.test(a.title))).slice(0,8)};
     let lang='ru',r=await multi('ru',has?[q]:[q+' тайфун',q+' ураган',q+' циклон']);
     if(!r.length&&/[a-z]/i.test(q)){lang='en';r=await multi('en',has?[q]:[q+' hurricane',q+' typhoon',q+' cyclone'])}
     if(!r.length){out.innerHTML='<div class="card" style="margin-top:14px"><p style="margin:0">Ничего не нашлось. Попробуй написать имя по-другому или по-английски: «Matthew», «Haishen».</p></div>';return}
