@@ -1,0 +1,30 @@
+{
+  "name": "Штормовой пульт",
+  "short_name": "Шторм-пульт",
+  "description": "Пульт юного метеоролога: живые шторма, землетрясения, архив ураганов, симулятор и квиз",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#061117",
+  "theme_color": "#061117",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

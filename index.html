@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#061117">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Шторм-пульт">
+<style>[hidden]{display:none!important}</style>
 <title>Штормовой пульт</title>
 <meta name="claude:search" content="Пульт юного метеоролога: вращающийся 3D-глобус с живыми штормами, землетрясениями, вулканами, пожарами и температурой, архив знаменитых ураганов и тайфунов с маршрутами, симулятор рождения циклона, переводчик скорости ветра и давления, шкалы ураганов разных стран и квиз. Тёмная радарная тема, крупные кнопки.">
 <script src="https://cdn.tailwindcss.com"></script>
@@ -59,6 +68,7 @@ html.hc .top{background:#000}
         <p class="mute" style="margin:4px 0 0">Центр наблюдений за стихиями планеты</p>
       </div>
     </div>
+    <button class="btn pri" id="instBtn" hidden>Установить приложение</button>
   </div>
   <nav class="tabs" role="tablist" aria-label="Разделы пульта" id="tabs">
     <button class="btn" role="tab" id="t-globe" aria-controls="globe" data-tab="globe">3D-глобус</button>
@@ -982,5 +992,20 @@ go(location.hash.slice(1)||'globe',true);
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+(function(){
+  if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+  var b=document.getElementById('instBtn'),dp=null;
+  var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  function hint(t){var el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(hint.t);hint.t=setTimeout(function(){el.style.display='none'},9000)}
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;b.hidden=false});
+  b.addEventListener('click',function(){
+    if(dp){dp.prompt();dp.userChoice.finally(function(){dp=null;b.hidden=true})}
+    else hint('Нажми кнопку «Поделиться» внизу Safari, затем «На экран "Домой"». Иконка пульта появится рядом с другими приложениями.');
+  });
+  if(!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent))b.hidden=false;
+  addEventListener('appinstalled',function(){b.hidden=true;hint('Готово! Пульт теперь открывается с главного экрана.')});
+})();
+</script>
 </body>
 </html>
