@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Штормовой пульт</title>
+<meta name="claude:search" content="Пульт юного метеоролога: вращающийся 3D-глобус с живыми штормами, землетрясениями, вулканами, пожарами и температурой, архив знаменитых ураганов и тайфунов с маршрутами, симулятор рождения циклона, переводчик скорости ветра и давления, шкалы ураганов разных стран и квиз. Тёмная радарная тема, крупные кнопки.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#061117;--panel:#0b1c24;--panel2:#0f2630;--line:#1b3a46;--ink:#e2f6f1;--mute:#93b7b0;--acc:#38e2c6;--accInk:#032019;--warn:#ff8a3d;--hot:#ff4d6d;--gold:#ffd166;--sky:#6ec6ff}
+html.hc{--bg:#000;--panel:#000;--panel2:#000;--line:#fff;--ink:#fff;--mute:#fff;--acc:#ffef00;--accInk:#000;--warn:#ffb000;--hot:#ff6b6b;--gold:#ffef00;--sky:#7fdcff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Unbounded,Onest,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);font:500 16px/1.2 Onest,system-ui,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{border-color:var(--acc)}
+.btn[aria-pressed=true],.btn.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.btn.sq{min-width:56px;padding:0;font-size:24px}
+.btn.pri{background:var(--acc);color:var(--accInk);border-color:var(--acc);font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.inp{min-height:56px;width:100%;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:#04151b;color:var(--ink);font:16px Onest,system-ui,sans-serif}
+html.hc .inp{background:#000}
+textarea.inp{padding:14px 16px;min-height:120px;line-height:1.5;resize:vertical}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.mute{color:var(--mute)}
+.lbl{font-size:14px;color:var(--mute);margin:0 0 6px}
+.big{font:700 clamp(28px,5vw,44px)/1 Unbounded,Onest,sans-serif}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+details>summary{cursor:pointer;min-height:56px;display:flex;align-items:center;font-weight:700;list-style:none;padding:0 4px;border-radius:12px}
+details>summary::before{content:"+";display:inline-grid;place-items:center;width:32px;height:32px;margin-right:10px;border-radius:50%;border:1.5px solid var(--line);color:var(--acc)}
+details[open]>summary::before{content:"–"}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--panel2);border:1.5px solid var(--acc);color:var(--ink);padding:14px 20px;border-radius:14px;z-index:50;max-width:min(92vw,520px);display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#08202a,var(--bg))}
+html.hc .top{background:#000}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{flex:none}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 14px;max-width:1240px;margin:0 auto;scrollbar-width:thin}
+.tabs .btn{flex:none}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="var(--acc)" stroke-width="2" opacity=".5"/><circle cx="24" cy="24" r="14" fill="none" stroke="var(--acc)" stroke-width="2" opacity=".35"/><path d="M24 24 L24 2 A22 22 0 0 1 43 13 Z" fill="var(--acc)" opacity=".35"/><circle cx="24" cy="24" r="4" fill="var(--acc)"/></svg>
+      <div>
+        <h1 style="font-size:clamp(22px,4vw,32px)">Штормовой пульт</h1>
+        <p class="mute" style="margin:4px 0 0">Центр наблюдений за стихиями планеты</p>
+      </div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Разделы пульта" id="tabs">
+    <button class="btn" role="tab" id="t-globe" aria-controls="globe" data-tab="globe">3D-глобус</button>
+    <button class="btn" role="tab" id="t-radar" aria-controls="radar" data-tab="radar">Радар и погода</button>
+    <button class="btn" role="tab" id="t-archive" aria-controls="archive" data-tab="archive">Архив штормов</button>
+    <button class="btn" role="tab" id="t-sim" aria-controls="sim" data-tab="sim">Симулятор</button>
+    <button class="btn" role="tab" id="t-units" aria-controls="units" data-tab="units">Величины и шкалы</button>
+    <button class="btn" role="tab" id="t-quiz" aria-controls="quiz" data-tab="quiz">Квиз</button>
+  </nav>
+</header>
+
+<main class="wrap" style="padding-top:20px;padding-bottom:48px">
+
+<!-- ============ GLOBE ============ -->
+<style>
+.gl{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px}
+@media(max-width:960px){.gl{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;height:min(72vh,640px);min-height:380px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#0b2a35 0,#041015 70%);border:1px solid var(--line)}
+html.hc .stage{background:#000}
+#globeEl{position:absolute;inset:0}
+.gctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px;z-index:20}
+.gctl .btn{background:rgba(6,20,26,.85)}
+.gctl .btn[aria-pressed=true]{background:var(--acc)}
+.gmode{position:absolute;left:12px;top:12px;z-index:20;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100% - 90px)}
+.gmode .btn{background:rgba(6,20,26,.85)}
+.gmode .btn[aria-pressed=true]{background:var(--acc)}
+.gstatus{position:absolute;left:12px;right:84px;bottom:12px;z-index:20;background:rgba(6,20,26,.88);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px}
+html.hc .gstatus,html.hc .gctl .btn,html.hc .gmode .btn{background:#000}
+.layers{margin-top:12px}
+.layers .btn{min-height:56px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
+.side{display:flex;flex-direction:column;gap:16px}
+.ev h3{font-size:20px;margin-bottom:6px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0;font-size:15px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:500}
+.list{display:flex;flex-direction:column;gap:6px;max-height:340px;overflow:auto;padding-right:4px}
+.list .btn{justify-content:flex-start;text-align:left;min-height:56px;font-size:15px}
+.map2d{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center}
+.map2d .zoomer{position:relative;width:100%;aspect-ratio:2/1;transition:transform .5s}
+.map2d img{width:100%;height:100%;display:block}
+.map2d svg{position:absolute;inset:0;width:100%;height:100%}
+.map2d .mk{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;border:2px solid #fff;padding:0;cursor:pointer}
+.tlab{pointer-events:auto;cursor:pointer;background:rgba(6,17,23,.82);color:#e2f6f1;border:1.5px solid;border-radius:999px;padding:3px 9px;font:500 12px Onest,sans-serif;white-space:nowrap}
+@media(max-width:600px){.tlab .c{display:none}.tlab{padding:2px 6px;font-size:11px}}
+.letter{background:linear-gradient(160deg,#2a2208,#0b1c24);border:1.5px solid var(--gold);border-radius:16px;padding:16px;margin-top:12px;white-space:pre-line}
+html.hc .tlab{pointer-events:auto;cursor:pointer;background:rgba(6,17,23,.82);color:#e2f6f1;border:1.5px solid;border-radius:999px;padding:3px 9px;font:500 12px Onest,sans-serif;white-space:nowrap}
+@media(max-width:600px){.tlab .c{display:none}.tlab{padding:2px 6px;font-size:11px}}
+.letter{background:#000}
+</style>
+<section id="globe" role="tabpanel" aria-labelledby="t-globe" hidden>
+  <div class="gl">
+    <div>
+      <div class="stage" id="stage">
+        <div id="globeEl" aria-label="Интерактивный глобус. Список всех событий есть справа или ниже." role="img"></div>
+        <div class="gmode" role="group" aria-label="Режим глобуса">
+          <button class="btn" id="mLive" aria-pressed="true">Сейчас</button>
+          <button class="btn" id="mArch" aria-pressed="false">Архив</button>
+        </div>
+        <div class="gctl" role="group" aria-label="Управление камерой">
+          <button class="btn sq" id="zIn" aria-label="Приблизить">+</button>
+          <button class="btn sq" id="zOut" aria-label="Отдалить">−</button>
+          <button class="btn sq" id="zReset" aria-label="Сброс вида" title="Сброс вида"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+          <button class="btn sq" id="zRot" aria-label="Автоповорот" aria-pressed="true" title="Автоповорот"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
+        </div>
+        <div class="gstatus" id="gStatus" role="status" aria-live="polite">Готовлю глобус…</div>
+      </div>
+      <div class="layers row" id="layerBtns" role="group" aria-label="Слои на глобусе"></div>
+    </div>
+    <aside class="side">
+      <div class="card ev" id="evCard" aria-live="polite">
+        <h3>Выбери точку на глобусе</h3>
+        <p class="mute" style="margin:0">Нажми на любой маркер или выбери событие из списка ниже. Камера подлетит к нему, а здесь появится карточка с подробностями.</p>
+      </div>
+      <div class="card">
+        <p class="lbl" id="listTitle">События на глобусе</p>
+        <div class="list" id="evList"></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ RADAR ============ -->
+<style>
+.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.src a{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;min-height:56px}
+.src a:hover,.src a:focus-visible{border-color:var(--acc)}
+.src b{display:block;font-size:18px;margin-bottom:4px;color:var(--acc)}
+.src span{font-size:14px;color:var(--mute)}
+.wx{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:860px){.wx{grid-template-columns:minmax(0,1fr)}}
+.wxnow{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;margin:10px 0 4px}
+.wxgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.wxgrid div{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.wxgrid b{display:block;font-size:20px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(84px,1fr));gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.days div{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px;font-size:14px}
+.alert{border:1.5px solid var(--warn);background:rgba(255,138,61,.1);border-radius:14px;padding:12px 14px;margin-top:12px}
+.fav{display:inline-flex;align-items:stretch;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.fav .btn{border:0;border-radius:0}
+</style>
+<section id="radar" role="tabpanel" aria-labelledby="t-radar" hidden>
+  <h2 style="font-size:clamp(24px,4vw,34px);margin-bottom:8px">Радар и источники</h2>
+  <p class="mute" style="margin:0 0 16px;max-width:70ch">Где настоящие метеорологи смотрят на шторма. Сайты на английском, но карты понятны и без перевода. Ниже живая погода по любой точке Земли.</p>
+  <div class="src">
+    <a href="https://zoom.earth/" target="_blank" rel="noopener"><b>Zoom Earth</b><span>Живые спутниковые снимки облаков и маршруты активных ураганов. Лучшее место, чтобы увидеть глаз бури.</span></a>
+    <a href="https://www.windy.com/" target="_blank" rel="noopener"><b>Windy</b><span>Анимация ветра, давления, волн и осадков. Можно включить русский язык в настройках.</span></a>
+    <a href="https://www.nhc.noaa.gov/" target="_blank" rel="noopener"><b>NOAA NHC</b><span>Национальный центр ураганов США: официальные прогнозы по Атлантике и востоку Тихого океана.</span></a>
+    <a href="https://open-meteo.com/" target="_blank" rel="noopener"><b>Open-Meteo</b><span>Открытые прогнозы погоды. Отсюда пульт берёт температуру и ветер.</span></a>
+    <a href="https://eonet.gsfc.nasa.gov/" target="_blank" rel="noopener"><b>NASA EONET</b><span>Каталог природных событий NASA: шторма, вулканы, пожары, наводнения.</span></a>
+    <a href="https://earthquake.usgs.gov/earthquakes/map/" target="_blank" rel="noopener"><b>USGS: землетрясения</b><span>Геологическая служба США: карта толчков по всей планете в реальном времени.</span></a>
+    <a href="https://meteoinfo.ru/" target="_blank" rel="noopener"><b>Гидрометцентр России</b><span>Официальные прогнозы и штормовые предупреждения на русском.</span></a>
+  </div>
+
+  <div class="wx">
+    <div class="card">
+      <h3 style="font-size:20px;margin-bottom:12px">Живая погода</h3>
+      <form id="wxForm" class="row" style="flex-wrap:nowrap" autocomplete="off">
+        <label for="wxQ" class="sr-only" style="position:absolute;left:-9999px">Город или координаты</label>
+        <input class="inp" id="wxQ" name="wxQ" placeholder="Город или «56.18, 36.98»">
+        <button class="btn pri" type="submit">Найти</button>
+      </form>
+      <div class="row" style="margin-top:10px" id="wxPresets" role="group" aria-label="Быстрые города"></div>
+      <div id="wxOut" style="margin-top:14px" aria-live="polite"></div>
+    </div>
+    <div class="side">
+      <div class="card">
+        <p class="lbl">Избранные места</p>
+        <div class="row" id="favs"></div>
+        <p class="mute" id="favEmpty" style="margin:6px 0 0;font-size:14px">Найди место и нажми «В избранное». Список хранится в этом браузере.</p>
+      </div>
+      <div class="card">
+        <label class="lbl" for="notes">Заметки исследователя</label>
+        <textarea class="inp" id="notes" placeholder="Что заметил сегодня? Например: «Давление в Солнечногорске упало до 990 гПа, обещают метель»"></textarea>
+        <p class="mute" id="notesSaved" style="margin:6px 0 0;font-size:14px">Сохраняется само.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARCHIVE ============ -->
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+.sc{display:flex;flex-direction:column;gap:10px}
+.sc h3{font-size:20px}
+.sc .meta{font-size:14px;color:var(--mute)}
+.sc svg.trk{width:100%;aspect-ratio:16/10;border-radius:14px;border:1px solid var(--line);background:#04151b;display:block}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stats div{flex:1 1 110px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.stats b{display:block;font-size:20px}
+.stats span{font-size:13px;color:var(--mute)}
+.chip{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+.sc.gold{border-color:var(--gold);background:linear-gradient(160deg,#211c08,var(--panel))}
+html.hc .sc.gold{background:#000}
+.ov{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:28px}
+@media(max-width:860px){.ov{grid-template-columns:minmax(0,1fr)}}
+#ovSvg{width:100%;aspect-ratio:1/1;background:radial-gradient(circle,#0b2a35,#041015);border-radius:20px;border:1px solid var(--line);display:block}
+html.hc #ovSvg{background:#000}
+</style>
+<section id="archive" role="tabpanel" aria-labelledby="t-archive" hidden>
+  <h2 style="font-size:clamp(24px,4vw,34px);margin-bottom:8px">Архив штормов</h2>
+  <p class="mute" style="margin:0 0 14px;max-width:70ch">Самые знаменитые ураганы, тайфуны и циклоны. Маршруты упрощены по ключевым точкам, цифры округлены. Ветер указан как устойчивый, по оценке за 1 минуту.</p>
+  <form id="arForm" class="row" style="flex-wrap:nowrap" autocomplete="off" role="search">
+    <label for="arQ" style="position:absolute;left:-9999px">Поиск по архиву</label>
+    <input class="inp" id="arQ" name="arQ" placeholder="Имя, год, океан или слово: «рекорд», «Флорида», «2005»">
+    <button class="btn" type="button" id="arClear">Сброс</button>
+  </form>
+  <p class="lbl" style="margin-top:14px">Океан</p>
+  <div class="row" id="fOcean" role="group" aria-label="Фильтр по океану"></div>
+  <p class="lbl" style="margin-top:12px">Сила</p>
+  <div class="row" id="fCat" role="group" aria-label="Фильтр по силе"></div>
+  <p id="arCount" class="mute" style="margin:14px 0 0" aria-live="polite"></p>
+  <div class="cards" id="arCards"></div>
+
+  <div class="ov" id="overlay">
+    <div>
+      <svg id="ovSvg" role="img" aria-label="Схема: размер шторма вокруг выбранного города"></svg>
+    </div>
+    <div class="card">
+      <h3 style="font-size:22px;margin-bottom:8px">Шторм над моим городом</h3>
+      <p class="mute" style="margin:0 0 12px">Ставим настоящий ураган центром на твой город и смотрим, куда бы дотянулся его ветер.</p>
+      <p class="lbl">Центр шторма</p>
+      <div class="row" id="ovCenters" role="group" aria-label="Город в центре"></div>
+      <form id="ovForm" class="row" style="flex-wrap:nowrap;margin-top:10px" autocomplete="off">
+        <label for="ovQ" style="position:absolute;left:-9999px">Свои координаты</label>
+        <input class="inp" id="ovQ" name="ovQ" placeholder="Свои координаты: 55.75, 37.62">
+        <button class="btn" type="submit">Ок</button>
+      </form>
+      <p class="lbl" style="margin-top:14px">Шторм</p>
+      <div class="row" id="ovStorms" role="group" aria-label="Какой шторм"></div>
+      <div id="ovText" style="margin-top:14px" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIM ============ -->
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}}
+.param{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:10px;align-items:center}
+.param output{text-align:center;font:700 22px Unbounded,Onest,sans-serif}
+.stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:14px 0 6px}
+.stages i{height:12px;border-radius:6px;background:var(--line)}
+.stages i.on{background:var(--acc)}
+#cyc{width:100%;max-width:460px;aspect-ratio:1/1;display:block;margin:0 auto}
+.spin{transform-origin:0 0;animation:sp 14s linear infinite}
+.spin.ccw{animation-direction:reverse}
+@keyframes sp{to{transform:rotate(360deg)}}
+.why li{margin:6px 0}
+</style>
+<section id="sim" role="tabpanel" aria-labelledby="t-sim" hidden>
+  <h2 style="font-size:clamp(24px,4vw,34px);margin-bottom:8px">Симулятор циклона</h2>
+  <p class="mute" style="margin:0 0 16px;max-width:70ch">Собери погоду над океаном и посмотри, родится ли шторм. Это упрощённая модель: она показывает, какие условия важны, но не прогнозирует настоящую погоду.</p>
+  <div class="sim">
+    <div class="card">
+      <p class="lbl">Готовые сценарии</p>
+      <div class="row" id="simPresets" role="group" aria-label="Сценарии"></div>
+      <div style="display:grid;gap:14px;margin-top:18px">
+        <div><p class="lbl">Температура поверхности океана</p><div class="param"><button class="btn sq" data-p="sst" data-d="-1" aria-label="Холоднее">−</button><output id="oSst" aria-live="polite"></output><button class="btn sq" data-p="sst" data-d="1" aria-label="Теплее">+</button></div></div>
+        <div><p class="lbl">Влажность воздуха</p><div class="param"><button class="btn sq" data-p="hum" data-d="-10" aria-label="Суше">−</button><output id="oHum" aria-live="polite"></output><button class="btn sq" data-p="hum" data-d="10" aria-label="Влажнее">+</button></div></div>
+        <div><p class="lbl">Широта (расстояние от экватора)</p><div class="param"><button class="btn sq" data-p="lat" data-d="-5" aria-label="Ближе к экватору">−</button><output id="oLat" aria-live="polite"></output><button class="btn sq" data-p="lat" data-d="5" aria-label="Дальше от экватора">+</button></div></div>
+        <div><p class="lbl">Сдвиг ветра (разница ветра внизу и на высоте)</p><div class="row" id="shearBtns" role="group" aria-label="Сдвиг ветра"></div></div>
+        <div><p class="lbl">Полушарие</p><div class="row" id="hemiBtns" role="group" aria-label="Полушарие"></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <svg id="cyc" viewBox="-150 -150 300 300" role="img" aria-label="Схема шторма"></svg>
+      <div class="stages" id="stBar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h3 id="stName" style="font-size:22px;margin:8px 0 4px"></h3>
+      <p id="stSub" class="mute" style="margin:0"></p>
+      <ul class="why" id="stWhy" style="padding-left:20px;margin:12px 0 0"></ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3 style="font-size:20px;margin-bottom:12px">Как из тёплой воды получается ураган</h3>
+    <ol id="howSteps" style="margin:0;padding-left:22px;display:grid;gap:8px"></ol>
+  </div>
+</section>
+
+<!-- ============ UNITS ============ -->
+<style>
+.ruler{position:relative;height:96px;margin:18px 6px 6px}
+.ruler .bar{position:absolute;left:0;right:0;top:40px;height:14px;border-radius:7px;background:linear-gradient(90deg,#3d8bfd,#38e2c6 25%,#ffe066 40%,#ff8a3d 60%,#ff4d6d 80%,#e040fb)}
+html.hc .ruler .bar{background:#fff}
+.ruler .bar.p{background:linear-gradient(90deg,#e040fb,#ff4d6d 25%,#ff8a3d 45%,#ffe066 65%,#38e2c6 80%,#3d8bfd)}
+.ruler .m{position:absolute;transform:translateX(-50%);font-size:12px;color:var(--mute);white-space:nowrap;text-align:center;line-height:1.2}
+.ruler .m.up{top:0}.ruler .m.dn{top:60px}
+.ruler .m::after{content:"";position:absolute;left:50%;width:1px;height:10px;background:var(--mute)}
+.ruler .m.up::after{top:30px}.ruler .m.dn::after{top:-8px}
+.ruler .ptr{position:absolute;top:30px;width:4px;height:34px;margin-left:-2px;background:var(--ink);border-radius:2px;box-shadow:0 0 0 3px var(--bg)}
+.ruler .m.mid{display:none}
+@media(min-width:700px){.ruler .m.mid{display:block}}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.trio div{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.trio b{display:block;font:700 clamp(20px,4vw,28px) Unbounded,Onest,sans-serif}
+.scale{margin:14px 0}
+.scale .segs{display:flex;height:40px;border-radius:10px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.scale .segs span{display:flex;align-items:center;justify-content:center;font-size:12px;color:#061117;font-weight:700;overflow:hidden;white-space:nowrap;border-right:1px solid rgba(0,0,0,.25)}
+.scale .now{position:absolute;top:-4px;bottom:-4px;width:4px;margin-left:-2px;background:var(--ink);box-shadow:0 0 0 2px var(--bg)}
+</style>
+<section id="units" role="tabpanel" aria-labelledby="t-units" hidden>
+  <h2 style="font-size:clamp(24px,4vw,34px);margin-bottom:8px">Переводчик величин</h2>
+  <p class="mute" style="margin:0 0 16px;max-width:70ch">Моряки и метеорологи считают ветер в узлах, в прогнозах пишут м/с, а в новостях км/ч. Вводи число в любых единицах и смотри, что оно значит на самом деле.</p>
+  <div class="card">
+    <h3 style="font-size:20px;margin-bottom:12px">Скорость ветра</h3>
+    <div class="row" style="flex-wrap:nowrap">
+      <label for="wVal" style="position:absolute;left:-9999px">Скорость ветра</label>
+      <input class="inp" id="wVal" inputmode="decimal" value="64" style="max-width:200px">
+      <div class="row" id="wUnits" role="group" aria-label="Единицы"></div>
+    </div>
+    <div class="row" style="margin-top:10px" id="wPresets" role="group" aria-label="Примеры"></div>
+    <div class="trio" id="wTrio" aria-live="polite"></div>
+    <div class="ruler" id="wRuler" aria-hidden="true"></div>
+    <p id="wMean" style="font-size:18px;margin:10px 0 0" aria-live="polite"></p>
+    <details style="margin-top:8px"><summary>Числовые детали</summary><p class="mute" style="margin:4px 0 0">1 узел = 1 морская миля в час = 1,852 км/ч ≈ 0,514 м/с.<br>1 м/с = 3,6 км/ч. Простой приём: узлы × 2 ≈ км/ч (с небольшим запасом).</p></details>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3 style="font-size:20px;margin-bottom:6px">Шкалы ураганов разных стран</h3>
+    <p class="mute" style="margin:0">У каждого океана своя «линейка». Белая черта показывает скорость из переводчика выше.</p>
+    <div id="scales"></div>
+    <details><summary>Почему шкалы не совпадают</summary><p class="mute" style="margin:4px 0 0">США измеряют средний ветер за 1 минуту, Япония и Австралия за 10 минут, Индия за 3 минуты. За 10 минут порывы сглаживаются, поэтому одна и та же буря на японской шкале выглядит примерно на десятую часть «тише». Здесь для простоты всё переведено в км/ч.</p></details>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3 style="font-size:20px;margin-bottom:12px">Давление</h3>
+    <div class="row" style="flex-wrap:nowrap">
+      <label for="pVal" style="position:absolute;left:-9999px">Давление в гектопаскалях</label>
+      <input class="inp" id="pVal" inputmode="decimal" value="1013" style="max-width:200px">
+      <span class="btn on" aria-hidden="true">гПа</span>
+    </div>
+    <div class="row" style="margin-top:10px" id="pPresets" role="group" aria-label="Примеры давления"></div>
+    <div class="trio" id="pTrio" aria-live="polite"></div>
+    <div class="ruler" id="pRuler" aria-hidden="true"></div>
+    <p id="pMean" style="font-size:18px;margin:10px 0 0" aria-live="polite"></p>
+    <details style="margin-top:8px"><summary>Числовые детали</summary><p class="mute" style="margin:4px 0 0">1 гПа = 1 миллибар ≈ 0,75 мм ртутного столба. Нормальное давление на уровне моря 1013 гПа, это 760 мм. Дома на барометре обычно миллиметры, на метеокартах гектопаскали.</p></details>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<style>
+.qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:14px}
+.qopts .btn{justify-content:flex-start;text-align:left;padding:12px 16px}
+.qopts .btn.ok{background:rgba(56,226,198,.18);border-color:var(--acc)}
+.qopts .btn.no{background:rgba(255,77,109,.15);border-color:var(--hot)}
+.fb{margin-top:14px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line)}
+.fb.ok{border-color:var(--acc)}.fb.no{border-color:var(--warn)}
+</style>
+<section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+  <h2 style="font-size:clamp(24px,4vw,34px);margin-bottom:8px">Квиз</h2>
+  <p class="mute" style="margin:0 0 16px">Отвечай кнопкой или пиши словами. После ответа будет короткое объяснение.</p>
+  <div class="card" style="max-width:860px">
+    <p class="lbl" id="qNum"></p>
+    <h3 id="qText" style="font-size:clamp(20px,3vw,26px);line-height:1.25"></h3>
+    <div class="qopts" id="qOpts"></div>
+    <form id="qForm" class="row" style="flex-wrap:nowrap;margin-top:12px" autocomplete="off">
+      <label for="qIn" style="position:absolute;left:-9999px">Ответ текстом</label>
+      <input class="inp" id="qIn" name="qIn" placeholder="…или напиши ответ сам">
+      <button class="btn" type="submit">Ответить</button>
+    </form>
+    <div id="qFb" aria-live="polite"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn pri" id="qNext">Следующий вопрос</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap mute" style="padding-bottom:32px;font-size:14px">Данные: NASA EONET, USGS, Open-Meteo. Архивные цифры: NOAA, JMA, JTWC и метеослужбы стран, округлённо. Текстура Земли: NASA Blue Marble.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+let EARTH='https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-blue-marble.jpg';
+
+/* speech */
+function say(text){
+  try{
+    if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){toast('Озвучка не поддерживается этим браузером. Попробуй Chrome или Safari.');return}
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';u.rate=1;
+    const v=speechSynthesis.getVoices().find(v=>/^ru/i.test(v.lang));if(v)u.voice=v;
+    else if(speechSynthesis.getVoices().length)toast('Русского голоса на устройстве нет, текст прочитается как получится.');
+    u.onerror=()=>toast('Не получилось озвучить. Проверь звук на устройстве.');
+    speechSynthesis.speak(u);
+  }catch(e){toast('Озвучка недоступна.')}
+}
+try{speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
+
+async function getJSON(url,ms=12000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
+
+/* ======== categories ======== */
+function sscat(kmh){const k=kmh/1.852;if(k>=137)return 5;if(k>=113)return 4;if(k>=96)return 3;if(k>=83)return 2;if(k>=64)return 1;if(k>=34)return 0;return -1}
+const CATCOL={'-1':'#6ec6ff',0:'#38e2c6',1:'#ffe066',2:'#ffb347',3:'#ff7b39',4:'#ff4d6d',5:'#e040fb'};
+const catName=c=>c>=1?`Категория ${c}`:c===0?'Тропический шторм':'Депрессия';
+
+/* ======== archive data ======== */
+const OCEANS={atl:'Атлантика',epac:'Тихий, восток',wpac:'Тихий, запад',nio:'Индийский, север',south:'Южное полушарие'};
+const STORMS=[
+{id:'katrina',name:'Катрина',en:'Katrina',year:2005,type:'Ураган',ocean:'atl',wind:280,pres:902,dates:'23–31 августа 2005',place:'Багамы, Флорида, Луизиана',
+ radii:{gale:370,hurr:165,eye:40},tags:'новый орлеан нагон дамбы сша',
+ story:'Пик пришёлся на 5-ю категорию над Мексиканским заливом. К берегу Луизианы Катрина ослабла до 3-й, но штормовой нагон прорвал дамбы Нового Орлеана, и 80% города ушло под воду. Около 1800 погибших, один из самых дорогих ураганов в истории США.',
+ sci:['Мексиканский залив в конце августа прогрелся почти до 30 °C. Для урагана это как запасной бак топлива: тёплая вода испаряется, а пар, превращаясь в облака, отдаёт тепло и раскручивает шторм.','Нагон — это не волна, а горб из воды. Низкое давление в центре чуть приподнимает море, а ветер толкает этот горб на берег.'],
+ trk:[[23.1,-75.1],[24.5,-77.5],[26.0,-79.6],[25.6,-81.2],[24.8,-83.0],[25.0,-84.6],[25.7,-86.0],[26.9,-88.1],[28.2,-89.6],[29.3,-89.6],[30.2,-89.6],[31.9,-89.1],[34.1,-88.6],[37.0,-87.0]],peak:7},
+{id:'haiyan',name:'Хайян',en:'Haiyan (Yolanda)',year:2013,type:'Тайфун',ocean:'wpac',wind:315,pres:895,dates:'3–11 ноября 2013',place:'Филиппины, Вьетнам',
+ radii:{gale:300,hurr:90,eye:15},tags:'филиппины таклобан рекорд суша',
+ story:'Обрушился на Филиппины на самом пике силы. Это один из сильнейших тропических циклонов при выходе на сушу за всю историю наблюдений. В городе Таклобан нагон поднял воду на 5–6 метров, погибли более 6000 человек.',
+ sci:['Тайфун и ураган — одно и то же явление. Название зависит только от места: к западу от линии перемены дат в Тихом океане это тайфун, в Атлантике ураган, в Индийском океане циклон.','Узкий залив перед Таклобаном сработал как воронка: зажатая берегами вода поднималась выше, чем в открытом море.'],
+ trk:[[6.1,152.2],[6.5,147.5],[7.2,142.5],[8.2,137.2],[9.6,132.0],[10.4,128.0],[11.0,125.7],[11.2,124.0],[11.5,121.8],[12.0,119.5],[13.5,116.0],[15.0,113.0],[17.5,109.5],[20.4,107.2],[22.5,107.5]],peak:5},
+{id:'patricia',name:'Патрисия',en:'Patricia',year:2015,type:'Ураган',ocean:'epac',wind:345,pres:872,dates:'20–24 октября 2015',place:'Тихоокеанское побережье Мексики',
+ radii:{gale:220,hurr:55,eye:11},tags:'рекорд ветер мексика быстрая интенсификация',
+ story:'Самый сильный ветер, когда-либо измеренный у тропического циклона в Западном полушарии: 345 км/ч. Меньше чем за сутки Патрисия выросла из шторма до 5-й категории. К счастью, она вышла на малонаселённое побережье Мексики и быстро развалилась над горами.',
+ sci:['Быстрая интенсификация — это когда ветер растёт на 55 км/ч и больше всего за сутки. Нужны тёплая и глубокая вода и почти полное безветрие на высоте.','Горы разорвали Патрисию за несколько часов: суша отрезает шторм от главного источника энергии, испарения с тёплого моря.'],
+ trk:[[13.3,-94.0],[13.6,-95.6],[13.8,-97.0],[14.5,-99.0],[15.6,-101.5],[16.6,-103.5],[18.0,-104.5],[19.4,-105.0],[21.5,-103.5],[24.0,-102.0]],peak:5},
+{id:'tip',name:'Тип',en:'Tip',year:1979,type:'Тайфун',ocean:'wpac',wind:305,pres:870,dates:'4–24 октября 1979',place:'Запад Тихого океана, Япония',
+ radii:{gale:1100,hurr:250,eye:15},tags:'рекорд давление размер самый большой япония',
+ story:'Рекордсмен сразу в двух номинациях: самое низкое давление на уровне моря (870 гПа) и самый большой размер. Поперечник зоны штормового ветра около 2200 км — почти половина ширины США.',
+ sci:['Чем ниже давление в центре, тем сильнее воздух «скатывается» туда со всех сторон. Разница давлений и есть мотор ветра.','Если поставить Тип центром на Москву, штормовой ветер дул бы одновременно в Петербурге и Воронеже. Проверь ниже, в разделе «Шторм над моим городом».'],
+ trk:[[5.0,159.0],[6.5,155.0],[8.0,151.0],[10.5,146.0],[13.0,141.0],[15.5,138.5],[17.0,137.0],[19.0,135.5],[22.0,133.5],[25.5,132.0],[29.0,132.5],[33.3,133.8],[37.5,138.5],[41.0,143.0]],peak:6},
+{id:'irma',name:'Ирма',en:'Irma',year:2017,type:'Ураган',ocean:'atl',wind:285,pres:914,dates:'30 августа – 12 сентября 2017',place:'Карибские острова, Куба, Флорида',
+ radii:{gale:300,hurr:110,eye:40},tags:'рекорд длительность карибы флорида кабо-верде',
+ story:'Держала ветер 285 км/ч 37 часов подряд, это мировой рекорд длительности такой силы. Прошла через Барбуду, Сен-Мартен и Виргинские острова, задела Кубу и ударила по Флориде.',
+ sci:['Ирма родилась у островов Кабо-Верде из «восточной волны» — завихрения воздуха, которое приходит с Африки. Многие сильнейшие ураганы Атлантики стартуют именно так.','Пыль Сахары, наоборот, мешает ураганам: сухой и пыльный воздух гасит облака на старте.'],
+ trk:[[16.4,-30.3],[17.2,-35],[18.0,-40.5],[17.3,-46],[16.6,-52],[17.0,-57.5],[17.7,-61.8],[18.6,-65],[19.8,-69],[21.2,-73.2],[22.1,-76.5],[22.8,-79.5],[23.6,-80.9],[24.7,-81.5],[25.9,-81.7],[28.0,-82.0],[30.5,-83.5],[32.5,-85.0]],peak:6},
+{id:'andrew',name:'Эндрю',en:'Andrew',year:1992,type:'Ураган',ocean:'atl',wind:280,pres:922,dates:'16–28 августа 1992',place:'Багамы, юг Флориды, Луизиана',
+ radii:{gale:150,hurr:55,eye:20},tags:'флорида хомстед компактный',
+ story:'Компактный, но страшный. Прошёл по югу Флориды на 5-й категории и почти стёр с карты городок Хомстед. После Эндрю во Флориде переписали правила строительства домов.',
+ sci:['Маленький ураган бывает не слабее большого: важна не ширина, а то, насколько резко падает давление к центру.','Сначала Эндрю записали в 4-ю категорию. Только через 10 лет пересчёт старых данных показал, что это была 5-я.'],
+ trk:[[10.8,-35.5],[13.0,-42],[16.5,-49],[20.5,-54],[24.5,-60],[25.4,-67],[25.6,-73],[25.4,-77.5],[25.5,-80.3],[26.0,-84],[27.0,-88],[28.5,-90.5],[29.6,-91.5],[31.5,-91.0],[33.5,-88.5]],peak:8},
+{id:'wilma',name:'Вильма',en:'Wilma',year:2005,type:'Ураган',ocean:'atl',wind:295,pres:882,dates:'15–26 октября 2005',place:'Юкатан (Канкун), Флорида',
+ radii:{gale:300,hurr:100,eye:4},tags:'рекорд давление атлантика глаз канкун',
+ story:'Самое низкое давление в истории Атлантики: 882 гПа. Глаз сжимался до 3–4 км, это один из самых маленьких глаз, которые когда-либо видели. Двое суток стояла над курортами Юкатана.',
+ sci:['Крошечный глаз работает как фигуристка, прижимающая руки к телу: когда вращение сжимается, оно ускоряется. Физики называют это сохранением момента импульса.','2005 год стал рекордным: имён из списка не хватило, и последние шторма называли буквами греческого алфавита.'],
+ trk:[[17.6,-78.5],[17.0,-79.5],[16.5,-80.5],[17.2,-81.6],[17.9,-83.1],[19.3,-85.3],[20.6,-86.8],[21.2,-87.0],[22.0,-86.6],[24.0,-84.4],[25.9,-81.7],[28.5,-77.5],[33.0,-71.0],[40.0,-63.0]],peak:4},
+{id:'gilbert',name:'Гилберт',en:'Gilbert',year:1988,type:'Ураган',ocean:'atl',wind:295,pres:888,dates:'8–20 сентября 1988',place:'Ямайка, Юкатан, Мексика',
+ radii:{gale:450,hurr:150,eye:15},tags:'ямайка юкатан рекорд',
+ story:'Пересёк Ямайку от края до края, потом вышел на Юкатан. 17 лет держал рекорд по самому низкому давлению в Атлантике, пока его не побила Вильма.',
+ sci:['Над сушей Юкатана Гилберт ослаб, но над Мексиканским заливом снова набрал силу: в океане было ещё полно тёплой воды.','За одни сутки давление в центре Гилберта упало на 72 гПа — тогда это был рекорд быстрого углубления для Атлантики.'],
+ trk:[[12.5,-52],[14,-58],[15.5,-63],[16.5,-68],[17.5,-73],[18.0,-76.8],[18.8,-80.5],[19.6,-84.0],[20.6,-87.3],[22.0,-90.5],[23.3,-94.0],[24.2,-97.5],[25.5,-100],[28.0,-101]],peak:7},
+{id:'sandy',name:'Сэнди',en:'Sandy',year:2012,type:'Ураган',ocean:'atl',wind:185,pres:940,dates:'22–29 октября 2012',place:'Ямайка, Куба, Нью-Йорк',
+ radii:{gale:870,hurr:280,eye:30},tags:'размер гибрид нью-йорк метро рекорд',
+ story:'Не самый сильный, зато гигант: зона штормового ветра около 1800 км в поперечнике, крупнейший атлантический ураган по размеру. Перед выходом на берег Сэнди слился с холодным фронтом, повернул на запад и затопил метро Нью-Йорка.',
+ sci:['Сэнди стал «гибридом»: часть энергии он брал уже не из тёплого моря, а из столкновения холодного и тёплого воздуха, как обычные циклоны над Москвой.','Ураганы на севере Атлантики обычно уходят в океан. Сэнди упёрся в блокирующий антициклон над Гренландией, который не пустил его на восток и развернул к берегу.'],
+ trk:[[13.0,-78.5],[14.5,-77.8],[17.0,-76.7],[19.9,-76.0],[22.5,-75.8],[25.3,-76.5],[28.0,-77.0],[30.5,-75.0],[33.5,-71.5],[36.5,-70.0],[38.5,-72.5],[39.4,-74.4],[40.5,-77.0],[41.5,-79.5]],peak:3},
+{id:'bhola',name:'Бхола',en:'Bhola',year:1970,type:'Циклон',ocean:'nio',wind:185,pres:960,dates:'8–13 ноября 1970',place:'Дельта Ганга (Бангладеш)',
+ radii:{gale:200,hurr:70,eye:25},tags:'самый смертоносный бангладеш нагон дельта',
+ story:'Самый смертоносный тропический циклон в истории. По оценкам, погибли от 300 до 500 тысяч человек на низких островах дельты Ганга. Почти все жертвы — из-за нагона воды ночью.',
+ sci:['Бенгальский залив сужается к северу как воронка, а берег там почти на уровне моря. Поэтому даже циклон средней силы гонит на сушу огромный нагон.','После Бхолы в Бангладеш построили тысячи бетонных укрытий на сваях, и теперь от похожих циклонов гибнут во много раз меньше людей.'],
+ trk:[[11.0,91.0],[12.5,89.5],[14.5,88.5],[16.5,88.7],[18.5,89.2],[20.5,90.0],[22.0,90.5],[23.5,91.0]],peak:5},
+{id:'nargis',name:'Наргис',en:'Nargis',year:2008,type:'Циклон',ocean:'nio',wind:215,pres:962,dates:'27 апреля – 3 мая 2008',place:'Мьянма, дельта Иравади',
+ radii:{gale:230,hurr:85,eye:20},tags:'мьянма иравади нагон весна',
+ story:'Прошёл точно вдоль дельты реки Иравади в Мьянме. Нагон зашёл на десятки километров вглубь суши, погибли около 138 тысяч человек.',
+ sci:['В северной части Индийского океана два сезона циклонов: весной и осенью. Летом мешает муссон: он создаёт сильный сдвиг ветра, который разрывает зарождающиеся бури.','Рисовые поля дельты ровные как стол, поэтому морской воде не было за что зацепиться.'],
+ trk:[[11.8,87.0],[12.8,86.5],[13.5,86.0],[14.0,87.5],[14.5,89.5],[15.0,91.5],[15.8,93.5],[16.0,94.7],[16.6,95.8],[17.2,96.8],[18.0,98.0]],peak:7},
+{id:'winston',name:'Уинстон',en:'Winston',year:2016,type:'Циклон',ocean:'south',wind:285,pres:884,dates:'7 февраля – 3 марта 2016',place:'Фиджи, Тонга',
+ radii:{gale:250,hurr:70,eye:20},tags:'фиджи петля южное рекорд суша',
+ story:'Сильнейший циклон, вышедший на сушу в Южном полушарии: ударил по Фиджи с ветром около 285 км/ч. Перед этим сделал огромную петлю и вернулся туда, откуда начал.',
+ sci:['В Южном полушарии циклоны крутятся по часовой стрелке. Сила Кориолиса там отклоняет движущийся воздух влево, а не вправо.','Петли на маршруте получаются, когда «рулевые» ветры, которые тащат циклон, ослабевают, и он начинает блуждать.'],
+ trk:[[-15.5,168.5],[-17.0,171.0],[-19.0,174.5],[-20.0,178.0],[-20.5,-178.0],[-20.0,-174.5],[-17.5,-173.0],[-16.0,-174.5],[-16.2,-177.5],[-17.2,179.5],[-17.6,178.0],[-18.5,176.0],[-20.5,173.5],[-24.0,171.0]],peak:10},
+{id:'tracy',name:'Трейси',en:'Tracy',year:1974,type:'Циклон',ocean:'south',wind:215,pres:950,dates:'20–26 декабря 1974',place:'Дарвин, Австралия',
+ radii:{gale:50,hurr:20,eye:12},tags:'австралия дарвин рождество маленький декабрь',
+ story:'Ударил по австралийскому городу Дарвин в рождественскую ночь 1974 года и разрушил около 70% домов. Почти всех жителей потом эвакуировали самолётами. Ветер здесь — оценка, приборы в городе сломались.',
+ sci:['Трейси — один из самых маленьких сильных циклонов: штормовой ветер всего в радиусе около 50 км, меньше Московской области.','Для Австралии декабрь — разгар лета и сезона циклонов. Когда у нас Новый год со снегом, там тёплый океан.'],
+ trk:[[-8.8,132.0],[-9.4,131.0],[-10.2,130.0],[-11.1,129.6],[-11.8,130.2],[-12.4,130.9],[-13.2,131.8],[-14.5,133.0]],peak:5},
+{id:'catarina',name:'Катарина',en:'Catarina',year:2004,type:'Ураган',ocean:'south',wind:155,pres:974,dates:'24–28 марта 2004',place:'Юг Бразилии',
+ radii:{gale:100,hurr:30,eye:20},tags:'южная атлантика бразилия единственный рекорд',
+ story:'Единственный известный ураган Южной Атлантики. Списка имён для этого океана не было, поэтому шторм назвали по бразильскому штату Санта-Катарина, где он вышел на берег.',
+ sci:['В Южной Атлантике вода холоднее, а сдвиг ветра почти всегда сильный. Две причины, почему ураганы там почти невозможны.','Катарина родилась не из тропической волны, а из обычного циклона умеренных широт, который «перестроился» над тёплой водой.'],
+ trk:[[-28.5,-41.0],[-29.3,-42.5],[-29.6,-44.0],[-29.4,-45.5],[-29.0,-47.0],[-28.6,-48.6],[-28.3,-49.8]],peak:5}
+];
+const ARTEM={id:'artem',name:'Артём',en:'Artyom',year:'∞',type:'Ураган',ocean:'home',wind:null,pres:760,dates:'формируется каждый год 10 января',place:'Солнечногорск и Москва',
+ tags:'артем артём пасхалка новый год день рождения',gold:true,
+ story:'Редчайшее явление: формируется в Подмосковье, хотя тёплого океана рядом нет. Энергию берёт из любопытства и с каждым годом набирает силу. Маршрут предсказать невозможно, но метеорологи уверены, что он будет интересным.',
+ sci:['Ветер: попутный, всегда.','Давление: 760 мм рт. ст. — идеально спокойное, ведь давить на него никто не собирается.','Категория: шкала Саффира–Симпсона заканчивается на 5, дальше начинается Артём.'],
+ letter:"Артём, с Новым годом!\n\nЭто твой собственный штормовой пульт. Здесь живые шторма и землетрясения со всей планеты, архив великих ураганов и симулятор, в котором можно самому собрать циклон из тёплой воды и ветра.\n\nПусть в новом году у тебя будет попутный ветер, давление только нормальное, а все бури — интересные и на экране.\n\nА 10 января — с днём рождения! Ураган твоего имени набирает силу, и я этому очень рад.\n\nПапа",
+ trk:[[56.86,35.9],[56.6,36.4],[56.33,36.73],[56.18,36.98],[55.99,37.21],[55.76,37.62],[55.62,37.35],[55.8,36.95],[56.05,36.9],[56.18,36.98]],peak:3};
+
+/* ======== tabs ======== */
+const TABS=['globe','radar','archive','sim','units','quiz'];
+let globeReady=false;
+function go(id,push=true){
+  if(!TABS.includes(id))id='globe';
+  TABS.forEach(t=>{const on=t===id;document.getElementById(t).hidden=!on;const b=document.getElementById('t-'+t);b.setAttribute('aria-selected',on);b.setAttribute('aria-pressed',on);b.tabIndex=on?0:-1});
+  if(push&&location.hash!=='#'+id){try{history.replaceState(null,'','#'+id)}catch(e){location.hash=id}}
+  store.set('tab',id);
+  if(id==='globe')initGlobe();else if(globe)setTimeout(sizeGlobe,0);
+  if(id==='archive')drawOverlay();
+  if(id==='sim')renderSim();
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab)});
+$('#tabs').addEventListener('keydown',e=>{const i=TABS.findIndex(t=>document.getElementById('t-'+t)===document.activeElement);if(i<0)return;let j=null;if(e.key==='ArrowRight')j=(i+1)%TABS.length;if(e.key==='ArrowLeft')j=(i+TABS.length-1)%TABS.length;if(j!=null){e.preventDefault();document.getElementById('t-'+TABS[j]).focus();go(TABS[j])}});
+addEventListener('hashchange',()=>go(location.hash.slice(1),false));
+
+/* contrast */
+
+
+/* ======== GLOBE ======== */
+let globe=null,flat=null,mode='live',live={storm:[],quake:[],volcano:[],fire:[],flood:[],temp:[]},liveLoaded=false,selected=null;
+const LAYERS=[
+ {k:'storm',t:'Шторма',c:'#ff8a3d'},{k:'quake',t:'Землетрясения',c:'#ffd166'},{k:'volcano',t:'Вулканы',c:'#ff4d6d'},
+ {k:'fire',t:'Пожары',c:'#ff7b39'},{k:'flood',t:'Наводнения',c:'#6ec6ff'},{k:'temp',t:'Температура',c:'#38e2c6'}];
+const layerOn=store.get('layers',{storm:true,quake:true,volcano:true,fire:false,flood:true,temp:true});
+const DEFAULT_POV={lat:28,lng:55,altitude:2.4};
+
+function renderLayerBtns(){
+  $('#layerBtns').innerHTML=mode==='live'?LAYERS.map(l=>`<button class="btn" data-layer="${l.k}" aria-pressed="${!!layerOn[l.k]}"><span class="dot" style="background:${l.c};box-shadow:0 0 0 2px #061117"></span>${l.t}<span style="font-size:13px;opacity:.8">${live[l.k].length||''}</span></button>`).join('')
+  :`<p class="mute" style="margin:4px 0">Архив: ${STORMS.length} знаменитых штормов. Цвет маршрута — категория в пике. Ищи и золотой маршрут.</p>`;
+}
+$('#layerBtns').addEventListener('click',e=>{const b=e.target.closest('[data-layer]');if(!b)return;layerOn[b.dataset.layer]=!layerOn[b.dataset.layer];store.set('layers',layerOn);renderLayerBtns();refresh()});
+
+function archiveMarkers(){
+  const all=[...STORMS,ARTEM];
+  return all.map(s=>{const p=s.trk[s.peak]||s.trk[0];const c=s.gold?'#ffd166':CATCOL[sscat(s.wind)];
+    return {kind:'archive',id:s.id,lat:p[0],lng:p[1],color:c,size:s.gold?0.7:0.55,alt:0.03,title:`${s.type} ${s.name}, ${s.year}`,
+      sub:s.gold?'Секретный объект':`${OCEANS[s.ocean]} · ${catName(sscat(s.wind))}`,
+      lines:s.gold?[['Где','Солнечногорск и Москва'],['Когда','10 января'],['Сила','растёт']]:[['Ветер в пике',fmt(s.wind)+' км/ч'],['Давление',fmt(s.pres)+' гПа'],['Даты',s.dates],['Где',s.place]],
+      summary:s.story,storm:s,path:s.trk}})
+}
+function liveMarkers(){let m=[];LAYERS.forEach(l=>{if(layerOn[l.k])m=m.concat(live[l.k])});return m}
+function current(){return mode==='live'?liveMarkers():archiveMarkers()}
+
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+function hasWebGL(){try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
+let globeInit=false;
+async function initGlobe(){
+  if(globeInit){sizeGlobe();return}globeInit=true;
+  setStatus('Загружаю глобус…');
+  let ok=false;
+  if(hasWebGL()){
+    try{await loadScript('https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js');ok=typeof Globe==='function'}catch(e){ok=false}
+  }
+  if(ok){try{buildGlobe()}catch(e){console.warn(e);ok=false;globe=null;$('#globeEl').innerHTML=''}}
+  if(!ok)buildFlat();
+  globeReady=true;
+  refresh();
+  if(mode==='live')loadLive();
+}
+function buildGlobe(){
+  const el=$('#globeEl');
+  globe=Globe()(el)
+   .globeImageUrl(EARTH).backgroundColor('rgba(0,0,0,0)')
+   .showAtmosphere(true).atmosphereColor('#38e2c6').atmosphereAltitude(0.16)
+   .pointLat('lat').pointLng('lng').pointColor('color').pointAltitude(d=>d.alt||0.015).pointRadius(d=>d.size||0.4).pointsMerge(false)
+   .pointLabel(d=>`<div style="background:#061117;border:1px solid #38e2c6;border-radius:10px;padding:6px 10px;color:#e2f6f1;font:14px Onest,sans-serif">${esc(d.title)}</div>`)
+   .onPointClick(d=>select(d))
+   .pathPoints('path').pathPointLat(p=>p[0]).pathPointLng(p=>p[1]).pathPointAlt(0.012).pathColor(d=>d.color).pathStroke(2.2)
+   .pathDashLength(0.12).pathDashGap(0.012).pathDashAnimateTime(14000).onPathClick(d=>select(d))
+   .ringLat('lat').ringLng('lng').ringColor(()=>t=>`rgba(255,138,61,${1-t})`).ringMaxRadius(5).ringPropagationSpeed(2.5).ringRepeatPeriod(1400)
+   .htmlLat('lat').htmlLng('lng').htmlAltitude(0.01).htmlElement(d=>{const b=document.createElement('button');b.className='tlab';b.style.borderColor=d.color;b.innerHTML=`<span class="c">${esc(d.city)} </span>${esc(d.t)}`;b.setAttribute('aria-label',d.title);b.onclick=e=>{e.stopPropagation();select(d)};return b});
+  globe.pointOfView(DEFAULT_POV,0);
+  const c=globe.controls();c.autoRotate=store.get('rot',true);c.autoRotateSpeed=0.45;
+  $('#zRot').setAttribute('aria-pressed',c.autoRotate);
+  sizeGlobe();
+  const ro=new ResizeObserver(sizeGlobe);ro.observe($('#stage'));
+}
+function sizeGlobe(){if(globe){const s=$('#stage');globe.width(s.clientWidth).height(s.clientHeight)}}
+
+/* flat fallback */
+function buildFlat(){
+  const el=$('#globeEl');
+  el.innerHTML=`<div class="map2d"><div class="zoomer" id="zoomer"><img src="${EARTH}" alt=""><svg id="flatSvg" viewBox="0 0 360 180" preserveAspectRatio="none"></svg><div id="flatMk"></div></div></div>`;
+  flat={scale:1,cx:50,cy:50};
+  $('#zRot').disabled=true;
+  toast('3D недоступно на этом устройстве, показываю плоскую карту.');
+}
+function flatApply(){const z=$('#zoomer');if(!z)return;z.style.transformOrigin=`${flat.cx}% ${flat.cy}%`;z.style.transform=`scale(${flat.scale})`}
+function drawFlat(ms){
+  const pathsSvg=ms.filter(m=>m.path).map(m=>{let segs=[[]];m.path.forEach((p,i)=>{if(i&&Math.abs(p[1]-m.path[i-1][1])>180)segs.push([]);segs[segs.length-1].push(`${(p[1]+180).toFixed(2)},${(90-p[0]).toFixed(2)}`)});return segs.map(s=>`<polyline points="${s.join(' ')}" fill="none" stroke="${m.color}" stroke-width="0.6" vector-effect="non-scaling-stroke" style="stroke-width:3px"/>`).join('')}).join('');
+  $('#flatSvg').innerHTML=pathsSvg;
+  $('#flatMk').innerHTML=ms.map((m,i)=>`<button class="mk" data-i="${i}" aria-label="${esc(m.title)}" style="left:${(m.lng+180)/3.6}%;top:${(90-m.lat)/1.8}%;background:${m.color}"></button>`).join('');
+  $('#flatMk').onclick=e=>{const b=e.target.closest('.mk');if(b)select(ms[+b.dataset.i])};
+}
+
+function refresh(){
+  if(!globeReady)return;
+  const ms=current();
+  if(globe){
+    globe.pointsData(ms.filter(m=>m.kind!=='temp'));
+    globe.pathsData(ms.filter(m=>m.path));
+    globe.ringsData(ms.filter(m=>m.kind==='storm'));
+    globe.htmlElementsData(ms.filter(m=>m.kind==='temp'));
+  }else if(flat)drawFlat(ms);
+  renderList(ms);renderLayerBtns();
+}
+function renderList(ms){
+  const sorted=[...ms].sort((a,b)=>(b.rank||0)-(a.rank||0));
+  $('#listTitle').textContent=`События на глобусе: ${ms.length}`;
+  $('#evList').innerHTML=sorted.length?sorted.slice(0,80).map(m=>`<button class="btn" data-id="${esc(m.uid||m.id)}"><span class="dot" style="background:${m.color}"></span><span>${esc(m.title)}<br><span class="mute" style="font-size:13px">${esc(m.sub||'')}</span></span></button>`).join('')
+   :`<p class="mute" style="margin:0">Сейчас здесь пусто. Включи другие слои или переключись на «Архив».</p>`;
+  $('#evList').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const m=ms.find(x=>(x.uid||x.id)===b.dataset.id);if(m)select(m)};
+}
+function zoomLinks(m){const la=m.lat.toFixed(2),lo=m.lng.toFixed(2);return `<div class="row" style="margin-top:12px"><a class="btn" href="https://zoom.earth/maps/satellite/#view=${la},${lo},6z" target="_blank" rel="noopener">Zoom Earth</a><a class="btn" href="https://www.windy.com/?${la},${lo},6" target="_blank" rel="noopener">Windy</a>${m.storm?`<button class="btn" id="evArch">В архиве</button>`:''}</div>`}
+function select(m){
+  selected=m;
+  const latS=`${Math.abs(m.lat).toFixed(2)}° ${m.lat>=0?'с. ш.':'ю. ш.'}, ${Math.abs(m.lng).toFixed(2)}° ${m.lng>=0?'в. д.':'з. д.'}`;
+  const lines=[['Координаты',latS],...(m.lines||[])];
+  if(m.kind==='temp'&&liveLoaded)m.summary=nearText(m);
+  $('#evCard').innerHTML=`<p class="lbl" style="color:${m.color}">${esc(m.sub||'')}</p><h3>${esc(m.title)}</h3><dl class="kv">${lines.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>${m.summary?`<p style="margin:0">${esc(m.summary)}</p>`:''}${m.storm&&m.storm.letter?`<div class="letter">${esc(m.storm.letter)}</div>`:''}${zoomLinks(m)}`;
+  const ea=$('#evArch');if(ea)ea.onclick=()=>{go('archive');setTimeout(()=>{const c=document.getElementById('sc-'+m.storm.id);if(c){c.scrollIntoView({behavior:'smooth',block:'start'});c.focus()}},60)};
+  if(globe){const c=globe.controls();c.autoRotate=false;$('#zRot').setAttribute('aria-pressed','false');globe.pointOfView({lat:m.lat,lng:m.lng,altitude:m.path?1.3:1.1},1200)}
+  else if(flat){flat.scale=2.5;flat.cx=(m.lng+180)/3.6;flat.cy=(90-m.lat)/1.8;flatApply()}
+  if(matchMedia('(max-width:960px)').matches)$('#evCard').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('#zIn').onclick=()=>{if(globe){const p=globe.pointOfView();globe.pointOfView({altitude:Math.max(0.25,p.altitude*0.7)},400)}else if(flat){flat.scale=Math.min(6,flat.scale*1.4);flatApply()}};
+$('#zOut').onclick=()=>{if(globe){const p=globe.pointOfView();globe.pointOfView({altitude:Math.min(5,p.altitude/0.7)},400)}else if(flat){flat.scale=Math.max(1,flat.scale/1.4);flatApply()}};
+$('#zReset').onclick=()=>{if(globe)globe.pointOfView(DEFAULT_POV,900);else if(flat){flat.scale=1;flatApply()}};
+$('#zRot').onclick=()=>{if(!globe)return;const c=globe.controls();c.autoRotate=!c.autoRotate;$('#zRot').setAttribute('aria-pressed',c.autoRotate);store.set('rot',c.autoRotate)};
+function setMode(m){mode=m;$('#mLive').setAttribute('aria-pressed',m==='live');$('#mArch').setAttribute('aria-pressed',m==='archive');refresh();if(m==='live'){if(!liveLoaded)loadLive();else liveStatus()}else setStatus('Архив: маршруты знаменитых штормов. Нажми на маршрут или точку.')}
+$('#mLive').onclick=()=>setMode('live');$('#mArch').onclick=()=>setMode('archive');
+function setStatus(t){$('#gStatus').textContent=t}
+
+/* live data */
+const TR=[[/Super Typhoon/i,'Супертайфун'],[/Typhoon/i,'Тайфун'],[/Hurricane/i,'Ураган'],[/Tropical Cyclone/i,'Тропический циклон'],[/Tropical Storm/i,'Тропический шторм'],[/Tropical Depression/i,'Тропическая депрессия'],[/Cyclone/i,'Циклон'],[/Storm/i,'Шторм']];
+const ruStorm=t=>{for(const [r,v] of TR)if(r.test(t))return t.replace(r,v);return t};
+const when=d=>{try{return new Date(d).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}catch(e){return d}};
+function center(g){if(!g)return null;if(g.type==='Point')return [g.coordinates[1],g.coordinates[0]];if(g.type==='Polygon'&&g.coordinates[0]){const r=g.coordinates[0];let a=0,b=0;r.forEach(p=>{b+=p[0];a+=p[1]});return [a/r.length,b/r.length]}return null}
+const KIND={volcano:['Вулкан','#ff4d6d'],fire:['Пожар','#ff7b39'],flood:['Наводнение','#6ec6ff']};
+async function eonet(cat,limit){const d=await getJSON(`https://eonet.gsfc.nasa.gov/api/v3/events?status=open&category=${cat}&limit=${limit}`);return d.events||[]}
+let liveErr=[];
+async function loadLive(){
+  if(liveLoaded)return;liveLoaded=true;liveErr=[];
+  setStatus('Связываюсь с NASA, USGS и Open-Meteo…');
+  const jobs=[
+   eonet('severeStorms',50).then(evs=>{live.storm=evs.map(e=>{const gs=(e.geometry||[]).filter(g=>g.type==='Point').sort((a,b)=>new Date(a.date)-new Date(b.date));if(!gs.length)return null;const g=gs[gs.length-1];const kt=g.magnitudeUnit==='kts'?g.magnitudeValue:null;const kmh=kt?kt*1.852:null;const cat=kmh?sscat(kmh):-1;const p=[g.coordinates[1],g.coordinates[0]];
+     return {kind:'storm',uid:e.id,lat:p[0],lng:p[1],color:CATCOL[cat],size:0.6,alt:0.04,rank:100+(kt||0),title:ruStorm(e.title),sub:`Активный шторм · ${kmh?catName(cat):'сила уточняется'}`,
+     lines:[['Статус','активен'],['Последние данные',when(g.date)],...(kmh?[['Ветер',`${fmt(kmh)} км/ч (${fmt(kt)} узл.)`]]:[]),['Точек маршрута',String(gs.length)]],
+     summary:'Данные NASA EONET. Линия показывает, где шторм уже прошёл. Самую свежую картинку смотри на Zoom Earth.',path:gs.length>1?gs.map(x=>[x.coordinates[1],x.coordinates[0]]):null}}).filter(Boolean)}).catch(e=>{liveErr.push('шторма')}),
+   ...['volcanoes:volcano:40','wildfires:fire:60','floods:flood:40'].map(s=>{const [cat,k,lim]=s.split(':');return eonet(cat,lim).then(evs=>{live[k]=evs.map(e=>{const gs=e.geometry||[];const g=gs[gs.length-1];const p=center(g);if(!p)return null;
+     return {kind:k,uid:e.id,lat:p[0],lng:p[1],color:KIND[k][1],size:0.35,alt:0.012,rank:k==='volcano'?50:10,title:`${KIND[k][0]}: ${e.title}`,sub:`${KIND[k][0]} · NASA EONET`,lines:[['Последние данные',when(g.date)]],summary:''}}).filter(Boolean)}).catch(()=>liveErr.push(KIND[k][0].toLowerCase()))}),
+   getJSON('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson').then(d=>{live.quake=(d.features||[]).map(f=>{const m=f.properties.mag||0;const c=f.geometry.coordinates;
+     return {kind:'quake',uid:f.id,lat:c[1],lng:c[0],color:m>=6?'#ff4d6d':'#ffd166',size:0.15+Math.max(0,m-4)*0.18,alt:0.01+Math.max(0,m-4)*0.02,rank:m*10,title:`Землетрясение M${m.toFixed(1)}`,sub:f.properties.place||'',
+     lines:[['Магнитуда',m.toFixed(1)],['Глубина',fmt(c[2])+' км'],['Время',when(f.properties.time)]],summary:m>=6?'Сильное землетрясение: такое ощущается на сотни километров.':'Умеренный толчок. Каждый шаг магнитуды — примерно в 32 раза больше энергии.'}})}).catch(()=>liveErr.push('землетрясения')),
+   loadTemps()
+  ];
+  await Promise.all(jobs);
+  refresh();liveStatus();
+}
+const TCITIES=[['Солнечногорск',56.18,36.98],['Москва',55.76,37.62],['Батуми',41.64,41.63],['Санкт-Петербург',59.94,30.31],['Мурманск',68.97,33.08],['Оймякон',63.46,142.79],['Якутск',62.03,129.73],['Новосибирск',55.03,82.92],['Владивосток',43.12,131.89],['Сочи',43.6,39.73],['Рейкьявик',64.15,-21.94],['Лондон',51.51,-0.13],['Каир',30.04,31.24],['Найроби',-1.29,36.82],['Кейптаун',-33.92,18.42],['Дубай',25.2,55.27],['Дели',28.61,77.21],['Пекин',39.9,116.4],['Токио',35.68,139.69],['Манила',14.6,120.98],['Сингапур',1.35,103.82],['Дарвин',-12.46,130.84],['Сидней',-33.87,151.21],['Окленд',-36.85,174.76],['Анкоридж',61.22,-149.9],['Нью-Йорк',40.71,-74.01],['Майами',25.76,-80.19],['Мехико',19.43,-99.13],['Рио-де-Жанейро',-22.91,-43.17],['Буэнос-Айрес',-34.6,-58.38],['Станция Восток',-78.46,106.84]];
+const tcol=t=>t<=-20?'#9ec5ff':t<=-5?'#6ec6ff':t<=5?'#38e2c6':t<=18?'#ffe066':t<=28?'#ffb347':'#ff4d6d';
+async function loadTemps(){
+  try{
+    const lat=TCITIES.map(c=>c[1]).join(','),lon=TCITIES.map(c=>c[2]).join(',');
+    let d=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m,weather_code,pressure_msl&timezone=auto`);
+    if(!Array.isArray(d))d=[d];
+    live.temp=d.map((r,i)=>{const t=r.current?.temperature_2m;if(t==null)return null;const c=TCITIES[i];const r0=Math.round(t);const s=(r0>0?'+':r0<0?'−':'')+Math.abs(r0)+'°';
+      return {kind:'temp',uid:'t'+i,lat:c[1],lng:c[2],color:tcol(t),label:`${c[0]} ${s}`,city:c[0],t:s,rank:i<3?90:1,title:`${c[0]}: ${s}`,sub:'Температура сейчас · Open-Meteo',city:c[0],t:s,raw:r.current,lines:[['Температура',s+'C'],['Погода',WMO[r.current.weather_code]||'—'],['Ветер',fmt(r.current.wind_speed_10m)+' км/ч']],summary:''}}).filter(Boolean);
+  }catch(e){liveErr.push('температура')}
+}
+function liveStatus(){
+  if(mode!=='live')return;
+  const n=live.storm.length;
+  let t=n?`Активных штормов: ${n}. Нажми на оранжевые круги.`:'Активных тропических штормов сейчас нет. В декабре–апреле сезон идёт в Южном полушарии: у Австралии, Мадагаскара и Фиджи. Загляни в «Архив».';
+  if(liveErr.length){t=liveErr.length>=5?'Не получилось загрузить живые данные (нет интернета или сервисы недоступны). Включаю «Архив», он работает всегда.':`${t} Не загрузилось: ${liveErr.join(', ')}.`;if(liveErr.length>=5){setStatus(t);setMode('archive');setStatus(t);return}}
+  setStatus(t);
+}
+
+
+/* ======== рядом с точкой ======== */
+const BATUMI=[41.64,41.63];
+const hav=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+function nearText(m){
+  const near=[];
+  [['storm',900],['quake',500],['volcano',500],['fire',300],['flood',400]].forEach(([k,km])=>live[k].forEach(x=>{const d=hav(m.lat,m.lng,x.lat,x.lng);if(d<=km)near.push([x,d])}));
+  near.sort((a,b)=>a[1]-b[1]);
+  return near.length?'Рядом: '+near.slice(0,4).map(([x,d])=>`${x.title} (${fmt(d)} км)`).join('; ')+'.':'Рядом спокойно: ни штормов, ни заметных землетрясений, пожаров и наводнений.';
+}
+/* ======== RADAR / WEATHER ======== */
+const WMO={0:'Ясно',1:'Почти ясно',2:'Переменная облачность',3:'Пасмурно',45:'Туман',48:'Туман с изморозью',51:'Слабая морось',53:'Морось',55:'Сильная морось',56:'Ледяная морось',57:'Сильная ледяная морось',61:'Небольшой дождь',63:'Дождь',65:'Сильный дождь',66:'Ледяной дождь',67:'Сильный ледяной дождь',71:'Небольшой снег',73:'Снег',75:'Сильный снег',77:'Снежная крупа',80:'Небольшой ливень',81:'Ливень',82:'Очень сильный ливень',85:'Снегопад',86:'Сильный снегопад',95:'Гроза',96:'Гроза с градом',99:'Гроза с крупным градом'};
+const WXP=[['Солнечногорск',56.18,36.98],['Москва',55.76,37.62],['Батуми',41.64,41.63],['Зеленоград',55.99,37.21],['Сочи',43.6,39.73],['Майами',25.76,-80.19],['Токио',35.68,139.69]];
+$('#wxPresets').innerHTML=WXP.map((p,i)=>`<button class="btn" data-i="${i}">${p[0]}</button>`).join('');
+$('#wxPresets').onclick=e=>{const b=e.target.closest('[data-i]');if(b){const p=WXP[+b.dataset.i];weather(p[0],p[1],p[2])}};
+const parseLL=s=>{const m=String(s).trim().match(/^(-?\d+(?:[.,]\d+)?)\s*[,; ]\s*(-?\d+(?:[.,]\d+)?)$/);if(!m)return null;const a=+m[1].replace(',','.'),b=+m[2].replace(',','.');if(Math.abs(a)>90||Math.abs(b)>180)return null;return [a,b]};
+$('#wxForm').addEventListener('submit',async e=>{e.preventDefault();const q=$('#wxQ').value.trim();if(!q)return;const ll=parseLL(q);if(ll)return weather(`${ll[0]}, ${ll[1]}`,ll[0],ll[1]);
+  $('#wxOut').innerHTML='<p class="mute">Ищу место…</p>';
+  try{const d=await getJSON(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=ru`);const r=d.results||[];
+    if(!r.length){$('#wxOut').innerHTML='<p>Не нашёл такое место. Попробуй иначе или введи координаты, например «56.18, 36.98».</p>';return}
+    if(r.length===1)return weather(r[0].name,r[0].latitude,r[0].longitude);
+    $('#wxOut').innerHTML=`<p class="lbl">Какое из мест?</p><div class="row">${r.map((x,i)=>`<button class="btn" data-g="${i}">${esc(x.name)}<span class="mute" style="font-size:13px">${esc([x.admin1,x.country].filter(Boolean).join(', '))}</span></button>`).join('')}</div>`;
+    $('#wxOut').onclick=ev=>{const b=ev.target.closest('[data-g]');if(b){const x=r[+b.dataset.g];$('#wxOut').onclick=null;weather(x.name,x.latitude,x.longitude)}};
+  }catch(err){offlineWx()}
+});
+function offlineWx(){$('#wxOut').innerHTML='<p>Нет связи с Open-Meteo. Проверь интернет. Если пульт открыт по ссылке claude.ai, живые данные там отключены, открой HTML-файл.</p>'}
+const dirName=d=>['северный','северо-восточный','восточный','юго-восточный','южный','юго-западный','западный','северо-западный'][Math.round(d/45)%8];
+let lastWx=null;
+async function weather(name,lat,lon){
+  $('#wxOut').innerHTML='<p class="mute">Запрашиваю погоду…</p>';$('#wxOut').onclick=null;
+  try{
+    const d=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_gusts_10m_max&timezone=auto&forecast_days=7`);
+    const c=d.current,dl=d.daily;lastWx={name,lat,lon};
+    const t=v=>(v>0?'+':'')+Math.round(v)+'°';
+    const danger=dl.weather_code.map((w,i)=>({w,i})).filter(x=>x.w>=95||dl.wind_gusts_10m_max[x.i]>=72);
+    const days=dl.time.map((dt,i)=>{const dd=new Date(dt+'T12:00');return `<div><b>${dd.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric'})}</b><br>${t(dl.temperature_2m_max[i])} / ${t(dl.temperature_2m_min[i])}<br><span class="mute">${esc(WMO[dl.weather_code[i]]||'')}</span><br><span class="mute">порывы ${fmt(dl.wind_gusts_10m_max[i])} км/ч</span></div>`}).join('');
+    $('#wxOut').innerHTML=`<p class="lbl">${esc(name)} · ${Number(lat).toFixed(2)}, ${Number(lon).toFixed(2)}</p>
+     <div class="wxnow"><span class="big">${t(c.temperature_2m)}</span><span style="font-size:20px">${esc(WMO[c.weather_code]||'')}<br><span class="mute" style="font-size:15px">ощущается как ${t(c.apparent_temperature)}</span></span></div>
+     <div class="wxgrid"><div><span class="mute">Ветер</span><b>${fmt(c.wind_speed_10m/3.6,1)} м/с</b><span class="mute">${fmt(c.wind_speed_10m)} км/ч, ${dirName(c.wind_direction_10m)}</span></div>
+     <div><span class="mute">Порывы</span><b>${fmt(c.wind_gusts_10m/3.6,1)} м/с</b><span class="mute">${fmt(c.wind_gusts_10m)} км/ч</span></div>
+     <div><span class="mute">Давление</span><b>${fmt(c.pressure_msl)} гПа</b><span class="mute">${fmt(c.pressure_msl*0.750062)} мм рт. ст.</span></div>
+     <div><span class="mute">Влажность</span><b>${fmt(c.relative_humidity_2m)}%</b></div></div>
+     ${danger.length?`<div class="alert"><b>Внимание на неделю:</b> ${danger.map(x=>`${new Date(dl.time[x.i]+'T12:00').toLocaleDateString('ru-RU',{weekday:'long'})}: ${x.w>=95?esc(WMO[x.w]):'сильные порывы '+fmt(dl.wind_gusts_10m_max[x.i])+' км/ч'}`).join('; ')}</div>`:''}
+     <div class="days">${days}</div>
+     <div class="row" style="margin-top:12px"><button class="btn" id="favAdd">В избранное</button><a class="btn" href="https://www.windy.com/?${Number(lat).toFixed(2)},${Number(lon).toFixed(2)},8" target="_blank" rel="noopener">Windy</a></div>`;
+    $('#favAdd').onclick=()=>{const f=store.get('favs',[]);if(!f.some(x=>x.name===name)){f.push({name,lat,lon});store.set('favs',f);renderFavs();toast('Добавлено в избранное')}else toast('Уже в избранном')};
+  }catch(e){offlineWx()}
+}
+function renderFavs(){const f=store.get('favs',[]);$('#favEmpty').style.display=f.length?'none':'block';
+  $('#favs').innerHTML=f.map((x,i)=>`<span class="fav"><button class="btn" data-f="${i}">${esc(x.name)}</button><button class="btn" data-x="${i}" aria-label="Убрать ${esc(x.name)} из избранного">×</button></span>`).join('')}
+$('#favs').onclick=e=>{const f=store.get('favs',[]);const a=e.target.closest('[data-f]'),x=e.target.closest('[data-x]');if(a){const p=f[+a.dataset.f];weather(p.name,p.lat,p.lon)}if(x){f.splice(+x.dataset.x,1);store.set('favs',f);renderFavs()}};
+renderFavs();
+$('#notes').value=store.get('notes','');
+$('#notes').addEventListener('input',()=>{store.set('notes',$('#notes').value);$('#notesSaved').textContent='Сохранено '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})});
+
+/* ======== ARCHIVE ======== */
+const fO=[['all','Все'],...Object.entries(OCEANS)];
+const fC=[['all','Все'],['5','Категория 5'],['34','Категории 3–4'],['12','Категории 1–2'],['rec','Рекорды']];
+let arF={o:'all',c:'all'};
+const btnRow=(arr,val,key)=>arr.map(([k,t])=>`<button class="btn" data-${key}="${k}" aria-pressed="${k===val}">${t}</button>`).join('');
+function renderFilters(){$('#fOcean').innerHTML=btnRow(fO,arF.o,'o');$('#fCat').innerHTML=btnRow(fC,arF.c,'c')}
+$('#fOcean').onclick=e=>{const b=e.target.closest('[data-o]');if(b){arF.o=b.dataset.o;renderFilters();renderArchive()}};
+$('#fCat').onclick=e=>{const b=e.target.closest('[data-c]');if(b){arF.c=b.dataset.c;renderFilters();renderArchive()}};
+$('#arQ').addEventListener('input',renderArchive);
+$('#arForm').addEventListener('submit',e=>e.preventDefault());
+$('#arClear').onclick=()=>{$('#arQ').value='';arF={o:'all',c:'all'};renderFilters();renderArchive()};
+
+function trackSvg(s){
+  const W=1400,H=700;const xs=s.trk.map(p=>p[1]),ys=s.trk.map(p=>p[0]);
+  let unwrap=s.trk.map(p=>p[1]);if(Math.max(...xs)-Math.min(...xs)>180)unwrap=unwrap.map(x=>x<0?x+360:x);
+  let x0=Math.min(...unwrap),x1=Math.max(...unwrap),y0=Math.min(...ys),y1=Math.max(...ys);
+  let cx=(x0+x1)/2,cy=(y0+y1)/2,w=Math.max(x1-x0,4)*1.35,h=Math.max(y1-y0,3)*1.35;if(w/h<1.6)w=h*1.6;else h=w/1.6;
+  const px=x=>(x+180)/360*W,py=y=>(90-y)/180*H;
+  const vb=[px(cx-w/2),py(cy+h/2),w/360*W,h/180*H];
+  const pts=s.trk.map((p,i)=>`${px(unwrap[i]).toFixed(1)},${py(p[0]).toFixed(1)}`).join(' ');
+  const col=s.gold?'#ffd166':CATCOL[sscat(s.wind)];const sw=vb[2]/120;
+  const pk=s.trk[s.peak];
+  const imgs=[0,x1>180?W:null].filter(v=>v!=null).map(o=>`<image href="${EARTH}" x="${o}" y="0" width="${W}" height="${H}" opacity=".85"/>`).join('');
+  return `<svg class="trk" viewBox="${vb.map(v=>v.toFixed(1)).join(' ')}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Маршрут шторма ${esc(s.name)}">${imgs}
+   <polyline points="${pts}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="${px(unwrap[0])}" cy="${py(s.trk[0][0])}" r="${sw*1.4}" fill="#fff"/>
+   <circle cx="${px(unwrap[s.peak])}" cy="${py(pk[0])}" r="${sw*2.4}" fill="none" stroke="#fff" stroke-width="${sw/2}"/></svg>`;
+}
+function cardHtml(s){
+  const cat=s.gold?null:sscat(s.wind);
+  return `<article class="card sc${s.gold?' gold':''}" id="sc-${s.id}" tabindex="-1" aria-labelledby="h-${s.id}">
+   <div class="row" style="gap:6px"><span class="chip" style="border-color:${s.gold?'#ffd166':CATCOL[cat]}">${s.gold?'Секретный объект':catName(cat)}</span><span class="chip">${esc(s.gold?'Подмосковье':OCEANS[s.ocean])}</span></div>
+   <h3 id="h-${s.id}">${esc(s.type)} ${esc(s.name)} <span class="mute" style="font-size:15px">${esc(s.en)}, ${esc(s.year)}</span></h3>
+   <p class="meta" style="margin:0">${esc(s.dates)} · ${esc(s.place)}</p>
+   ${trackSvg(s)}
+   <div class="stats">${s.gold?`<div><b>∞</b><span>ветер, км/ч</span></div><div><b>760</b><span>мм рт. ст.</span></div>`:`<div><b>${fmt(s.wind)}</b><span>ветер, км/ч</span></div><div><b>${fmt(s.pres)}</b><span>давление, гПа</span></div>`}</div>
+   <p style="margin:0">${esc(s.story)}</p>
+   ${s.letter?`<details><summary>Открыть секретное сообщение</summary><div class="letter">${esc(s.letter)}</div></details>`:''}
+   <details><summary>${s.gold?'Секретные характеристики':'Под капотом науки'}</summary><ul style="margin:0;padding-left:20px">${s.sci.map(x=>`<li style="margin:6px 0">${esc(x)}</li>`).join('')}</ul></details>
+   <div class="row"><button class="btn" data-fly="${s.id}">На глобусе</button>${s.gold?'':`<button class="btn" data-ov="${s.id}">Над моим городом</button>`}</div>
+  </article>`;
+}
+function renderArchive(){
+  const q=norm($('#arQ').value);
+  let list=STORMS.filter(s=>{
+    if(arF.o!=='all'&&s.ocean!==arF.o)return false;const c=sscat(s.wind);
+    if(arF.c==='5'&&c!==5)return false;if(arF.c==='34'&&!(c===3||c===4))return false;if(arF.c==='12'&&!(c===1||c===2))return false;if(arF.c==='rec'&&!/рекорд/.test(s.tags))return false;
+    if(q){const hay=norm([s.name,s.en,s.year,s.type,OCEANS[s.ocean],s.place,s.tags,s.story].join(' '));return q.split(/\s+/).every(w=>hay.includes(w))}
+    return true});
+  const showArtem=q&&/арт|art|10 январ|новый год/.test(q);
+  if(showArtem)list=[ARTEM,...list];
+  else if(!q&&arF.o==='all'&&arF.c==='all')list=[...list,ARTEM];
+  $('#arCount').textContent=list.length?`Найдено: ${list.length}`:'Ничего не нашлось. Попробуй другое слово или сбрось фильтры.';
+  $('#arCards').innerHTML=list.map(cardHtml).join('');
+}
+$('#arCards').addEventListener('click',e=>{
+  const a=e.target.closest('[data-say]'),f=e.target.closest('[data-fly]'),o=e.target.closest('[data-ov]');
+  const find=id=>id==='artem'?ARTEM:STORMS.find(s=>s.id===id);
+  if(f){const id=f.dataset.fly;go('globe');setTimeout(()=>{if(mode!=='archive')setMode('archive');const wait=()=>{if(!globeReady)return setTimeout(wait,150);const m=archiveMarkers().find(x=>x.id===id);if(m)select(m)};wait()},50)}
+  if(o){ov.storm=o.dataset.ov;renderOvBtns();drawOverlay();$('#overlay').scrollIntoView({behavior:'smooth',block:'start'})}
+});
+
+/* overlay */
+const RCITIES=[['Солнечногорск',56.18,36.98],['Москва',55.76,37.62],['Зеленоград',55.99,37.21],['Клин',56.33,36.73],['Дмитров',56.34,37.52],['Тверь',56.86,35.9],['Ярославль',57.63,39.87],['Кострома',57.77,40.93],['Иваново',57.0,40.97],['Владимир',56.13,40.41],['Нижний Новгород',56.33,44.0],['Рязань',54.63,39.74],['Тула',54.19,37.62],['Калуга',54.51,36.26],['Орёл',52.97,36.06],['Брянск',53.24,34.36],['Смоленск',54.78,32.05],['Великий Новгород',58.52,31.27],['Санкт-Петербург',59.94,30.31],['Воронеж',51.67,39.18],['Вологда',59.22,39.89],['Псков',57.82,28.33],['Липецк',52.61,39.6],['Курск',51.73,36.19],['Пенза',53.2,45.0],['Казань',55.8,49.1],['Минск',53.9,27.56],['Вильнюс',54.69,25.28],['Рига',56.95,24.11],['Киров',58.6,49.66],['Чебоксары',56.14,47.25],['Тамбов',52.72,41.45]];
+let ov={storm:'katrina',c:[56.18,36.98],cname:'Солнечногорск'};
+const OVC=[['Солнечногорск',56.18,36.98],['Москва',55.76,37.62]];
+function renderOvBtns(){
+  $('#ovCenters').innerHTML=OVC.map((c,i)=>`<button class="btn" data-ci="${i}" aria-pressed="${ov.cname===c[0]}">${c[0]}</button>`).join('');
+  $('#ovStorms').innerHTML=STORMS.map(s=>`<button class="btn" data-os="${s.id}" aria-pressed="${ov.storm===s.id}">${s.name}</button>`).join('');
+}
+$('#ovCenters').onclick=e=>{const b=e.target.closest('[data-ci]');if(b){const c=OVC[+b.dataset.ci];ov.c=[c[1],c[2]];ov.cname=c[0];renderOvBtns();drawOverlay()}};
+$('#ovStorms').onclick=e=>{const b=e.target.closest('[data-os]');if(b){ov.storm=b.dataset.os;renderOvBtns();drawOverlay()}};
+$('#ovForm').addEventListener('submit',e=>{e.preventDefault();const ll=parseLL($('#ovQ').value);if(!ll){toast('Введи координаты так: 55.75, 37.62');return}ov.c=ll;ov.cname=`${ll[0]}, ${ll[1]}`;renderOvBtns();drawOverlay()});
+function drawOverlay(){
+  const s=STORMS.find(x=>x.id===ov.storm);if(!s)return;
+  const R=Math.max(s.radii.gale*1.25,260);const [la0,lo0]=ov.c;const k=Math.cos(la0*Math.PI/180)*111.32;
+  const P=(la,lo)=>[(lo-lo0)*k,-(la-la0)*111.1];
+  const fs=R/20;const step=R>800?500:R>400?200:100;
+  let g='';for(let r=step;r<R*1.5;r+=step)g+=`<circle r="${r}" fill="none" stroke="#38e2c6" stroke-opacity=".18" stroke-width="${R/300}"/><text x="${r*0.707+fs*0.2}" y="${-r*0.707}" font-size="${fs*0.7}" fill="#93b7b0">${r} км</text>`;
+  const inside=[];
+  const cities=RCITIES.map(c=>{const [x,y]=P(c[1],c[2]);const d=Math.hypot(x,y);if(Math.abs(x)>R*1.05||Math.abs(y)>R*1.05)return '';if(d<=s.radii.gale&&c[0]!==ov.cname)inside.push([c[0],d]);
+    const L=x>R*0.45;return `<circle cx="${x}" cy="${y}" r="${fs*0.22}" fill="#e2f6f1"/><text x="${L?x-fs*0.35:x+fs*0.35}" y="${y+fs*0.3}" text-anchor="${L?'end':'start'}" font-size="${fs*0.8}" fill="#e2f6f1" stroke="#061117" stroke-width="${fs*0.12}" paint-order="stroke">${esc(c[0])}</text>`}).join('');
+  $('#ovSvg').setAttribute('viewBox',`${-R} ${-R} ${2*R} ${2*R}`);
+  $('#ovSvg').innerHTML=`${g}
+   <circle r="${s.radii.gale}" fill="#ff8a3d" fill-opacity=".16" stroke="#ff8a3d" stroke-width="${R/150}"/>
+   <circle r="${s.radii.hurr}" fill="#ff4d6d" fill-opacity=".28" stroke="#ff4d6d" stroke-width="${R/150}"/>
+   <circle r="${Math.max(s.radii.eye/2,R/120)}" fill="#061117" stroke="#fff" stroke-width="${R/250}"/>
+   ${cities}
+   <text x="${-R+fs*0.6}" y="${R-fs*1.6}" font-size="${fs*0.85}" fill="#ff8a3d">штормовой ветер</text>
+   <text x="${-R+fs*0.6}" y="${R-fs*0.6}" font-size="${fs*0.85}" fill="#ff4d6d">ураганный ветер</text>`;
+  inside.sort((a,b)=>a[1]-b[1]);
+  const names=inside.map(x=>x[0]);
+  $('#ovText').innerHTML=`<p style="margin:0 0 8px"><b>${esc(s.type)} ${esc(s.name)}</b> с центром в точке «${esc(ov.cname)}»:</p>
+   <ul style="margin:0;padding-left:20px">
+   <li>ураганный ветер (от 119 км/ч) — радиус около ${fmt(s.radii.hurr)} км;</li>
+   <li>штормовой ветер (от 63 км/ч) — радиус около ${fmt(s.radii.gale)} км;</li>
+   <li>глаз бури — около ${fmt(s.radii.eye)} км в поперечнике.</li></ul>
+   <p style="margin:10px 0 0">${names.length?`Штормовой ветер накрыл бы: ${esc(names.slice(0,12).join(', '))}${names.length>12?' и ещё '+(names.length-12):''}.`:'Даже соседние города остались бы почти без штормового ветра: этот шторм очень компактный.'}</p>
+   <p class="mute" style="margin:8px 0 0;font-size:14px">Размеры примерные, у настоящих штормов зона ветра несимметрична.</p>`;
+}
+
+/* ======== SIM ======== */
+const sim=Object.assign({sst:28,hum:70,lat:15,shear:1,hemi:'N'},store.get('sim',{}));
+const SIMP=[['Сентябрь у Флориды',{sst:29,hum:80,lat:25,shear:0,hemi:'N'}],['Экватор',{sst:30,hum:80,lat:0,shear:0,hemi:'N'}],['Холодное море',{sst:23,hum:70,lat:20,shear:0,hemi:'N'}],['Сильный сдвиг',{sst:29,hum:80,lat:15,shear:2,hemi:'N'}],['Пыль Сахары',{sst:28,hum:40,lat:15,shear:1,hemi:'N'}],['Лето у Австралии',{sst:30,hum:80,lat:15,shear:0,hemi:'S'}]];
+$('#simPresets').innerHTML=SIMP.map((p,i)=>`<button class="btn" data-sp="${i}">${p[0]}</button>`).join('');
+$('#simPresets').onclick=e=>{const b=e.target.closest('[data-sp]');if(b){Object.assign(sim,SIMP[+b.dataset.sp][1]);renderSim()}};
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.p,d=+b.dataset.d;const lim={sst:[20,32],hum:[30,90],lat:[0,40]}[p];sim[p]=Math.min(lim[1],Math.max(lim[0],sim[p]+d));renderSim()}));
+$('#shearBtns').onclick=e=>{const b=e.target.closest('[data-sh]');if(b){sim.shear=+b.dataset.sh;renderSim()}};
+$('#hemiBtns').onclick=e=>{const b=e.target.closest('[data-h]');if(b){sim.hemi=b.dataset.h;renderSim()}};
+const STAGES=[['Облачное скопление','Шторм не рождается: просто тучи над морем.'],['Тропическая депрессия','Ветер до 62 км/ч. Облака начинают закручиваться.'],['Тропический шторм','63–118 км/ч. Получает имя из списка.'],['Ураган 1–2 категории','119–177 км/ч. В центре появляется глаз.'],['Сильный ураган 3–4','178–251 км/ч. Глаз чёткий, стена облаков вокруг него как колодец.'],['Ураган 5 категории','252 км/ч и больше. Почти идеальная спираль.']];
+function simCalc(s){
+  const why=[];let st;
+  if(s.lat<5){why.push('Слишком близко к экватору: сила Кориолиса почти ноль, воздуху нечем закрутиться. Ураганы почти никогда не рождаются ближе 5° к экватору.');st=0}
+  else if(s.sst<26){why.push(`Вода ${s.sst} °C — холодновато. Ураганам нужно от 26,5 °C, иначе испарения мало и «топлива» не хватает.`);st=0}
+  else{
+    const e=(s.sst-26.5)*1.1+(s.hum-50)/12-[0,1.5,4][s.shear];
+    st=e<0?1:e<1.5?2:e<3?3:e<4.5?4:5;
+    why.push(s.sst>=29?`Вода ${s.sst} °C — отличное топливо. Каждый градус сверху даёт шторму больше пара, а значит больше тепла в облаках.`:`Вода ${s.sst} °C — достаточно, но не рекордно.`);
+    if(s.hum<50){st=Math.min(st,2);why.push(`Влажность ${s.hum}% — сухой воздух. Облака испаряются, не успев вырасти, как будто в мотор подливают воду вместо бензина.`)}else why.push(`Влажность ${s.hum}% — ${s.hum>=75?'воздух насыщен паром, облакам есть из чего строиться.':'терпимо.'}`);
+    if(s.shear===2){st=Math.min(st,2);why.push('Сильный сдвиг ветра: на высоте дует иначе, чем внизу, и верхушку шторма сносит в сторону. Вертикальная «труба» ломается.')}else why.push(s.shear===0?'Сдвига почти нет: шторм растёт ровной башней.':'Средний сдвиг немного наклоняет шторм и мешает ему.');
+  }
+  why.push(s.hemi==='N'?'Северное полушарие: крутится против часовой стрелки.':'Южное полушарие: крутится по часовой стрелке.');
+  return {st,why};
+}
+function cycSvg(st,s){
+  const arms=st===0?0:st===1?2:3;const op=0.3+((s.hum-30)/60)*0.5;
+  const tilt=[0,10,24][s.shear];
+  const eyeR=st>=5?9:st===4?12:st===3?16:0;
+  const spiral=(rot)=>{let d='';for(let t=0;t<=2.6*Math.PI;t+=0.15){const r=(eyeR?eyeR+12:14)+t*15;const x=r*Math.cos(t+rot),y=r*Math.sin(t+rot);d+=(t?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return d};
+  const w=[0,7,9,11,13,15][st];
+  let arm='';for(let i=0;i<arms;i++)arm+=`<path d="${spiral(i*2*Math.PI/arms)}" fill="none" stroke="#e8f7ff" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const blobs=st===0?[[-40,-20,34],[30,10,40],[-10,40,28],[50,-45,22]].map(b=>`<circle cx="${b[0]}" cy="${b[1]}" r="${b[2]}" fill="#e8f7ff" fill-opacity="${op*0.6}"/>`).join(''):'';
+  return `<defs><radialGradient id="sea"><stop offset="0" stop-color="#0d3b4a"/><stop offset="1" stop-color="#041015"/></radialGradient></defs>
+   <circle r="148" fill="url(#sea)"/>
+   <g transform="translate(${tilt} ${-tilt/2})"><g class="spin${s.hemi==='N'?' ccw':''}" ${s.hemi==='N'?'':''}><g transform="scale(${s.hemi==='N'?1:-1},1)">${arm}</g></g>${blobs}</g>
+   ${eyeR?`<circle r="${eyeR+8}" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="6"/><circle r="${eyeR}" fill="#0a5266"/><text y="${eyeR+30}" text-anchor="middle" font-size="12" fill="#fff">глаз</text>`:''}
+   ${st===0?'<text y="135" text-anchor="middle" font-size="13" fill="#93b7b0">тучи без вращения</text>':''}`;
+}
+function renderSim(){
+  store.set('sim',sim);
+  $('#oSst').textContent=sim.sst+' °C';$('#oHum').textContent=sim.hum+' %';$('#oLat').textContent=sim.lat+'°';
+  $('#shearBtns').innerHTML=['Слабый','Средний','Сильный'].map((t,i)=>`<button class="btn" data-sh="${i}" aria-pressed="${sim.shear===i}">${t}</button>`).join('');
+  $('#hemiBtns').innerHTML=[['N','Северное'],['S','Южное']].map(([k,t])=>`<button class="btn" data-h="${k}" aria-pressed="${sim.hemi===k}">${t}</button>`).join('');
+  const {st,why}=simCalc(sim);
+  $('#cyc').innerHTML=cycSvg(st,sim);
+  $('#stBar').querySelectorAll('i').forEach((el,i)=>el.classList.toggle('on',i<=st));
+  $('#stName').textContent=STAGES[st][0];$('#stSub').textContent=STAGES[st][1];
+  $('#stWhy').innerHTML=why.map(w=>`<li>${esc(w)}</li>`).join('');
+  const ok=[sim.sst>=26.5,sim.hum>=50,sim.lat>=5,true,true];
+  const steps=[['Тёплая вода испаряется','Океан теплее 26,5 °C отдаёт в воздух много пара.',sim.sst>=26.5],['Пар поднимается и становится облаком','Влажный воздух взлетает вверх и конденсируется в капли.',sim.hum>=50],['Конденсация выделяет тепло','Теплота парообразования возвращается воздуху: он становится легче и рвётся вверх ещё быстрее.',sim.sst>=26.5&&sim.hum>=50],['Давление в центре падает','Внизу освобождается место, и воздух со всех сторон затягивается к центру.',sim.shear<2],['Кориолис закручивает поток','Вращение Земли отклоняет ветер, и шторм начинает вертеться вокруг глаза.',sim.lat>=5]];
+  $('#howSteps').innerHTML=steps.map(s=>`<li><b style="color:${s[2]?'var(--acc)':'var(--warn)'}">${s[0]}${s[2]?'':' — сейчас мешает'}</b><br><span class="mute">${s[1]}</span></li>`).join('');
+}
+
+/* ======== UNITS ======== */
+let wUnit=store.get('wunit','kn');
+const WU={kn:['узлы',1.852],kmh:['км/ч',1],ms:['м/с',3.6]};
+$('#wUnits').innerHTML=Object.entries(WU).map(([k,[t]])=>`<button class="btn" data-u="${k}">${t}</button>`).join('');
+const WPRE=[['10 м/с',10,'ms'],['64 узла',64,'kn'],['100 км/ч',100,'kmh'],['137 узлов',137,'kn'],['345 км/ч',345,'kmh']];
+$('#wPresets').innerHTML=WPRE.map((p,i)=>`<button class="btn" data-wp="${i}">${p[0]}</button>`).join('');
+$('#wUnits').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;const kmh=toKmh();wUnit=b.dataset.u;store.set('wunit',wUnit);if(kmh!=null)$('#wVal').value=+(kmh/WU[wUnit][1]).toFixed(1);renderWind()};
+$('#wPresets').onclick=e=>{const b=e.target.closest('[data-wp]');if(!b)return;const p=WPRE[+b.dataset.wp];wUnit=p[2];$('#wVal').value=p[1];renderWind()};
+$('#wVal').addEventListener('input',renderWind);
+const num=v=>{const n=parseFloat(String(v).replace(',','.').replace(/\s/g,''));return isFinite(n)?n:null};
+const toKmh=()=>{const n=num($('#wVal').value);return n==null?null:n*WU[wUnit][1]};
+const BEAU=[[0.3,'Штиль: дым поднимается прямо вверх.'],[1.6,'Тихий ветер: дым слегка отклоняется.'],[3.4,'Лёгкий ветер: шелестят листья, чувствуешь его лицом.'],[5.5,'Слабый ветер: флаги развеваются, листья всё время в движении.'],[8,'Умеренный: поднимается пыль и бумажки, качаются ветки.'],[10.8,'Свежий: качаются тонкие деревья, на воде барашки.'],[13.9,'Сильный: гудят провода, трудно держать зонт.'],[17.2,'Крепкий: качаются целые деревья, идти против ветра тяжело.'],[20.8,'Шторм (8 баллов): ломаются ветки, почти невозможно идти.'],[24.5,'Сильный шторм: срывает черепицу и ломает слабые конструкции.'],[28.5,'Жестокий шторм: вырывает деревья с корнем. На суше бывает редко.'],[32.7,'Очень жестокий шторм: большие разрушения.'],[1e9,'Ураган (12 баллов по Бофорту): начинается шкала ураганов.']];
+function meaning(kmh){kmh=Math.round(kmh);const ms=kmh/3.6;if(kmh>=252)return 'Ураган 5 категории: устоят только самые прочные здания. Как ехать на крыше машины, мчащейся по шоссе в 2,5 раза быстрее разрешённого.';if(kmh>=209)return 'Ураган 4 категории: рушатся стены и крыши, вырваны почти все деревья.';if(kmh>=178)return 'Ураган 3 категории: сильно повреждает дома, без света и воды можно остаться на недели.';if(kmh>=119)return 'Ураган 1–2 категории: срывает кровлю, валит деревья и столбы.';return BEAU.find(b=>ms<b[0])[1]}
+function ruler(el,min,max,val,marks){
+  const pos=v=>Math.max(0,Math.min(100,(v-min)/(max-min)*100));
+  el.innerHTML=`<div class="bar"></div>${marks.map((m,i)=>`<span class="m ${i%2?'dn':'up'}${m[2]?' mid':''}" style="left:${pos(m[0])}%">${esc(m[1])}</span>`).join('')}${val!=null?`<span class="ptr" style="left:${pos(val)}%"></span>`:''}`;
+}
+const WMARK=[[20,'Велосипед',1],[62,'Шторм'],[110,'Гепард',1],[119,'Ураган'],[178,'Кат. 3'],[252,'Кат. 5'],[250,'Сапсан',1],[345,'Патрисия']];
+function renderWind(){
+  document.querySelectorAll('#wUnits [data-u]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===wUnit));
+  const kmh=toKmh();
+  if(kmh==null||kmh<0){$('#wTrio').innerHTML='';$('#wMean').textContent='Введи число, например 64.';ruler($('#wRuler'),0,360,null,WMARK);drawScales(null);return}
+  $('#wTrio').innerHTML=`<div><span class="mute">узлы</span><b>${fmt(kmh/1.852,1)}</b></div><div><span class="mute">км/ч</span><b>${fmt(kmh,1)}</b></div><div><span class="mute">м/с</span><b>${fmt(kmh/3.6,1)}</b></div>`;
+  ruler($('#wRuler'),0,360,kmh,WMARK);$('#wMean').textContent=meaning(kmh);drawScales(kmh);
+}
+const SCALES=[
+ ['США (Саффир–Симпсон), ветер за 1 минуту',[[63,'ТШ','#38e2c6'],[119,'1','#ffe066'],[154,'2','#ffb347'],[178,'3','#ff7b39'],[209,'4','#ff4d6d'],[252,'5','#e040fb']]],
+ ['Япония (тайфуны), ветер за 10 минут',[[63,'ТШ','#38e2c6'],[89,'Сильн. ТШ','#a6e3a1'],[118,'Тайфун','#ffb347'],[157,'Очень сильн.','#ff4d6d'],[194,'Жестокий','#e040fb']]],
+ ['Австралия, ветер за 10 минут',[[63,'1','#38e2c6'],[89,'2','#ffe066'],[118,'3','#ffb347'],[160,'4','#ff4d6d'],[200,'5','#e040fb']]],
+ ['Индия (Бенгальский залив, Аравийское море), за 3 минуты',[[31,'Д','#6ec6ff'],[50,'ГД','#8fd3ff'],[62,'ЦШ','#38e2c6'],[89,'СЦШ','#ffe066'],[118,'ОСЦШ','#ffb347'],[167,'ЭСЦШ','#ff4d6d'],[222,'Супер','#e040fb']]]];
+const SMAX=320;
+function drawScales(kmh){
+  $('#scales').innerHTML=SCALES.map(([name,segs])=>{
+    let html='';let cat='ниже шкалы';
+    segs.forEach((s,i)=>{const a=s[0],b=i<segs.length-1?segs[i+1][0]:SMAX;html+=`<span style="width:${(b-a)/SMAX*100}%;background:${s[2]}" title="${a}+ км/ч">${s[1]}</span>`;if(kmh!=null&&Math.round(kmh)>=a)cat=s[1]});
+    const lead=segs[0][0]/SMAX*100;
+    return `<div class="scale"><p class="lbl" style="margin-bottom:4px">${esc(name)}${kmh!=null?` · <b style="color:var(--ink)">${esc(cat)}</b>`:''}</p><div class="segs"><span style="width:${lead}%;background:transparent"></span>${html}${kmh!=null?`<span class="now" style="left:${Math.min(100,kmh/SMAX*100)}%"></span>`:''}</div></div>`}).join('')
+   +`<p class="mute" style="font-size:13px;margin:4px 0 0">ТШ — тропический шторм. Индия: Д — депрессия, ГД — глубокая депрессия, ЦШ — циклонический шторм, СЦШ — сильный, ОСЦШ — очень сильный, ЭСЦШ — экстремально сильный, Супер — суперциклон.</p>`;
+}
+const PPRE=[1040,1013,990,950,920,882,870];
+$('#pPresets').innerHTML=PPRE.map(p=>`<button class="btn" data-pp="${p}">${p}</button>`).join('');
+$('#pPresets').onclick=e=>{const b=e.target.closest('[data-pp]');if(b){$('#pVal').value=b.dataset.pp;renderP()}};
+$('#pVal').addEventListener('input',renderP);
+const PMARK=[[870,'Тип 870'],[882,'Вильма',1],[920,'Кат. 5'],[950,'Кат. 3'],[980,'Сильный циклон',1],[1013,'Норма'],[1040,'Мороз, антициклон']];
+function pMean(p){if(p<880)return 'Рекордная глубина: ниже было только у тайфуна Тип. Воздух со всех сторон рвётся к центру.';if(p<920)return 'Давление урагана 5 категории. Атмосфера в центре «полупустая» по сравнению с соседями.';if(p<960)return 'Давление сильного урагана (3–4 категория).';if(p<990)return 'Глубокий циклон: в Москве при таком давлении бывают штормовой ветер и метели.';if(p<1005)return 'Пониженное давление: обычно облачно, ветрено, осадки.';if(p<1022)return 'Около нормы. 1013 гПа = 760 мм рт. ст. — стандартное давление на уровне моря.';return 'Высокое давление (антициклон): зимой ясно и морозно, летом жарко и сухо.'}
+function renderP(){
+  const p=num($('#pVal').value);
+  if(p==null||p<500||p>1100){$('#pTrio').innerHTML='';$('#pMean').textContent='Введи давление в гПа, например 1013.';ruler($('#pRuler'),860,1050,null,PMARK);return}
+  const diff=p-1013;
+  $('#pTrio').innerHTML=`<div><span class="mute">гПа</span><b>${fmt(p)}</b></div><div><span class="mute">мм рт. ст.</span><b>${fmt(p*0.750062)}</b></div><div><span class="mute">от нормы</span><b>${diff>0?'+':''}${fmt(diff)}</b></div>`;
+  ruler($('#pRuler'),860,1050,p,PMARK);$('#pRuler .bar').classList.add('p');$('#pMean').textContent=pMean(p);
+}
+
+/* ======== QUIZ ======== */
+const Q=[
+ {q:'В какую сторону крутится ураган в Северном полушарии?',o:['Против часовой стрелки','По часовой стрелке','Каждый раз по-разному','Ураганы не вращаются'],a:0,t:['против'],e:'Против часовой. Сила Кориолиса отклоняет ветер вправо, и воздух, стекаясь к центру, закручивается против часовой. В Южном полушарии — наоборот.'},
+ {q:'Какой тёплой должна быть вода, чтобы родился ураган?',o:['Хватит 15 °C','Около 20 °C','От 26,5 °C','Не меньше 40 °C'],a:2,t:['26','27'],e:'Примерно от 26,5 °C, причём тёплым должен быть слой глубиной хотя бы 50 метров. Иначе шторм перемешает воду, поднимет холодную снизу и сам себя заглушит.'},
+ {q:'Чем тайфун отличается от урагана?',o:['Только океаном, где родился','Тайфун всегда сильнее','У тайфуна нет глаза','Тайфуны бывают только зимой'],a:0,t:['океан','место','ничем','назван'],e:'Ничем, кроме места. В Атлантике и на востоке Тихого океана — ураган, на западе Тихого — тайфун, в Индийском океане и у Австралии — циклон.'},
+ {q:'Что обычно происходит в глазе бури?',o:['Тихо, иногда видно голубое небо','Самый сильный ливень','Самый сильный ветер','Падает град'],a:0,t:['тих','ясн','спокой','небо','штиль'],e:'В глазе тихо: воздух там медленно опускается и облака тают. Самый сильный ветер — рядом, в стене глаза. Поэтому опасно выходить на улицу, когда «всё кончилось»: вторая половина бури ещё впереди.'},
+ {q:'У какого шторма было самое низкое давление в истории?',o:['Катрина','Тайфун Тип','Сэнди','Эндрю'],a:1,t:['тип','tip'],e:'Тайфун Тип в 1979 году: 870 гПа. Это примерно 653 мм рт. ст., почти как на высоте 1300 метров в горах.'},
+ {q:'Почему у самого экватора почти не бывает ураганов?',o:['Сила Кориолиса там почти ноль','Вода там слишком холодная','На экваторе нет ветра','Мешают острова'],a:0,t:['кориолис','вращ','закрут'],e:'На экваторе сила Кориолиса почти ноль, и воздух не закручивается в вихрь. Поэтому ураганы рождаются обычно дальше 5° от экватора.'},
+ {q:'Ураган начинается с 64 узлов. Сколько это в км/ч?',o:['Около 64 км/ч','Около 90 км/ч','Около 119 км/ч','Около 200 км/ч'],a:2,n:[115,123],e:'64 × 1,852 ≈ 119 км/ч, или около 33 м/с. Это 12 баллов по шкале Бофорта.'},
+ {q:'Откуда ураган берёт энергию?',o:['Из тепла, которое выделяется, когда пар становится облаком','От молний внутри','От вращения Луны','От землетрясений на дне'],a:0,t:['конденс','пар','испар','тепл','вод'],e:'Главный «бензин» урагана — теплота парообразования. Вода, испаряясь с океана, забирает тепло, а в облаках, превращаясь обратно в капли, отдаёт его воздуху.'},
+ {q:'Что такое сдвиг ветра?',o:['Разница ветра у поверхности и на высоте','Резкая смена погоды','Ветер вдоль берега','Внезапный порыв'],a:0,t:['высот','разниц','вверх'],e:'Когда на высоте ветер дует иначе, чем внизу. Он наклоняет и разрывает шторм. Поэтому сильный сдвиг — лучший друг жителей побережья.'},
+ {q:'Что чаще всего опаснее всего, когда ураган выходит на берег?',o:['Штормовой нагон воды','Молнии','Град','Резкое похолодание'],a:0,t:['нагон','вод','волн','затоп'],e:'Нагон: ветер и низкое давление поднимают море на метры и гонят его на сушу. От воды обычно гибнет больше людей, чем от ветра.'},
+ {q:'Был ли когда-нибудь ураган в Южной Атлантике?',o:['Да, один раз: Катарина в 2004 году','Никогда','Каждый год','Только в древности'],a:0,t:['да','катарин','2004','один'],e:'Да, Катарина в 2004 году у берегов Бразилии. Учёные до сих пор приводят его как редчайшее исключение.'},
+ {q:'Секретный вопрос: какой ураган формируется каждый год 10 января?',o:['Ураган Ирма','Ураган Артём','Тайфун Тип','Циклон Трейси'],a:1,t:['артем','artem','artyom'],e:'Конечно, ураган Артём! Найди его на глобусе в режиме «Архив», золотой маршрут над Подмосковьем. Там тебя ждёт сообщение.'}
+];
+let qi=store.get('qi',0)%Q.length,qDone=false;
+function renderQ(){
+  const q=Q[qi];qDone=false;
+  $('#qNum').textContent=`Вопрос ${qi+1} из ${Q.length}`;$('#qText').textContent=q.q;
+  $('#qOpts').innerHTML=q.o.map((o,i)=>`<button class="btn" data-a="${i}">${esc(o)}</button>`).join('');
+  $('#qFb').innerHTML='';$('#qIn').value='';
+}
+function answer(ok){
+  if(qDone)return;qDone=true;const q=Q[qi];
+  $('#qOpts').querySelectorAll('[data-a]').forEach(b=>{const i=+b.dataset.a;if(i===q.a)b.classList.add('ok')});
+  $('#qFb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Верно!':'Не совсем.'}</b> ${esc(q.e)}</div>`;
+  store.set('qi',(qi+1)%Q.length);
+}
+$('#qOpts').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||qDone)return;const ok=+b.dataset.a===Q[qi].a;if(!ok)b.classList.add('no');answer(ok)};
+$('#qForm').addEventListener('submit',e=>{e.preventDefault();if(qDone)return;const v=norm($('#qIn').value);if(!v)return;const q=Q[qi];let ok;
+  if(q.n){const n=num(v);ok=n!=null&&n>=q.n[0]&&n<=q.n[1]}else ok=q.t.some(t=>v.includes(t))||norm(q.o[q.a]).includes(v)&&v.length>3;
+  answer(ok)});
+$('#qNext').onclick=()=>{qi=(qi+1)%Q.length;store.set('qi',qi);renderQ();$('#qText').focus?.()};
+
+/* ======== boot ======== */
+renderFilters();renderArchive();renderOvBtns();renderSim();renderWind();renderP();renderQ();
+go(location.hash.slice(1)||'globe',true);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
