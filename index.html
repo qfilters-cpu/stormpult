@@ -412,7 +412,7 @@ const fmt=(n,d=0)=>Number(n).toLocaleString('ru-RU',{maximumFractionDigits:d,min
 const toast=(t)=>{const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',4200)};
 const norm=s=>String(s||'').toLowerCase().replace(/ё/g,'е').trim();
 
-let EARTH='https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-blue-marble.jpg';
+let EARTH='https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-day.jpg';
 
 /* speech */
 function say(text){
@@ -590,7 +590,7 @@ function buildGlobe(){
    .ringLat('lat').ringLng('lng').ringColor(()=>t=>`rgba(255,138,61,${1-t})`).ringMaxRadius(5).ringPropagationSpeed(2.5).ringRepeatPeriod(1400)
    .htmlLat('lat').htmlLng('lng').htmlAltitude(0.01).htmlElement(d=>{const b=document.createElement('button');b.className='tlab';b.style.borderColor=d.color;b.innerHTML=`<span class="c">${esc(d.city)} </span>${esc(d.t)}`;b.setAttribute('aria-label',d.title);b.onclick=e=>{e.stopPropagation();select(d)};return b});
   globe.pointOfView(DEFAULT_POV,0);
-  {const im=new Image();im.crossOrigin='anonymous';im.onerror=()=>{try{globe.globeImageUrl(null);globe.globeMaterial().color.set('#1d5a78')}catch(e){}};im.src=EARTH}
+  {const alts=[EARTH,'https://unpkg.com/three-globe@2.31.0/example/img/earth-day.jpg','https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-dark.jpg'];const tryI=i=>{if(i>=alts.length){try{globe.globeImageUrl(null);globe.globeMaterial().color.set('#1d5a78')}catch(e){}return}const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{if(i>0)globe.globeImageUrl(alts[i])};im.onerror=()=>tryI(i+1);im.src=alts[i]};tryI(0)}
   const c=globe.controls();c.autoRotate=store.get('rot',true);c.autoRotateSpeed=0.45;
   $('#zRot').setAttribute('aria-pressed',c.autoRotate);
   sizeGlobe();
@@ -1000,7 +1000,7 @@ go(location.hash.slice(1)||'globe',true);
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>
 (function(){
-  if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+  if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(r){r.update()}).catch(function(){})});
   var b=document.getElementById('instBtn'),dp=null;
   var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
   function hint(t){var el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(hint.t);hint.t=setTimeout(function(){el.style.display='none'},9000)}
