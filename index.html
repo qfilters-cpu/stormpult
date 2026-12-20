@@ -75,6 +75,7 @@ html.hc .top{background:#000}
     <button class="btn" role="tab" id="t-radar" aria-controls="radar" data-tab="radar">Радар и погода</button>
     <button class="btn" role="tab" id="t-archive" aria-controls="archive" data-tab="archive">Архив штормов</button>
     <button class="btn" role="tab" id="t-sim" aria-controls="sim" data-tab="sim">Симулятор</button>
+    <button class="btn" role="tab" id="t-lab" aria-controls="lab" data-tab="lab">Лаборатория</button>
     <button class="btn" role="tab" id="t-units" aria-controls="units" data-tab="units">Величины и шкалы</button>
     <button class="btn" role="tab" id="t-quiz" aria-controls="quiz" data-tab="quiz">Квиз</button>
   </nav>
@@ -307,6 +308,8 @@ html.hc #ovSvg{background:#000}
   </div>
 </section>
 
+<section id="lab" role="tabpanel" aria-labelledby="t-lab" hidden></section>
+
 <!-- ============ UNITS ============ -->
 <style>
 .ruler{position:relative;height:96px;margin:18px 6px 6px}
@@ -399,6 +402,7 @@ html.hc .ruler .bar{background:#fff}
 <footer class="wrap mute" style="padding-bottom:32px;font-size:14px">Данные: NASA EONET, USGS, Open-Meteo. Архивные цифры: NOAA, JMA, JTWC и метеослужбы стран, округлённо. Текстура Земли: NASA Blue Marble.</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="lab.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -513,7 +517,7 @@ const ARTEM={id:'artem',name:'Артём',en:'Artyom',year:'∞',type:'Ураг�
  trk:[[56.86,35.9],[56.6,36.4],[56.33,36.73],[56.18,36.98],[55.99,37.21],[55.76,37.62],[55.62,37.35],[55.8,36.95],[56.05,36.9],[56.18,36.98]],peak:3};
 
 /* ======== tabs ======== */
-const TABS=['globe','radar','archive','sim','units','quiz'];
+const TABS=['globe','radar','archive','sim','lab','units','quiz'];
 let globeReady=false;
 function go(id,push=true){
   if(!TABS.includes(id))id='globe';
@@ -523,6 +527,7 @@ function go(id,push=true){
   if(id==='globe')initGlobe();else if(globe)setTimeout(sizeGlobe,0);
   if(id==='archive')drawOverlay();
   if(id==='sim')renderSim();
+  if(window.LAB){if(id==='lab')LAB.show();else LAB.hide()}
 }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab)});
 $('#tabs').addEventListener('keydown',e=>{const i=TABS.findIndex(t=>document.getElementById('t-'+t)===document.activeElement);if(i<0)return;let j=null;if(e.key==='ArrowRight')j=(i+1)%TABS.length;if(e.key==='ArrowLeft')j=(i+TABS.length-1)%TABS.length;if(j!=null){e.preventDefault();document.getElementById('t-'+TABS[j]).focus();go(TABS[j])}});
