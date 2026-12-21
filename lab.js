@@ -35,7 +35,7 @@ html.hc .labstage{background:#000}
 #labSide li{margin:6px 0}
 .labctl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .tri text{font:600 15px Onest,sans-serif;fill:var(--ink)}
-@media(max-width:600px){.l3{font-size:11px;padding:2px 6px}}
+@media(max-width:600px){.l3{font-size:11px;padding:2px 6px}.lstat{max-width:50%;font-size:13px}.lhint{font-size:13px}}
 `;
 const sec=document.getElementById('lab');
 if(!sec)return;
@@ -73,18 +73,18 @@ const INFO={
   intro:'Под вулканом на глубине нескольких километров лежит магматический очаг. Когда давление газов в магме становится больше, чем может выдержать порода сверху, магма прорывается по жерлу. Сравни два типа извержения: взрывное с колонной пепла и спокойное, когда лава течёт по склонам, остывает и превращается в новый камень.',
   steps:['Глубоко под землёй порода плавится и собирается в магматический очаг.','Магма легче окружающей породы и медленно поднимается вверх.','В ней растворены газы — как углекислый газ в газировке. Чем ближе к поверхности, тем сильнее они рвутся наружу.','Вязкая магма держит газы, пока не взорвётся: так рождается пепловая колонна стратовулкана.','Жидкая базальтовая магма отпускает газы спокойно и течёт рекой — так растут щитовые вулканы.'],
   facts:['Конус стратовулкана — это слоёный пирог из пепла и застывшей лавы, накопленный за тысячи извержений. Его видно в разрезе.','Мауна-Кеа на Гавайях, если считать от подножия на дне океана, выше Эвереста — около 10 км.','Самый высокий вулкан в Солнечной системе — Олимп на Марсе, почти 22 км.','После извержения Тамбора в 1815 году пепел закрыл солнце, и 1816-й назвали «годом без лета».','Ключевская Сопка на Камчатке — самый высокий действующий вулкан Евразии, около 4,75 км.','Лава снаружи быстро покрывается коркой, а внутри потока может оставаться жидкой неделями. Когда поток вытекает, остаются пустые лавовые трубы-пещеры.','В пепловой колонне частицы трутся друг о друга и электризуются — поэтому над извергающимся вулканом бьют молнии.','Тепловизоры на спутниках видят горячую лаву даже сквозь дым — так NASA замечает извержения, которые ты видишь на глобусе.']},
- quake:{title:'Как случается землетрясение',
-  intro:'Две плиты земной коры трутся друг о друга, но зацепились. Напряжение копится годами, пока порода не лопнет. Нажми «Землетрясение!» и посмотри на дорогу, пересекающую разлом.',
-  steps:['Плиты движутся навстречу или вдоль друг друга — на несколько сантиметров в год.','На разломе они сцеплены, и порода изгибается, как сжатая пружина.','В очаге (гипоцентре) порода лопается, и плиты за секунды сдвигаются на сантиметры или метры.','От очага бегут волны. P-волны быстрые и приходят первыми, S-волны медленнее, зато трясут сильнее.','Точка на поверхности прямо над очагом называется эпицентром.'],
-  facts:['Каждая ступень магнитуды — это примерно в 32 раза больше энергии. M7 мощнее M5 примерно в 1000 раз.','P-волны в земной коре бегут около 6 км/с, S-волны около 3,5 км/с. Умножь разницу в секундах на 8 и получишь расстояние до очага в километрах.','Плиты двигаются со скоростью роста ногтей — несколько сантиметров в год.','Самое сильное землетрясение за историю наблюдений — Чили, 1960 год, магнитуда 9,5.','В среднем на Земле бывает около 15 землетрясений магнитудой 7 и больше за год.']},
- fire:{title:'Почему распространяется пожар',
-  intro:'Огню нужны три вещи сразу: топливо, кислород и жар. Это «огненный треугольник». Подожги лес и попробуй изменить ветер, склон и влажность. Можно нажать прямо на карту, чтобы поджечь в другом месте.',
-  steps:['Искра или молния нагревает сухую траву до температуры воспламенения.','Пламя подогревает соседнее топливо, и оно тоже загорается.','Ветер приносит свежий кислород и наклоняет пламя к новой траве.','Вверх по склону огонь бежит быстрее: пламя заранее сушит и греет траву выше себя.','Влажная растительность сначала тратит жар на испарение воды, поэтому горит хуже.'],
-  facts:['Убери любую сторону треугольника — и огонь погаснет. Поэтому пожарные делают просеки (убирают топливо) и льют воду (убирают жар).','Каждые 10° крутизны склона примерно удваивают скорость огня вверх по склону.','Ветер переносит горящие угольки на сотни метров, и новые очаги вспыхивают впереди фронта.','Большие пожары создают свою погоду: огромные дымовые облака, в которых даже бывают молнии.','NASA замечает пожары со спутников по инфракрасному излучению — так они попадают на глобус.']},
+ quake:{title:'Землетрясение: магнитуда и баллы',
+  intro:'Под городом или рядом с ним лопается порода, и от очага бегут волны. Выбери силу землетрясения, расстояние и глубину очага — и посмотри, какие дома выстоят. В городе пять разных домов: от старого кирпичного до сейсмостойкой башни.',
+  steps:['Плиты земной коры сцеплены и годами копят напряжение, как сжатая пружина.','В очаге — гипоцентре — порода лопается. Точка на поверхности прямо над ним называется эпицентром.','Магнитуда показывает, сколько энергии выделилось в очаге. У землетрясения она одна.','Баллы показывают, как сильно трясёт в конкретном месте. Чем дальше от эпицентра и чем глубже очаг, тем меньше баллов.','Первой приходит быстрая P-волна — дрожат окна. Потом S-волна, она раскачивает дома сильнее всего.'],
+  facts:['Старые кирпичные дома без армирования — самые хрупкие: кладка трескается уже при 6–7 баллах.','Деревянные дома лёгкие и гибкие, поэтому часто переживают сильные толчки лучше кирпичных.','Сейсмостойкие небоскрёбы ставят на резиновые опоры-сейсмоизоляторы, а наверху вешают огромный маятник-демпфер. В башне Тайбэй 101 он весит 660 тонн.','Каждая ступень магнитуды — это примерно в 32 раза больше энергии. M7 мощнее M5 примерно в 1000 раз.','В России сейсмоопасные районы — Камчатка, Курилы, Байкал, Кавказ и Алтай. Там действуют особые правила строительства.']},
+ fire:{title:'Какие бывают лесные пожары',
+  intro:'Огню нужны топливо, кислород и жар. Выбери тип пожара, поверни джойстиком ветер и посмотри, как меняется огонь. Можно поджигать пальцем, рубить просеки и сбрасывать воду с самолёта.',
+  steps:['Низовой пожар — самый частый: горят трава, хвоя, сухие ветки под деревьями. Деревья часто выживают.','При сильном ветре и засухе низовой огонь может забраться по стволам вверх и стать верховым.','Верховой пожар бежит по кронам, очень быстро. Ветер уносит горящие угольки и зажигает новые очаги впереди.','Торфяной пожар тлеет под землёй. Сверху почти не видно пламени, но идёт густой дым, и потушить его очень трудно.','Степной пожар идёт по сухой траве и при ветре мчится быстрее бегущего человека.'],
+  facts:['Огонь бежит быстрее вверх по склону и по направлению ветра: пламя заранее сушит и греет топливо впереди.','Просека и минерализованная полоса — вспаханная земля — останавливают низовой огонь: ему нечего есть.','Самолёт-амфибия Бе-200 набирает 12 тонн воды за 14 секунд, скользя по озеру.','Летом 2010 года горели торфяники под Москвой, и город несколько недель стоял в дыму.','Почти все лесные пожары в России начинаются из-за людей: костры, окурки, палы травы.']},
  flood:{title:'Откуда берётся наводнение',
-  intro:'Река переполняется, когда воды приходит больше, чем русло успевает унести. Выбери сценарий и посмотри, что станет с домами в пойме и на холме. Переключи «Лес» и «Город»: от этого зависит, сколько воды впитается.',
-  steps:['Вода приходит с дождём, тающим снегом или с моря.','Часть впитывается в почву. Лес работает как губка, асфальт не впитывает почти ничего.','Остальное стекает в реку, и уровень поднимается.','Когда вода выходит из русла, она заливает пойму — низкую ровную долину вдоль реки.','Дома на возвышенности остаются сухими, поэтому строиться в пойме опасно.'],
-  facts:['Всего 15 см быстро текущей воды могут сбить с ног взрослого, а 60 см — унести машину. Никогда не заходи в поток.','Весеннее половодье от таяния снега — обычное дело для рек России: уровень может подняться на несколько метров.','Ливневый паводок опаснее: вода поднимается за минуты и часы, а не за дни.','Штормовой нагон при урагане — это тоже наводнение, только вода приходит с моря.']},
+  intro:'Река выходит из берегов, когда воды приходит больше, чем русло успевает унести. Запусти сценарий или двигай ползунок дождя сам. Смотри на график: жёлтая линия — край берега. Попробуй разные склоны — лес, поле, город — и построй дамбу.',
+  steps:['Вода приходит с дождём или с тающим снегом.','Часть впитывается в землю. Лес впитывает много, как губка, а асфальт города почти ничего.','Остальное стекает в реку, и через несколько часов уровень поднимается.','Когда вода выше края берега, она заливает пойму — низину вдоль реки, где стоят дома.','Дамба держит воду в русле. Но если вода поднимется выше дамбы, она хлынет разом — это опаснее всего.'],
+  facts:['Половодье бывает каждую весну, когда тает снег. Паводок — это быстрый подъём воды после ливня.','В городе ливень превращается в наводнение быстрее: вода не впитывается и сразу бежит в реку.','В 2012 году город Крымск затопило за одну ночь: за сутки выпало больше осадков, чем обычно за несколько месяцев.','Санкт-Петербург от наводнений с Финского залива защищает дамба длиной около 25 км с воротами для кораблей.','Мутная коричневая вода при наводнении — это смытая почва и песок.']},
  tornado:{title:'Как рождается торнадо',
   intro:'Торнадо — самый быстрый ветер на Земле, но маленький: воронка обычно шириной от десятков до сотен метров. Он опускается из особого грозового облака — суперячейки, которое само медленно вращается.',
   steps:['Тёплый влажный воздух у земли и холодный сухой наверху — атмосфера становится неустойчивой, как пружина.','Ветер внизу и на высоте дует с разной скоростью и в разные стороны, и воздух закручивается горизонтальным валом.','Мощный восходящий поток грозы поднимает этот вал и ставит вертикально — облако начинает вращаться. Это мезоциклон.','Вращение сжимается и ускоряется, как фигуристка, прижавшая руки, и из облака опускается воронка.','Когда воронка касается земли, это уже торнадо. Он поднимает облако обломков и пыли.'],
@@ -98,13 +98,13 @@ const INFO={
   steps:['На Солнце происходит вспышка или выброс плазмы, и в сторону Земли летит облако частиц.','Через 1–3 дня оно долетает и раскачивает магнитное поле Земли — начинается магнитная буря.','Частицы скользят вдоль линий магнитного поля к полярным районам.','Они сталкиваются с атомами кислорода и азота, а те отдают энергию светом: зелёным и красным — кислород, синим и фиолетовым — азот.','Чем сильнее буря (индекс Kp), тем шире овал сияния и тем южнее его видно.'],
   facts:['Индекс Kp от 0 до 9 показывает силу магнитной бури. При Kp 7–8 сияние бывает видно даже под Москвой.','В мае и октябре 2024 года сильные бури показали сияние в Москве и даже на юге России.','Зелёный цвет даёт кислород на высоте около 100–150 км, красный — кислород выше 200 км.','Камера телефона видит сияние ярче, чем глаз: попробуй снять северную часть неба при Kp от 6.','Сияние бывает и на других планетах: на Юпитере и Сатурне оно огромное.']},
  lightning:{title:'Как работает молния',
-  intro:'В грозовом облаке ледяные крупинки и градинки трутся и сталкиваются, и облако заряжается, как гигантская батарейка: низ отрицательно, верх положительно. Когда напряжение становится слишком большим, проскакивает искра длиной в километры.',
-  steps:['Восходящие потоки поднимают капли и лёд. При столкновениях лёгкие кристаллики уносят вверх плюс, а тяжёлая крупа — минус вниз.','Между облаком и землёй накапливается напряжение в сотни миллионов вольт.','Из облака вниз ступеньками ползёт слабый «лидер», а навстречу ему с высоких предметов тянутся искры.','Когда они встречаются, по каналу проходит главный удар — ток в десятки тысяч ампер.','Воздух в канале за миг нагревается до 30 000 °C и взрывообразно расширяется. Этот хлопок мы слышим как гром.'],
-  facts:['Свет молнии приходит мгновенно, а звук идёт около 3 секунд на километр. Посчитай секунды и раздели на 3 — получишь расстояние в км.','Правило 30/30: если гром пришёл меньше чем через 30 секунд, пора в укрытие. Выходить можно через 30 минут после последнего грома.','На Земле бьёт около 40–50 молний каждую секунду.','Молния может ударить в одно место дважды: в Останкинскую башню она попадает десятки раз в год.','Больше всего гроз над озером Маракайбо в Венесуэле: там молнии сверкают почти каждую ночь.']},
+  intro:'Грозовое облако заряжается, как гигантская батарейка. Когда напряжение становится слишком большим, проскакивает искра длиной в километры. Посмотри, как молния выбирает, куда ударить, и попробуй посчитать расстояние до грозы по грому.',
+  steps:['В облаке льдинки и крупа трутся и сталкиваются: низ облака заряжается минусом, верх — плюсом.','Из облака вниз ступеньками ползёт слабый светящийся канал — ступенчатый лидер.','Навстречу ему с высоких и острых предметов поднимаются искры. Где они встретятся с лидером — туда и ударит молния.','По готовому каналу проходит главный удар — ток в десятки тысяч ампер.','Воздух в канале за миг нагревается до 30 000 °C и взрывается. Это и есть гром.'],
+  facts:['Свет приходит мгновенно, а звук — около 3 секунд на километр. Посчитай секунды до грома и раздели на 3.','Правило 30/30: если гром пришёл меньше чем через 30 секунд, пора в укрытие. Выходить можно через 30 минут после последнего грома.','Громоотвод не притягивает беду, а безопасно отводит ток по проводу в землю.','Большинство молний бьют внутри облака и до земли не долетают.','В Останкинскую башню молния попадает десятки раз в год.']},
  hail:{title:'Как растёт градина',
-  intro:'В грозовом облаке мощный восходящий поток подбрасывает ледяные крупинки вверх и вниз. Каждый круг добавляет новый слой льда. Сделай поток сильнее — и градина вырастет больше, прежде чем упадёт.',
-  steps:['Летом тёплый влажный воздух поднимается, и вырастает высокое грозовое облако.','Наверху холоднее нуля даже летом, и капли превращаются в ледяные крупинки.','Восходящий поток снова и снова подбрасывает крупинку через слой переохлаждённых капель.','Капли намерзают на неё слоями, как кольца у дерева. Это видно на разрезе градины.','Когда градина становится слишком тяжёлой и поток больше не может её держать, она падает.'],
-  facts:['Чтобы удержать градину размером с мяч для гольфа, восходящий поток должен дуть вверх примерно со скоростью 90 км/ч.','Самая большая официально измеренная градина — 20 см в диаметре, она выпала в Южной Дакоте (США) в 2010 году.','Если разрезать крупную градину, видно чередование прозрачных и белых слоёв: белые намерзали быстро и захватили пузырьки воздуха.','Молния нагревает воздух до 30 000 °C — в пять раз горячее поверхности Солнца.']}
+  intro:'Град рождается в мощном грозовом облаке. Восходящий поток воздуха подбрасывает ледяные крупинки вверх, они обрастают льдом, падают и снова взлетают. Двигай ползунок силы потока и смотри, какого размера град упадёт на землю.',
+  steps:['Тёплый влажный воздух у земли поднимается вверх со скоростью десятки метров в секунду.','Выше уровня 0 °C в облаке много переохлаждённой воды: она жидкая, хотя холоднее нуля.','Ледяная крупинка сталкивается с этими каплями, и они намерзают на неё слоем льда.','Поток снова подбрасывает градину — и она обрастает ещё одним слоем. Поэтому градина в разрезе похожа на луковицу.','Когда градина становится слишком тяжёлой для потока, она падает на землю.'],
+  facts:['Самая большая официально измеренная градина упала в США в 2010 году: 20 см в диаметре.','Для града размером с мяч для гольфа нужен восходящий поток около 30 м/с — больше 100 км/ч.','Если разрезать градину, по слоям можно посчитать, сколько раз она летала вверх-вниз.','Чаще всего град бывает летом, в жару: нужна очень сильная гроза.','На юге России по градовым облакам стреляют ракетами с реагентом, чтобы градины не успевали вырасти.']}
 };
 
 sec.innerHTML=`<h2 style="font-size:clamp(24px,4vw,34px);margin-bottom:8px">Лаборатория стихий</h2>
@@ -165,7 +165,7 @@ $('#lzRot').onclick=()=>setAuto(!orb.auto);
 let labelEls=[];
 function makeLabels(list){labelsEl.innerHTML='';labelEls=list.map(l=>{const d=document.createElement('div');d.className='l3'+(l.warm?' w':'');d.textContent=l.t;labelsEl.appendChild(d);return d})}
 function drawLabels(){if(!cur||!cur.labels)return;const w=stage.clientWidth,h=stage.clientHeight;const v=new T.Vector3();
-  cur.labels.forEach((l,i)=>{const el=labelEls[i];const show=!l.when||l.when();const p=typeof l.p==='function'?l.p():l.p;
+  cur.labels.forEach((l,i)=>{const el=labelEls[i];const show=!l.when||l.when();const p=typeof l.p==='function'?l.p():l.p;if(l.dyn&&show){const tx=l.dyn();if(el.textContent!==tx)el.textContent=tx}
     if(!show||!p){el.style.display='none';return}v.set(p[0],p[1],p[2]).project(cam);
     if(v.z>1||Math.abs(v.x)>1.1||Math.abs(v.y)>1.1){el.style.display='none';return}
     el.style.display='block';el.style.left=((v.x+1)/2*w)+'px';el.style.top=((1-v.y)/2*h)+'px'})}
@@ -418,143 +418,358 @@ function buildVolcano(){
     }};
 }
 
-/* ---------- 3D: землетрясение ---------- */
-function stripes(){const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');['#6e5844','#5b4636','#7d6a55','#4e3c2f','#66513f'].forEach((col,i)=>{x.fillStyle=col;x.fillRect(0,i*13,256,13)});const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t}
 function fields(){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');const cols=['#3f6b3a','#4c7a3f','#5d8a46','#3a5f35','#6f8f4a'];
   for(let i=0;i<8;i++)for(let j=0;j<4;j++){x.fillStyle=cols[(i*3+j)%5];x.fillRect(i*64,j*64,64,64)}x.strokeStyle='rgba(0,0,0,.15)';for(let i=0;i<=8;i++){x.beginPath();x.moveTo(i*64,0);x.lineTo(i*64,256);x.stroke()}
   const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t}
+/* ---------- 3D: землетрясение — город с разными домами ---------- */
+function stripes(){const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');['#6e5844','#5b4636','#7d6a55','#4e3c2f','#66513f'].forEach((col,i)=>{x.fillStyle=col;x.fillRect(0,i*13,256,13)});const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t}
+const BALLS=['','не ощущается','очень слабое','слабое','умеренное','довольно сильное','сильное','очень сильное','разрушительное','опустошительное','уничтожающее','катастрофа','сильная катастрофа'];
+function facadeTex(kind,cracked){const c=document.createElement('canvas');c.width=128;c.height=64;const x=c.getContext('2d');
+  const P={brick:['#9c5a3c','#c9c2b2'],wood:['#8a5f3b','#d7c7a3'],panel:['#c9c6bd','#7f8c95'],mono:['#d9d6cf','#5a7380'],tower:['#9fb7c4','#2e4f63']}[kind];
+  x.fillStyle=P[0];x.fillRect(0,0,128,64);
+  if(kind==='brick'){x.fillStyle='rgba(0,0,0,.12)';for(let y=0;y<64;y+=6){x.fillRect(0,y,128,1);for(let i=(y/6)%2?0:8;i<128;i+=16)x.fillRect(i,y,1,6)}}
+  if(kind==='wood'){x.fillStyle='rgba(0,0,0,.25)';for(let y=0;y<64;y+=8)x.fillRect(0,y,128,2)}
+  if(kind==='panel'){x.strokeStyle='rgba(0,0,0,.18)';x.lineWidth=1;for(let i=0;i<=128;i+=32)x.strokeRect(i,0,32,64)}
+  if(kind==='tower'){x.fillStyle=P[1];x.fillRect(0,0,128,64);x.fillStyle='rgba(255,255,255,.18)';for(let i=0;i<128;i+=16)x.fillRect(i,0,2,64);x.fillRect(0,0,128,3)}
+  else{const n=kind==='wood'?2:4,w=kind==='wood'?26:18;for(let i=0;i<n;i++){const wx=(i+0.5)*128/n-w/2;x.fillStyle=kind==='wood'?'#f2ead6':'#e8e4da';x.fillRect(wx-2,16,w+4,32);x.fillStyle=cracked?'#1c2228':P[1];x.fillRect(wx,18,w,28);x.fillStyle='rgba(255,255,255,.25)';x.fillRect(wx+2,20,w/3,10)}}
+  if(cracked){x.strokeStyle='rgba(20,15,10,.85)';x.lineWidth=1.6;for(let k=0;k<5;k++){let px=10+rnd()*108,py=rnd()*20;x.beginPath();x.moveTo(px,py);for(let s=0;s<6;s++){px+=(rnd()-0.5)*14;py+=6+rnd()*6;x.lineTo(px,py)}x.stroke()}}
+  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t}
 function buildQuake(){
-  const s=new T.Scene();lights(s);const st={mag:7,phase:'idle',tt:0,xray:false,off:0,rings:[]};
-  const sideMat=()=>new T.MeshStandardMaterial({map:stripes(),roughness:1,transparent:true});const topMat=()=>new T.MeshStandardMaterial({map:fields(),roughness:1,transparent:true});
-  const mk=z=>{const g=new T.Group();const m=[sideMat(),sideMat(),topMat(),sideMat(),sideMat(),sideMat()];const b=new T.Mesh(new T.BoxGeometry(14,3,6),m);b.position.y=-1.5;g.add(b);g.position.z=z;
-    const road=new T.Mesh(new T.BoxGeometry(0.5,0.06,6),new T.MeshStandardMaterial({color:0x2b2b2b}));road.position.y=0.03;g.add(road);
-    const line=new T.Mesh(new T.BoxGeometry(0.06,0.07,6),new T.MeshStandardMaterial({color:0xffe066}));line.position.y=0.04;g.add(line);
-    for(let i=0;i<5;i++){const h=new T.Mesh(new T.BoxGeometry(0.5,0.45,0.5),new T.MeshStandardMaterial({color:[0xd9cbb3,0xb85c38,0xe8e2d0][i%3]}));h.position.set(-5+i*2.4+(z>0?0.8:0),0.23,(z>0?1:-1)*(1.3+(i%2)*1.4));
-      const roof=new T.Mesh(new T.ConeGeometry(0.42,0.35,4),new T.MeshStandardMaterial({color:0x7a2e1f}));roof.position.set(h.position.x,0.62,h.position.z);roof.rotation.y=PI/4;g.add(h,roof)}
-    g.userData.mats=m;s.add(g);return g};
-  const A=mk(-3),B=mk(3);
-  const faultMat=new T.MeshBasicMaterial({color:0xff4d6d,transparent:true,opacity:0.0,side:T.DoubleSide});const fault=new T.Mesh(new T.PlaneGeometry(14,3),faultMat);fault.position.y=-1.5;s.add(fault);
-  const hypo=new T.Mesh(new T.SphereGeometry(0.28,24,16),new T.MeshBasicMaterial({color:0xffd166}));hypo.position.set(0,-2.1,0);s.add(hypo);
-  const epi=new T.Mesh(new T.RingGeometry(0.25,0.4,32),new T.MeshBasicMaterial({color:0xff4d6d,side:T.DoubleSide}));epi.rotation.x=-PI/2;epi.position.y=0.08;s.add(epi);
-  const arrowA=new T.ArrowHelper(new T.Vector3(-1,0,0),new T.Vector3(3,0.9,-3),2.4,0x38e2c6,0.6,0.4),arrowB=new T.ArrowHelper(new T.Vector3(1,0,0),new T.Vector3(-3,0.9,3),2.4,0x38e2c6,0.6,0.4);s.add(arrowA,arrowB);
-  function ring(col,speed,name){const m=new T.Mesh(new T.RingGeometry(0.9,1,96),new T.MeshBasicMaterial({color:col,transparent:true,opacity:0.9,side:T.DoubleSide}));m.rotation.x=-PI/2;m.position.y=0.1;m.visible=false;s.add(m);return {m,speed,r:0,name}}
-  const rP=ring(0xffe066,5.5,'P'),rS=ring(0xff4d6d,3.2,'S');st.rings=[rP,rS];
-  const OFF={5:0.06,6:0.2,7:0.55};const SLIP={5:'около 5 см',6:'около 50 см',7:'около 2–3 м'};
-  function setX(){[A,B].forEach(g=>g.userData.mats.forEach(m=>{m.opacity=st.xray?0.35:1;m.depthWrite=!st.xray}))}
-  function stat(t){const el=$('#labStat');el.hidden=!t;el.textContent=t||''}
-  function start(){if(st.phase!=='idle'&&st.phase!=='done')return;st.phase='stress';st.tt=0;stat('Напряжение в породе растёт…')}
-  function reset(){A.position.x=0;B.position.x=0;st.off=0;st.phase='idle';rP.m.visible=rS.m.visible=false;stat('')}
-  const cur={scene:s,view:{th:0.75,ph:1.0,r:23,target:[0,-0.5,0]},rMin:7,rMax:45,phMax:1.85,
-    hint:'Нажми «Землетрясение!» и следи за жёлтой разметкой дороги: после толчка её половинки разъедутся. Режим «Рентген» показывает очаг под землёй.',
+  const s=new T.Scene();
+  const amb=new T.AmbientLight(0xffffff,0.55),sun=new T.DirectionalLight(0xfff2e0,1.5),hemi=new T.HemisphereLight(0xcfe4ff,0x4a3a2a,0.5);sun.position.set(-10,18,12);s.add(amb,sun,hemi);
+  const sky=document.createElement('canvas');sky.width=4;sky.height=128;{const x=sky.getContext('2d'),g=x.createLinearGradient(0,0,0,128);g.addColorStop(0,'#6f9fcc');g.addColorStop(1,'#dfe8ea');x.fillStyle=g;x.fillRect(0,0,4,128)}
+  const skyT=new T.CanvasTexture(sky);skyT.colorSpace=T.SRGBColorSpace;s.background=skyT;
+  const TYPES=[
+   {k:'brick',sh:'Кирпич',t:'Старый кирпичный дом',n:3,w:3.2,d:2.6,fh:1,th:[6,7,8],f:2.8,roof:'gable',col:0x7a2e1f},
+   {k:'wood',sh:'Дерево',t:'Деревянный дом',n:2,w:2.6,d:2.4,fh:0.95,th:[7,9,10],f:3.2,roof:'gable',col:0x5b4a3a},
+   {k:'panel',sh:'Панель',t:'Панельная пятиэтажка',n:5,w:4.2,d:2.4,fh:0.9,th:[7,8,9],f:2.2,roof:'flat'},
+   {k:'mono',sh:'Монолит',t:'Монолитный каркас',n:9,w:3,d:3,fh:0.85,th:[8,9,11],f:1.4,roof:'flat'},
+   {k:'tower',sh:'Башня',t:'Сейсмостойкая башня',n:15,w:2.8,d:2.8,fh:0.8,th:[10,11,12],f:0.7,roof:'flat',iso:true}];
+  const XS=[0,4.6,9.2,14,18.8];
+  const st={M:7,dist:1,depth:0,phase:'idle',tt:0,xray:false,I:0,dur:8,shake:0,quakeT:0};
+  const DIST=[0,30,100,300],DEPTH=[10,70];
+  /* земля и разрез */
+  const clip=[new T.Plane(new T.Vector3(0,0,-1),6)];
+  const block=new T.Mesh(new T.BoxGeometry(48,10,12),[0,1,2,3,4,5].map(i=>i===2?new T.MeshStandardMaterial({color:0x6d8a55,roughness:1,transparent:true}):new T.MeshStandardMaterial({map:stripes(),roughness:1,transparent:true})));block.position.set(-2,-5,0);s.add(block);
+  const city=new T.Mesh(new T.BoxGeometry(25,0.12,12),new T.MeshStandardMaterial({color:0x7d8574,roughness:1}));city.position.set(9.4,0.06,0);s.add(city);
+  const road=new T.Mesh(new T.BoxGeometry(48,0.05,1.6),new T.MeshStandardMaterial({color:0x2f3236,roughness:0.9}));road.position.set(-2,0.14,2.2);s.add(road);
+  for(let i=0;i<24;i++){const m=new T.Mesh(new T.BoxGeometry(0.9,0.02,0.1),new T.MeshBasicMaterial({color:0xf2f2f2}));m.position.set(-25+i*2,0.18,2.2);s.add(m)}
+  const ground=new T.Group();s.add(ground);
+  const treeG=new T.ConeGeometry(0.35,1.1,7);treeG.translate(0,0.55,0);
+  for(let i=0;i<26;i++){const tr=new T.Mesh(treeG,new T.MeshStandardMaterial({color:0x2f5a2c}));tr.position.set(-25+i*1.8+(i%2)*0.4,0.1,4.4+(i%3)*0.4);(i>13?ground:s).add(tr)}
+  /* здания */
+  const B=TYPES.map((tp,bi)=>{const g=new T.Group();g.position.set(XS[bi],0.12,-2);ground.add(g);const floors=[];
+    const okTex=facadeTex(tp.k,false),crTex=facadeTex(tp.k,true);
+    if(tp.iso){for(let i=0;i<4;i++){const p=new T.Mesh(new T.CylinderGeometry(0.28,0.28,0.25,16),new T.MeshStandardMaterial({color:0x333333}));p.position.set((i%2?1:-1)*0.9,0.12,(i<2?1:-1)*0.9);g.add(p)}}
+    const y0=tp.iso?0.25:0;
+    for(let k=0;k<tp.n;k++){const fg=new T.Group();const mat=new T.MeshStandardMaterial({map:okTex,roughness:0.85});const sideM=new T.MeshStandardMaterial({map:okTex,roughness:0.85});
+      const box=new T.Mesh(new T.BoxGeometry(tp.w,tp.fh,tp.d),[sideM,sideM,new T.MeshStandardMaterial({color:0x8a8a86}),new T.MeshStandardMaterial({color:0x555}),mat,mat]);box.position.y=tp.fh/2;fg.add(box);
+      fg.position.y=y0+k*tp.fh;fg.userData={k,base:y0+k*tp.fh,mats:[mat,sideM],rz:0,vy:0,fall:0,dx:0};g.add(fg);floors.push(fg)}
+    const topY=y0+tp.n*tp.fh;let roof=null;
+    if(tp.roof==='gable'){const geo=new T.CylinderGeometry(0.01,tp.w*0.62,1.1,4,1);geo.rotateY(PI/4);roof=new T.Mesh(geo,new T.MeshStandardMaterial({color:tp.col,roughness:0.9,flatShading:true}));roof.scale.set(1,1,tp.d/tp.w);roof.position.y=0.55;floors[floors.length-1].add(roof);roof.position.y=tp.fh+0.55}
+    if(tp.k==='tower'){const dm=new T.Mesh(new T.SphereGeometry(0.45,16,12),new T.MeshStandardMaterial({color:0xffd166,metalness:0.6,roughness:0.3}));dm.position.y=tp.fh*0.5;floors[tp.n-2].add(dm);g.userData.damper=dm}
+    return {tp,g,floors,okTex,crTex,state:0,target:0,res:null,topY}});
+  /* очаг, эпицентр, волны */
+  const hypo=new T.Mesh(new T.SphereGeometry(0.35,24,16),new T.MeshBasicMaterial({color:0xffd166}));s.add(hypo);
+  const epi=new T.Group();const star=new T.Mesh(new T.RingGeometry(0.4,0.65,40),new T.MeshBasicMaterial({color:0xff4d6d,side:T.DoubleSide}));star.rotation.x=-PI/2;epi.add(star);
+  const pole=new T.Mesh(new T.CylinderGeometry(0.05,0.05,2.5,8),new T.MeshBasicMaterial({color:0xff4d6d}));pole.position.y=1.25;epi.add(pole);s.add(epi);
+  const dline=new T.Line(new T.BufferGeometry(),new T.LineDashedMaterial({color:0xffd166,dashSize:0.3,gapSize:0.2}));s.add(dline);
+  const wave=(col)=>{const m=new T.Mesh(new T.SphereGeometry(1,40,24,0,PI*2,0,PI),new T.MeshBasicMaterial({color:col,transparent:true,opacity:0.25,wireframe:true}));m.visible=false;s.add(m);return m};
+  const wP=wave(0xffe066),wS=wave(0xff4d6d);
+  const dust=spriteCloud(500,puffTex(false),false);s.add(dust.o);const dS=dust.S;for(let i=0;i<dust.n;i++)dS.a[i]=0;const dLife=new Float32Array(dust.n),dV=new Float32Array(dust.n*3);let dIdx=0;
+  function puff(x,y,z,n,size){for(let q=0;q<n;q++){const i=dIdx=(dIdx+1)%dust.n;dS.x[i]=x+(rnd()-0.5)*2;dS.y[i]=y+rnd()*0.8;dS.z[i]=z+(rnd()-0.5)*2;dV[i*3]=(rnd()-0.5)*1.5;dV[i*3+1]=0.4+rnd()*1.2;dV[i*3+2]=(rnd()-0.5)*1.5;dLife[i]=1;dS.s[i]=size*(0.6+rnd()*0.8);const b=0.55+rnd()*0.2;dS.r[i]=b;dS.g[i]=b*0.95;dS.b[i]=b*0.88}}
+  const UNIT=0.1; /* 1 км = 0.1 единицы сцены по глубине; по горизонтали масштаб сжат */
+  const epiX=()=>[9,-6,-15,-23][st.dist],hypoY=()=>st.depth?-7.5:-2.2;
+  function place(){hypo.position.set(epiX(),hypoY(),0);epi.position.set(epiX(),0.15,0);
+    const pts=[new T.Vector3(epiX(),0.2,0),new T.Vector3(epiX(),hypoY(),0)];dline.geometry.dispose();dline.geometry=new T.BufferGeometry().setFromPoints(pts);dline.computeLineDistances()}
+  place();
+  function intensity(){const R=Math.sqrt(DIST[st.dist]**2+DEPTH[st.depth]**2);return Math.max(1,Math.min(12,1.5*st.M-3.5*Math.log10(R)+3))}
+  function setX(){block.material.forEach(m=>{m.opacity=st.xray?0.28:1;m.depthWrite=!st.xray})}
+  function resultName(r){return ['цел','трещины','сильно повреждён','обрушился'][r]}
+  function stat(){const el=$('#labStat');el.hidden=false;const I=Math.round(intensity());
+    el.textContent=st.phase==='idle'?`Магнитуда ${st.M} · до эпицентра ${DIST[st.dist]} км · глубина очага ${DEPTH[st.depth]} км → в городе будет около ${I} баллов (${BALLS[I]}).`:
+      st.phase==='waves'?'Волны идут от очага. P-волна быстрее, S-волна трясёт сильнее.':st.phase==='shake'?`Трясёт: ${I} баллов — ${BALLS[I]}.`:`Землетрясение закончилось. В городе было ${I} баллов. Магнитуда одна на всё землетрясение, а баллы зависят от места.`}
+  function reset(){st.phase='idle';B.forEach(b=>{b.state=0;b.target=0;b.res=null;b.g.position.x=XS[TYPES.indexOf(b.tp)];b.floors.forEach(f=>{f.position.set(0,f.userData.base,0);f.rotation.set(0,0,0);f.userData.fall=0;f.userData.mats.forEach(m=>{m.map=b.okTex;m.needsUpdate=true})})});wP.visible=wS.visible=false;stat()}
+  function start(){if(st.phase==='waves'||st.phase==='shake')return;reset();st.phase='waves';st.tt=0;st.I=intensity();st.dur=4+(st.M-4)*1.6;
+    B.forEach(b=>{const [c,h,f]=b.tp.th;const I=st.I+(rnd()-0.5)*0.8;b.target=I>=f?3:I>=h?2:I>=c?1:0});wP.visible=wS.visible=true;stat()}
+  const cityX=9,cityD=()=>Math.hypot(epiX()-cityX,hypoY());
+  const ctrlM=[{t:'Магнитуда −',fn:()=>{st.M=Math.max(4,st.M-1);stat()}},{t:'Магнитуда +',fn:()=>{st.M=Math.min(9,st.M+1);stat()}}];
+  const asp=stage.clientWidth/Math.max(1,stage.clientHeight),narrow=stage.clientWidth<600;
+  return {scene:s,view:{th:asp<0.8?0.5:0.15,ph:1.15,r:asp<0.8?56:asp<1.2?48:40,target:[asp<0.8?8:5,2,0]},rMin:8,rMax:80,phMax:1.9,
+    hint:'Выбери магнитуду, расстояние до эпицентра и глубину очага, потом нажми «Землетрясение!». Дома разной прочности поведут себя по-разному. «Рентген» показывает очаг под землёй.',
     controls:[{t:'Рентген',get:()=>st.xray,set:v=>{st.xray=v;setX()}}],
-    buttons:[{t:'Землетрясение!',fn:start,pri:1},{t:'M5',on:()=>st.mag===5,fn:()=>{st.mag=5}},{t:'M6',on:()=>st.mag===6,fn:()=>{st.mag=6}},{t:'M7',on:()=>st.mag===7,fn:()=>{st.mag=7}},{t:'Сбросить',fn:reset}],
-    labels:[{t:'Разлом',p:[6.6,0.35,0]},{t:'Плиты сцеплены и давят',p:[3,1.6,-3],when:()=>st.phase==='idle'||st.phase==='stress'},
-      {t:'Гипоцентр (очаг)',p:[0,-2.1,0],warm:1,when:()=>st.xray},{t:'Эпицентр',p:[0,0.4,0],warm:1,when:()=>st.phase==='waves'||st.phase==='done'},
-      {t:'P-волна — приходит первой',p:()=>[rP.r*0.62,0.2,rP.r*0.78],when:()=>rP.m.visible&&rP.r>2},{t:'S-волна — трясёт сильнее',p:()=>[-rS.r*0.7,0.2,rS.r*0.7],warm:1,when:()=>rS.m.visible&&rS.r>2}],
-    update(dt,t){st.tt+=dt;hypo.material.color.setHex(st.phase==='waves'?0xffffff:0xffd166);hypo.scale.setScalar(st.phase==='waves'?1.3+0.3*Math.sin(t*20):1);
-      arrowA.visible=arrowB.visible=st.phase!=='waves';
-      if(st.phase==='stress'){faultMat.opacity=Math.min(0.6,st.tt*0.3);const k=Math.sin(t*30)*0.01*st.tt;A.position.x=st.off/2*-1+k;B.position.x=st.off/2-k;
-        if(st.tt>2){st.phase='waves';st.tt=0;st.off+=OFF[st.mag];A.position.x=-st.off/2;B.position.x=st.off/2;orb.shake={5:0.15,6:0.4,7:1.0}[st.mag];rP.r=rS.r=0.3;rP.m.visible=rS.m.visible=true;faultMat.opacity=0.5;
-          stat(`Порода лопнула! Магнитуда ${st.mag}: в реальности сдвиг по разлому был бы ${SLIP[st.mag]}.`)}}
-      else if(st.phase==='waves'){faultMat.opacity=Math.max(0,0.5-st.tt*0.25);st.rings.forEach(R=>{R.r+=R.speed*dt;R.m.scale.setScalar(R.r);R.m.material.opacity=Math.max(0,0.95-R.r/13);if(R.r>13)R.m.visible=false});
-        if(st.tt>5){st.phase='done';stat(`Готово. Посмотри на дорогу: половинки разъехались. Можно повторить, сдвиг будет накапливаться.`)}}
-      epi.visible=st.phase==='waves'||st.phase==='done';epi.scale.setScalar(1+0.2*Math.sin(t*6))}};
-  return cur;
+    buttons:[{t:'Землетрясение!',fn:start,pri:1},...ctrlM,
+      {t:'Под городом',on:()=>st.dist===0,fn:()=>{st.dist=0;place();stat()}},{t:'30 км',on:()=>st.dist===1,fn:()=>{st.dist=1;place();stat()}},{t:'100 км',on:()=>st.dist===2,fn:()=>{st.dist=2;place();stat()}},{t:'300 км',on:()=>st.dist===3,fn:()=>{st.dist=3;place();stat()}},
+      {t:'Очаг 10 км',on:()=>st.depth===0,fn:()=>{st.depth=0;place();stat()}},{t:'Очаг 70 км',on:()=>st.depth===1,fn:()=>{st.depth=1;place();stat()}},{t:'Отстроить город',fn:reset}],
+    labels:[...B.map(b=>({t:narrow?b.tp.sh:b.tp.t,p:()=>[b.g.position.x,b.topY+(b.tp.roof==='gable'?1.4:0.4),-2],when:()=>!b.res})),
+      ...B.map(b=>({t:'',p:()=>[b.g.position.x,b.state===3?1.2:b.topY+0.5,-2],when:()=>!!b.res,warm:1,dyn:()=>(narrow?b.tp.sh:b.tp.t)+': '+b.res})),
+      {t:'Эпицентр',p:()=>[epiX(),2.9,0],warm:1},{t:'Гипоцентр (очаг)',p:()=>[epiX(),hypoY(),0.4],warm:1,when:()=>st.xray},
+      {t:'Сейсмоизоляторы',p:()=>[XS[4],0.3,-0.6],when:()=>!narrow&&st.phase!=='shake'},{t:'Демпфер гасит качание',p:()=>[XS[4],TYPES[4].fh*13.8,-2],when:()=>!narrow&&(st.phase==='shake'||st.phase==='done')}],
+    update(dt,t){st.tt+=dt;stat.t=(stat.t||0)+dt;
+      hypo.scale.setScalar(st.phase==='waves'||st.phase==='shake'?1.2+0.3*Math.sin(t*20):1);star.material.color.setHex(st.phase==='idle'?0xff4d6d:0xffffff);
+      let gx=0,gz=0;
+      if(st.phase==='waves'){const rP=st.tt*7,rS=st.tt*4.2;wP.scale.setScalar(rP);wS.scale.setScalar(rS);wP.position.copy(hypo.position);wS.position.copy(hypo.position);
+        if(rP>cityD()){gx=Math.sin(t*40)*0.015*Math.min(1,st.I/6)}
+        if(rS>cityD()){st.phase='shake';st.tt=0;wP.visible=wS.visible=false}}
+      else if(st.phase==='shake'){const env=Math.sin(Math.min(1,st.tt/st.dur)*PI)**0.7,A=Math.min(0.6,0.02*Math.pow(1.55,st.I-4))*env;
+        gx=A*(Math.sin(t*2*PI*1.8)+0.4*Math.sin(t*2*PI*3.1+1));gz=A*0.5*Math.sin(t*2*PI*2.3+0.5);orb.shake=Math.max(orb.shake,A*0.6);
+        const prog=st.tt/st.dur;
+        B.forEach((b,bi)=>{const want=Math.min(b.target,Math.floor(prog*4.2*(b.target||1)/Math.max(1,b.target)*b.target/1.4));if(prog>0.25&&b.state<b.target&&rnd()<dt*1.5){b.state++;
+            if(b.state===1)b.floors.forEach(f=>f.userData.mats.forEach(m=>{m.map=b.crTex;m.needsUpdate=true}));
+            if(b.state===2){puff(b.g.position.x,b.topY*0.6,-2,30,1.4);b.floors.slice(-2).forEach(f=>{f.userData.rz=(rnd()-0.5)*0.25;f.userData.dx=(rnd()-0.5)*0.4})}
+            if(b.state===3){puff(b.g.position.x,0.5,-2,80,2.4);b.floors.forEach((f,k)=>{f.userData.fall=1;f.userData.rz=(rnd()-0.5)*0.35;f.userData.dx=(rnd()-0.5)*0.8})}}});
+        if(st.tt>st.dur){st.phase='done';B.forEach(b=>{b.res=resultName(b.state)})}}
+      ground.position.set(gx,0,gz);
+      B.forEach(b=>{const tp=b.tp,n=tp.n;b.floors.forEach(f=>{const u=f.userData,k=u.k;
+        if(u.fall){const tgt=(tp.iso?0.25:0)+k*tp.fh*0.22;f.position.y+=(tgt-f.position.y)*Math.min(1,dt*(3+k*0.3));f.rotation.z+=(u.rz-f.rotation.z)*dt*3;f.position.x+=(u.dx-f.position.x)*dt*2;return}
+        const iso=tp.iso?0.25:1,sway=(st.phase==='shake'?1:0)*Math.min(0.5,0.025*Math.pow(1.5,st.I-4))*(k+1)/n*(tp.iso?0.6:1.2)*Math.sin(t*2*PI*tp.f-1.2);
+        f.position.x=-gx*(1-iso)+sway*(n>6?2.2:1)+u.dx*0.5;f.rotation.z=(u.rz||0)*0.6+(st.phase==='shake'?-sway*0.04:0)});
+        if(b.g.userData.damper)b.g.userData.damper.position.x=-(st.phase==='shake'?Math.min(0.5,0.025*Math.pow(1.5,st.I-4))*Math.sin(t*2*PI*tp.f-1.2)*1.4:0)});
+      for(let i=0;i<dust.n;i++){if(dLife[i]<=0){dS.a[i]=0;continue}dLife[i]-=dt*0.25;dS.x[i]+=dV[i*3]*dt;dS.y[i]+=dV[i*3+1]*dt;dS.z[i]+=dV[i*3+2]*dt;dV[i*3+1]*=0.98;dS.s[i]+=dt*1.2;dS.a[i]=Math.max(0,dLife[i])*0.6}
+      dust.flush(true);if(stat.t>0.4){stat.t=0;stat()}}};
 }
+
+/* ---------- общие 2D-помощники ---------- */
+function stage2d(host,extraHtml){host.innerHTML=`<canvas class="c2d" style="position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none"></canvas>${extraHtml||''}`;
+  const cv=host.querySelector('.c2d'),x=cv.getContext('2d');const o={cv,x,W:0,H:0,dpr:1};
+  o.fit=()=>{const r=host.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);const w=Math.max(200,Math.round(r.width)),h=Math.max(200,Math.round(r.height));if(w!==o.W||h!==o.H||d!==o.dpr){o.W=w;o.H=h;o.dpr=d;cv.width=w*d;cv.height=h*d;o.changed=true}x.setTransform(o.dpr,0,0,o.dpr,0,0);return o};o.fit();return o}
+const css2=`.joy{position:absolute;right:12px;top:12px;z-index:5;width:118px;padding:8px;border-radius:16px;background:rgba(6,20,26,.86);border:1px solid var(--line);font:600 12px Onest,sans-serif;color:var(--ink);text-align:center}
+.joy .pad{position:relative;width:96px;height:96px;margin:4px auto;border-radius:50%;border:2px solid var(--line);background:radial-gradient(circle,#123341,#061217);touch-action:none;cursor:pointer}
+.joy .knob{position:absolute;width:34px;height:34px;border-radius:50%;background:var(--acc);left:31px;top:31px;box-shadow:0 0 0 3px rgba(56,226,198,.25);pointer-events:none}
+.joy .pad i{position:absolute;font-style:normal;font-size:10px;color:var(--mute)}
+.joy{max-width:44vw}
+.joy input[type=range]{width:100%;accent-color:var(--acc);margin:6px 0 0}
+.tools2d{position:absolute;left:12px;bottom:60px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;max-width:70%}
+.tools2d .btn{min-height:40px;font-size:13px;padding:0 10px;background:rgba(6,20,26,.86)}
+.tools2d .btn[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
+@media(max-width:600px){.joy canvas.cut{width:72px!important;height:72px!important}.joy{width:104px}.joy .pad{width:80px;height:80px}.joy .knob{left:23px;top:23px;width:30px;height:30px}.tools2d{bottom:76px}}`;
+{const s2=document.createElement('style');s2.textContent=css2;document.head.appendChild(s2)}
+function joystick(host,o){/* o: {dir (рад, куда дует), speed, max, onChange, label} */
+  const el=document.createElement('div');el.className='joy';el.innerHTML=`<div>${o.title||'Ветер'}</div><div class="pad" aria-label="Направление ветра"><i style="left:44%;top:2px">С</i><i style="right:4px;top:42%">В</i><i style="left:44%;bottom:2px">Ю</i><i style="left:4px;top:42%">З</i><div class="knob"></div></div>
+   <input type="range" min="0" max="${o.max||20}" step="1" value="${o.speed}" aria-label="Сила ветра"><div class="jv"></div>`;host.appendChild(el);
+  const pad=el.querySelector('.pad'),knob=el.querySelector('.knob'),rng=el.querySelector('input'),lab=el.querySelector('.jv');
+  const NAMES=['В','СВ','С','СЗ','З','ЮЗ','Ю','ЮВ'];
+  function show(){const r=pad.clientWidth/2-17;const k=o.speed?1:0.25;knob.style.left=(pad.clientWidth/2-17+Math.cos(o.dir)*r*k)+'px';knob.style.top=(pad.clientHeight/2-17-Math.sin(o.dir)*r*k)+'px';
+    const from=(o.dir+PI);const i=Math.round(((from%(2*PI))+2*PI)%(2*PI)/(PI/4))%8;lab.textContent=o.speed?`${o.speed} м/с, дует с ${NAMES[i]==='С'?'севера':NAMES[i]==='Ю'?'юга':NAMES[i]==='В'?'востока':NAMES[i]==='З'?'запада':NAMES[i]}`:'штиль'}
+  let drag=false;const mv=e=>{const r=pad.getBoundingClientRect();const dx=e.clientX-r.left-r.width/2,dy=-(e.clientY-r.top-r.height/2);if(Math.hypot(dx,dy)<4)return;o.dir=Math.atan2(dy,dx);if(!o.speed){o.speed=5;rng.value=5}show();o.onChange&&o.onChange()};
+  pad.addEventListener('pointerdown',e=>{drag=true;pad.setPointerCapture(e.pointerId);mv(e)});pad.addEventListener('pointermove',e=>{if(drag)mv(e)});pad.addEventListener('pointerup',()=>drag=false);pad.addEventListener('pointercancel',()=>drag=false);
+  rng.addEventListener('input',()=>{o.speed=+rng.value;show();o.onChange&&o.onChange()});setTimeout(show,0);return {el,show}}
 
 /* ---------- 2D: пожар ---------- */
 function buildFire(host){
-  const W=90,H=56;const st={wind:1,slope:0,hum:1,run:true};
-  host.innerHTML=`<canvas id="fireC" width="${W}" height="${H}" style="image-rendering:pixelated;cursor:crosshair" aria-label="Карта леса: нажми, чтобы поджечь"></canvas>
-   <svg viewBox="0 0 160 150" class="tri" style="position:absolute;right:10px;top:10px;width:130px;height:auto;background:rgba(6,17,23,.86);border:1px solid var(--line);border-radius:14px;padding:6px" aria-label="Огненный треугольник">
-    <polygon points="80,18 145,128 15,128" fill="rgba(255,138,61,.15)" stroke="#ff8a3d" stroke-width="3"/>
-    <text x="80" y="14" text-anchor="middle">Жар</text><text x="40" y="146" text-anchor="middle">Топливо</text><text x="122" y="146" text-anchor="middle">Кислород</text>
-    <text x="80" y="100" text-anchor="middle" font-size="12" style="fill:#ff8a3d">огонь</text></svg>`;
-  const cv=host.querySelector('#fireC'),x=cv.getContext('2d');let g=new Uint8Array(W*H),life=new Uint8Array(W*H),seed=new Float32Array(W*H);
-  function reset(){for(let i=0;i<W*H;i++){seed[i]=rnd();g[i]=rnd()<0.86?1:0;life[i]=0}const ry=Math.floor(H*0.62);for(let i=0;i<W;i++){g[ry*W+i]=4}}
-  function ignite(cx,cy){for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=cx+dx,Y=cy+dy;if(X>=0&&X<W&&Y>=0&&Y<H&&g[Y*W+X]===1){g[Y*W+X]=2;life[Y*W+X]=6}}}
-  reset();ignite(10,Math.floor(H*0.4));
-  cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();ignite(Math.floor((e.clientX-r.left)/r.width*W),Math.floor((e.clientY-r.top)/r.height*H))});
-  let acc=0,burnt=0;
-  function stepSim(){const ng=g.slice();const base=[0.62,0.45,0.22][st.hum];let fire=0;
-    for(let y=0;y<H;y++)for(let X=0;X<W;X++){const i=y*W+X;if(g[i]!==2)continue;fire++;
-      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const nx=X+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const j=ny*W+nx;if(g[j]!==1)continue;
-        let p=base*(Math.abs(dx)+Math.abs(dy)===2?0.6:1);p*=dx>0?1+st.wind*1.1:dx<0?Math.max(0.1,1-st.wind*0.45):1;p*=dy<0?1+st.slope*1.3:dy>0?Math.max(0.2,1-st.slope*0.4):1;
-        if(rnd()<p*0.55){ng[j]=2;life[j]=5+Math.floor(rnd()*3)}}
-      if(st.wind===2&&rnd()<0.004){const jx=X+6+Math.floor(rnd()*8),jy=y+Math.floor((rnd()-0.5)*6);if(jx<W&&jy>=0&&jy<H&&g[jy*W+jx]===1){ng[jy*W+jx]=2;life[jy*W+jx]=6}}
-      if(--life[i]<=0)ng[i]=3}
-    g=ng;return fire}
-  function draw(){const img=x.createImageData(W,H);let b=0,tot=0;for(let i=0;i<W*H;i++){let c;const v=g[i],s2=seed[i];
-      if(v===1){c=st.hum===2?[40+s2*25,110+s2*40,50]:st.hum===0?[110+s2*40,120+s2*30,40]:[45+s2*30,95+s2*50,40];tot++}else if(v===2){c=[255,90+s2*120,20];b++;tot++}else if(v===3){c=[38+s2*15,34+s2*10,32];b++;tot++}else if(v===4){c=[70,140,200]}else c=[85,70,50];
-      img.data[i*4]=c[0];img.data[i*4+1]=c[1];img.data[i*4+2]=c[2];img.data[i*4+3]=255}x.putImageData(img,0,0);return [b,tot]}
-  return {hint:'Нажми на лес, чтобы поджечь. Ветер дует вправо, склон поднимается вверх по карте. Голубая линия — ручей: огонь через него почти не проходит.',
-    buttons:[{t:'Без ветра',on:()=>st.wind===0,fn:()=>{st.wind=0}},{t:'Ветер',on:()=>st.wind===1,fn:()=>{st.wind=1}},{t:'Ураганный ветер',on:()=>st.wind===2,fn:()=>{st.wind=2}},
-      {t:'Ровная местность',on:()=>st.slope===0,fn:()=>{st.slope=0}},{t:'Склон вверх',on:()=>st.slope===1,fn:()=>{st.slope=1}},
-      {t:'Засуха',on:()=>st.hum===0,fn:()=>{st.hum=0}},{t:'Обычно',on:()=>st.hum===1,fn:()=>{st.hum=1}},{t:'После дождя',on:()=>st.hum===2,fn:()=>{st.hum=2}},
-      {t:'Новый лес',fn:()=>{reset();ignite(10,Math.floor(H*0.4))},pri:1}],
-    update(dt){acc+=dt;if(acc>0.09){acc=0;const f=stepSim();const [b,tot]=draw();const el=$('#labStat');el.hidden=false;el.textContent=f?`Горит. Пройдено огнём: ${Math.round(b/tot*100)}% леса`:`Огонь погас. Сгорело ${Math.round(b/tot*100)}% леса`}}};
+  const S=stage2d(host);
+  const st={mode:'ground',hum:1,tool:'fire',wind:{dir:0,speed:6,max:20},acc:0,ticks:0,burnt:0,cells:0};
+  const GW=150;let GH=90,cell=1;
+  let terr,fuel,tree,crown,peat,wet,seed,life,clife,plife;
+  /* terr: 0 луг, 1 лесная подстилка, 2 вода, 3 дорога/просека, 4 торф; fuel: 0 нет,1 есть,2 горит,3 сгорело; crown: 0 нет,1 живая,2 горит,3 сгорела,4 опалена; peat: 0,1 торф,2 тлеет,3 выгорел */
+  const smoke=[];const flames=[];
+  let base=null;const nz=noiseGen(7);
+  function gen(){GH=Math.max(50,Math.round(GW*S.H/S.W));cell=S.W/GW;const n=GW*GH;terr=new Uint8Array(n);fuel=new Uint8Array(n);crown=new Uint8Array(n);peat=new Uint8Array(n);wet=new Float32Array(n);seed=new Float32Array(n);life=new Uint8Array(n);clife=new Uint8Array(n);plife=new Uint16Array(n);
+    for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const k=j*GW+i,nv=nz(i*0.05,j*0.05,3),rv=Math.sin(i*0.06+nz(i*0.02,j*0.02,2)*3);seed[k]=rnd();
+      const river=Math.abs(j-GH*0.75-8*Math.sin(i*0.05))<2.2;const roadv=Math.abs(i-GW*0.72-4*Math.sin(j*0.04))<1.2;
+      if(river){terr[k]=2;continue}if(roadv&&st.mode!=='steppe'){terr[k]=3;continue}
+      if(st.mode==='steppe'){terr[k]=0;fuel[k]=1;if(rnd()<0.008&&nv>0.2)crown[k]=1;continue}
+      if(st.mode==='peat'){const bog=nv>-0.15;terr[k]=bog?4:0;fuel[k]=1;if(bog)peat[k]=1;if(!bog&&rnd()<0.35)crown[k]=1;else if(bog&&rnd()<0.06)crown[k]=1;continue}
+      const forest=nv>-0.3;terr[k]=forest?1:0;fuel[k]=1;if(forest&&rnd()<0.55)crown[k]=1}
+    paintBase();smoke.length=0;st.burnt=0;st.ticks=0;st.cDirty=true}
+  function paintBase(){base=document.createElement('canvas');base.width=S.W*S.dpr;base.height=S.H*S.dpr;const b=base.getContext('2d');b.scale(S.dpr,S.dpr);
+    for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const k=j*GW+i,v=seed[k],t=terr[k];let c;
+      if(t===2)c=`rgb(${40+v*15},${95+v*20},${140+v*25})`;else if(t===3)c=`rgb(${120+v*15},${108+v*12},${90+v*10})`;
+      else if(t===4)c=`rgb(${92+v*25},${70+v*18},${45+v*12})`;else if(t===1)c=`rgb(${62+v*20},${78+v*22},${40+v*12})`;
+      else c=st.mode==='steppe'?`rgb(${168+v*30},${150+v*28},${85+v*20})`:`rgb(${92+v*30},${128+v*30},${58+v*15})`;b.fillStyle=c;b.fillRect(i*cell,j*cell,cell+0.6,cell+0.6)}}
+  /* спрайты крон */
+  const SPR={};function crownSprite(kind){if(SPR[kind])return SPR[kind];const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');const g=x.createRadialGradient(18,18,2,24,24,22);
+    const P={alive:['#6ea84c','#2f5d25','rgba(20,40,15,0)'],steppe:['#9bb14f','#5c6e2a','rgba(40,50,15,0)'],scorch:['#7d7a3a','#4a4a22','rgba(40,40,15,0)'],burnt:['#3a3633','#1a1817','rgba(15,15,15,0)']}[kind];
+    g.addColorStop(0,P[0]);g.addColorStop(0.7,P[1]);g.addColorStop(1,P[2]);x.fillStyle=g;x.beginPath();x.arc(24,24,22,0,7);x.fill();if(kind==='burnt'){x.strokeStyle='#111';x.lineWidth=2;for(let a=0;a<6;a++){x.beginPath();x.moveTo(24,24);x.lineTo(24+Math.cos(a)*18,24+Math.sin(a)*18);x.stroke()}}return SPR[kind]=c}
+  const flameSpr=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,250,200,1)');g.addColorStop(0.25,'rgba(255,190,60,.9)');g.addColorStop(0.6,'rgba(230,80,20,.45)');g.addColorStop(1,'rgba(150,20,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return c})();
+  const smokeSpr=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');for(let i=0;i<10;i++){const a=rnd()*6.28,d=rnd()*12,cx=32+Math.cos(a)*d,cy=32+Math.sin(a)*d,r=10+rnd()*12;const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,'rgba(120,115,110,.35)');g.addColorStop(1,'rgba(120,115,110,0)');x.fillStyle=g;x.fillRect(0,0,64,64)}return c})();
+  const W=st.wind;
+  function windFactor(dx,dy){if(!W.speed)return 1;const l=Math.hypot(dx,dy);const dot=(dx*Math.cos(W.dir)-dy*Math.sin(W.dir))/l;const s=W.speed/10;return Math.exp(1.4*s*dot)}
+  const HUM=[1.25,1,0.45];
+  function ignite(i,j,r){for(let dj=-r;dj<=r;dj++)for(let di=-r;di<=r;di++){const a=i+di,b=j+dj;if(a<0||b<0||a>=GW||b>=GH)continue;const k=b*GW+a;if(wet[k]>0.3)continue;
+      if(st.mode==='peat'&&peat[k]===1){peat[k]=2;plife[k]=260+Math.floor(rnd()*200)}else if(fuel[k]===1){fuel[k]=2;life[k]=4}}}
+  function step(){st.ticks++;const n=GW*GH,nf=fuel.slice(),nc=crown.slice(),np=peat.slice();const hm=HUM[st.hum];let burning=0;
+    const crownMode=st.mode==='crown'||(st.mode==='ground'&&W.speed>=12&&st.hum===0);
+    for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const k=j*GW+i;
+      if(fuel[k]===2){burning++;const fast=st.mode==='steppe';
+        for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){if(!di&&!dj)continue;const a=i+di,b=j+dj;if(a<0||b<0||a>=GW||b>=GH)continue;const q=b*GW+a;if(nf[q]!==1||wet[q]>0.3)continue;
+          let p=(fast?0.55:0.22)*hm*windFactor(di,dj)*(terr[q]===1?1.1:1)*(di&&dj?0.7:1);if(st.mode==='peat'&&terr[q]===4)p*=0.4;if(rnd()<p){nf[q]=2;life[q]=fast?2:4+Math.floor(rnd()*3)}}
+        if(crown[k]===1){if(crownMode&&rnd()<0.12*hm){nc[k]=2;clife[k]=6+Math.floor(rnd()*4)}else if(rnd()<0.25)nc[k]=4}
+        if(--life[k]<=0){nf[k]=3;st.burnt++}}
+      if(crown[k]===2){burning++;const reach=W.speed>=10?2:1;
+        for(let dj=-reach;dj<=reach;dj++)for(let di=-reach;di<=reach;di++){if(!di&&!dj)continue;const a=i+di,b=j+dj;if(a<0||b<0||a>=GW||b>=GH)continue;const q=b*GW+a;
+          if(nc[q]===1&&wet[q]<0.3&&rnd()<0.2*hm*windFactor(di,dj)/(Math.abs(di)+Math.abs(dj))){nc[q]=2;clife[q]=6+Math.floor(rnd()*4)}if(nf[q]===1&&rnd()<0.05)nf[q]=2,life[q]=4}
+        if(W.speed>=8&&rnd()<0.012*W.speed/10){const d=6+rnd()*14,ang=W.dir+(rnd()-0.5)*0.5;const a=Math.round(i+Math.cos(ang)*d),b=Math.round(j-Math.sin(ang)*d);if(a>=0&&b>=0&&a<GW&&b<GH){const q=b*GW+a;if(nf[q]===1&&wet[q]<0.3){nf[q]=2;life[q]=4}}}
+        if(--clife[k]<=0){nc[k]=3;if(nf[k]===1)nf[k]=2,life[k]=3}}
+      if(peat[k]===2){burning++;for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1]]){const a=i+di,b=j+dj;if(a<0||b<0||a>=GW||b>=GH)continue;const q=b*GW+a;if(np[q]===1&&rnd()<0.018*(1+windFactor(di,dj)*0.15)){np[q]=2;plife[q]=260+Math.floor(rnd()*200)}}
+        if(rnd()<0.0015&&nf[k]===1){nf[k]=2;life[k]=4}if(rnd()<0.004)nf[k]=3;if(--plife[k]<=0){np[k]=3;st.burnt++;nf[k]=3;if(crown[k]===1)nc[k]=3}}}
+    for(let k=0;k<n;k++)if(wet[k]>0)wet[k]=Math.max(0,wet[k]-0.0015);
+    fuel=nf;crown=nc;peat=np;st.cDirty=true;return burning}
+  function emit(){const n=GW*GH;let c=0;for(let t=0;t<60;t++){const k=Math.floor(rnd()*n);const hot=fuel[k]===2||crown[k]===2||peat[k]===2;if(!hot)continue;c++;if(smoke.length<520)smoke.push({x:(k%GW+0.5)*cell,y:(Math.floor(k/GW)+0.5)*cell,s:cell*(crown[k]===2?4:2.5),a:peat[k]===2?0.5:0.7,l:1,pe:peat[k]===2})}}
+  /* инструменты */
+  let down=false;
+  function act(e){const r=S.cv.getBoundingClientRect();const i=Math.floor((e.clientX-r.left)/r.width*GW),j=Math.floor((e.clientY-r.top)/r.height*GH);if(i<0||j<0||i>=GW||j>=GH)return;
+    if(st.tool==='fire'){ignite(i,j,1);return}
+    const rad=st.tool==='cut'?1:3;for(let dj=-rad;dj<=rad;dj++)for(let di=-rad;di<=rad;di++){const a=i+di,b=j+dj;if(a<0||b<0||a>=GW||b>=GH||Math.hypot(di,dj)>rad+0.3)continue;const k=b*GW+a;
+      if(st.tool==='cut'){if(terr[k]!==2){terr[k]=3;fuel[k]=0;crown[k]=0;st.cDirty=true;if(peat[k]===1)peat[k]=0}}else{wet[k]=1;if(fuel[k]===2)fuel[k]=3;if(crown[k]===2)crown[k]=4}}
+    if(st.tool==='cut')paintBase()}
+  S.cv.addEventListener('pointerdown',e=>{down=true;S.cv.setPointerCapture(e.pointerId);act(e)});S.cv.addEventListener('pointermove',e=>{if(down&&st.tool!=='fire')act(e)});S.cv.addEventListener('pointerup',()=>down=false);
+  const joy=joystick(host,Object.assign(W,{title:'Ветер'}));
+  const img=document.createElement('canvas');let imgX,cl=null;
+  function draw(t){const x=S.x;x.drawImage(base,0,0,S.W,S.H);
+    if(!imgX||img.width!==GW){img.width=GW;img.height=GH;imgX=img.getContext('2d')}const id=imgX.createImageData(GW,GH),D=id.data;
+    for(let k=0;k<GW*GH;k++){const f=fuel[k],v=seed[k];let r=0,g=0,b=0,a=0;
+      if(wet[k]>0.3){r=60;g=110;b=170;a=Math.min(110,wet[k]*120)}
+      if(f===3){r=30+v*20;g=28+v*16;b=26+v*12;a=235}if(peat[k]===3){r=18;g=14;b=12;a=250}
+      if(peat[k]===2){const fl=0.6+0.4*Math.sin(t*3+v*30);r=150*fl;g=45*fl;b=10;a=150}
+      if(f===2){const fl=0.75+0.25*Math.sin(t*12+v*40);r=255;g=110+120*fl*v;b=20;a=255}
+      D[k*4]=r;D[k*4+1]=g;D[k*4+2]=b;D[k*4+3]=a}
+    imgX.putImageData(id,0,0);x.imageSmoothingEnabled=true;x.drawImage(img,0,0,S.W,S.H);
+    if(st.cDirty||!cl||cl.width!==S.W*S.dpr){st.cDirty=false;if(!cl)cl=document.createElement('canvas');cl.width=S.W*S.dpr;cl.height=S.H*S.dpr;const y=cl.getContext('2d');y.scale(S.dpr,S.dpr);
+      const cs=cell*2.6;for(let k=0;k<GW*GH;k++){const c=crown[k];if(!c)continue;const px=(k%GW+0.5)*cell,py=(Math.floor(k/GW)+0.5)*cell,sz=cs*(0.7+seed[k]*0.6);
+        const sp=c===1?crownSprite(st.mode==='steppe'?'steppe':'alive'):c===4?crownSprite('scorch'):crownSprite('burnt');y.drawImage(sp,px-sz/2,py-sz/2,sz,sz)}}
+    x.drawImage(cl,0,0,S.W,S.H);
+    x.globalCompositeOperation='lighter';for(let k=0;k<GW*GH;k++){const hot=crown[k]===2?2:fuel[k]===2?1:0;if(!hot)continue;const px=(k%GW+0.5)*cell,py=(Math.floor(k/GW)+0.5)*cell,fl=0.7+0.3*Math.sin(t*15+seed[k]*50);const sz=cell*(hot===2?5:3)*fl;
+      x.globalAlpha=hot===2?0.85:0.6;x.drawImage(flameSpr,px-sz/2+Math.cos(W.dir)*W.speed*0.08*cell,py-sz/2-Math.sin(W.dir)*W.speed*0.08*cell,sz,sz)}x.globalAlpha=1;x.globalCompositeOperation='source-over';
+    for(const p of smoke){x.globalAlpha=p.a*p.l;x.drawImage(smokeSpr,p.x-p.s/2,p.y-p.s/2,p.s,p.s)}x.globalAlpha=1}
+  S.cv.width=S.cv.width;gen();ignite(Math.floor(GW*0.18),Math.floor(GH*0.42),1);
+  const TYPES={ground:'Низовой пожар: горят трава, хвоя и валежник под деревьями. Скорость обычно 1–3 м/мин, при сильном ветре больше. Многие деревья выживают с опалённой корой.',
+    crown:'Верховой пожар: огонь бежит по кронам деревьев. Самый опасный: до 100 м/мин, ветер разносит горящие угольки далеко вперёд.',
+    peat:'Торфяной пожар: торф тлеет под землёй, почти без пламени. Двигается всего на несколько метров в сутки, но может гореть месяцами и вырываться наружу.',
+    steppe:'Степной пожар: сухая трава сгорает очень быстро, при ветре фронт мчится со скоростью бегущего человека и быстрее.'};
+  function stat(b){const el=$('#labStat');el.hidden=false;const ha=(st.burnt*0.01).toFixed(1);el.textContent=`${TYPES[st.mode]} Сгорело: ${ha} га.${!b&&st.ticks>5?' Огонь погас.':''}`}
+  const setMode=m=>()=>{st.mode=m;gen();ignite(Math.floor(GW*0.18),Math.floor(GH*0.42),m==='peat'?2:1);stat(1)};
+  return {hint:'Нажми на лес, чтобы поджечь. Джойстик — откуда дует ветер, ползунок — его сила. Кнопками рядом можно рубить просеки и тушить с самолёта.',
+    buttons:[{t:'🔥 Палец поджигает',on:()=>st.tool==='fire',fn:()=>{st.tool='fire'}},{t:'🪓 Палец рубит просеку',on:()=>st.tool==='cut',fn:()=>{st.tool='cut'}},{t:'✈️ Палец сбрасывает воду',on:()=>st.tool==='water',fn:()=>{st.tool='water'}},
+      {t:'Низовой',on:()=>st.mode==='ground',fn:setMode('ground')},{t:'Верховой',on:()=>st.mode==='crown',fn:setMode('crown')},{t:'Торфяной',on:()=>st.mode==='peat',fn:setMode('peat')},{t:'Степной',on:()=>st.mode==='steppe',fn:setMode('steppe')},
+      {t:'Засуха',on:()=>st.hum===0,fn:()=>{st.hum=0}},{t:'Обычно',on:()=>st.hum===1,fn:()=>{st.hum=1}},{t:'После дождя',on:()=>st.hum===2,fn:()=>{st.hum=2}},{t:'Заново',pri:1,fn:()=>setMode(st.mode)()}],
+    update(dt,t){S.fit();if(S.changed){S.changed=false;gen();ignite(Math.floor(GW*0.18),Math.floor(GH*0.42),1)}
+      st.acc+=dt;const per=st.mode==='peat'?0.05:0.1;let b=1;while(st.acc>per){st.acc-=per;b=step()}if(rnd()<0.6)emit();
+      for(let i=smoke.length-1;i>=0;i--){const p=smoke[i];p.x+=Math.cos(W.dir)*W.speed*0.9*dt*cell+(rnd()-0.5)*cell*0.3;p.y-=Math.sin(W.dir)*W.speed*0.9*dt*cell+(p.pe?0:0);p.s+=dt*cell*3;p.l-=dt*0.18;if(p.l<=0||p.x<-50||p.x>S.W+50||p.y<-50||p.y>S.H+50)smoke.splice(i,1)}
+      draw(t);stat.t=(stat.t||0)+dt;if(stat.t>0.5){stat.t=0;stat(b)}}};
 }
 
 /* ---------- 2D: наводнение ---------- */
 function buildFlood(host){
-  const st={scen:0,land:0,level:0,target:0,rain:false};
-  const prof=[[0,40],[60,44],[120,52],[160,62],[190,74],[215,92],[235,104],[250,110],[275,110],[290,104],[320,90],[360,84],[420,82],[470,80],[520,60],[560,42],[600,36]];
-  const path='M0,170 L'+prof.map(p=>p.join(',')).join(' L')+' L600,170 Z';
-  host.innerHTML=`<svg viewBox="0 0 600 170" preserveAspectRatio="xMidYMid meet" aria-label="Разрез речной долины">
-   <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2b38"/><stop offset="1" stop-color="#123c4a"/></linearGradient></defs>
-   <rect width="600" height="170" fill="url(#sky)"/><g id="fRain"></g>
-   <rect id="fWater" x="0" width="600" fill="#3b8bd9" opacity=".85"/>
-   <path d="${path}" fill="#4a3a2c"/><path d="${'M'+prof.map(p=>p.join(',')).join(' L')}" fill="none" stroke="#3f6b3a" stroke-width="5"/>
-   <g id="fLand"></g>
-   ${[[350,84],[395,83],[440,82]].map(([x,y])=>`<g><rect x="${x-9}" y="${y-16}" width="18" height="14" fill="#e8e2d0"/><polygon points="${x-11},${y-16} ${x},${y-26} ${x+11},${y-16}" fill="#b85c38"/></g>`).join('')}
-   ${[[548,46],[572,39]].map(([x,y])=>`<g><rect x="${x-9}" y="${y-16}" width="18" height="14" fill="#e8e2d0"/><polygon points="${x-11},${y-16} ${x},${y-26} ${x+11},${y-16}" fill="#b85c38"/></g>`).join('')}
-   <text x="262" y="128" text-anchor="middle" fill="#cfe8ff" font-size="11">русло</text><text x="400" y="100" text-anchor="middle" fill="#e2f6f1" font-size="11">пойма</text><text x="560" y="60" text-anchor="middle" fill="#e2f6f1" font-size="11">холм</text>
-   <text id="fLvl" x="10" y="16" fill="#e2f6f1" font-size="12"></text></svg>`;
-  const water=host.querySelector('#fWater'),rain=host.querySelector('#fRain'),land=host.querySelector('#fLand'),lvl=host.querySelector('#fLvl');
-  function drawLand(){land.innerHTML=st.land===0?[30,70,110,150,480,510].map(x=>{const y=prof.find(p=>p[0]>=x)[1];return `<g><rect x="${x-1.5}" y="${y-14}" width="3" height="12" fill="#5a3d26"/><circle cx="${x}" cy="${y-17}" r="8" fill="#2f6b34"/></g>`}).join('')
-    :[20,55,90,130,470,500].map(x=>{const y=prof.find(p=>p[0]>=x)[1];return `<rect x="${x-12}" y="${y-30}" width="22" height="28" fill="#6c7a86"/><rect x="${x-8}" y="${y-26}" width="5" height="5" fill="#ffe066"/>`}).join('')}
-  drawLand();
-  const SC=[{t:'Обычный день',target:0,rain:false},{t:'Весеннее половодье',target:24,rain:false,speed:3},{t:'Ливневый паводок',target:32,rain:true,speed:9}];
-  function setScen(i){st.scen=i;st.rain=SC[i].rain;st.target=SC[i].target}
-  let drops=Array.from({length:60},()=>[rnd()*600,rnd()*170]);
-  return {hint:'Выбери сценарий. В режиме «Город» асфальт не впитывает воду, и при ливне река поднимется выше и быстрее.',
-    buttons:SC.map((s,i)=>({t:s.t,on:()=>st.scen===i,fn:()=>setScen(i)})).concat([{t:'Лес',on:()=>st.land===0,fn:()=>{st.land=0;drawLand()}},{t:'Город',on:()=>st.land===1,fn:()=>{st.land=1;drawLand()}}]),
-    update(dt){const tgt=st.target*(st.rain&&st.land===1?1.35:1)+(st.scen===1&&st.land===1?3:0);const sp=(SC[st.scen].speed||4)*(st.land===1&&st.rain?1.6:1);
-      st.level+=(Math.sign(tgt-st.level)*Math.min(Math.abs(tgt-st.level),sp*dt));const wy=104-st.level;water.setAttribute('y',wy);water.setAttribute('height',170-wy);
-      const flooded=wy<82?'Дома в пойме затоплены!':wy<104?'Вода вышла из берегов':'Река в своём русле';lvl.textContent=`Уровень воды: +${(st.level/10).toFixed(1)} м · ${flooded}`;
-      const el=$('#labStat');el.hidden=false;el.textContent=flooded;
-      rain.innerHTML=st.rain?drops.map(d=>{d[1]+=dt*220;if(d[1]>170){d[1]=-10;d[0]=rnd()*600}return `<line x1="${d[0]}" y1="${d[1]}" x2="${d[0]-3}" y2="${d[1]+10}" stroke="#9fd0ff" stroke-width="1.5" opacity=".7"/>`}).join(''):''}};
+  const S=stage2d(host,`<div class="joy" style="width:190px"><div>Дождь, мм/ч</div><input type="range" min="0" max="60" step="1" value="0" aria-label="Сила дождя" class="rr"><div class="jv rv">0 мм/ч</div><canvas class="hg" width="360" height="150" style="width:100%;height:auto;margin-top:6px;border-radius:8px;background:#061217"></canvas><div style="font-weight:500;color:var(--mute)">уровень реки за 3 суток</div></div>`);
+  const st={rain:0,land:1,levee:false,scen:null,t:0,R:0.4,snow:0,hist:[],h:1,broke:false,rainP:[]};
+  const COEF=[0.22,0.5,0.85],LAND=['Лес','Поле','Город'];
+  const prof=x=>{const s=(a,b,v)=>sstep(a,b,v);return 11-8*s(0.02,0.16,x)+0.4*Math.sin(x*40)*s(0.2,0.4,x)*(1-s(0.4,0.43,x))-3.1*s(0.41,0.47,x)+3.2*s(0.53,0.59,x)+0.3*s(0.6,0.75,x)+7*s(0.8,0.99,x)};
+  const HOUSES=[{x:0.05,c:'#e8d9b5',r:'#8a3324'},{x:0.26,c:'#f2ead6',r:'#6b3b2a'},{x:0.34,c:'#d8c3a0',r:'#7a2e1f'},{x:0.64,c:'#eadfc8',r:'#4f4a6a'},{x:0.71,c:'#f0e6d0',r:'#8a3324'},{x:0.9,c:'#e8d9b5',r:'#6b3b2a'}];
+  const rr=host.querySelector('.rr'),rv=host.querySelector('.rv'),hg=host.querySelector('.hg'),hx=hg.getContext('2d');
+  rr.addEventListener('input',()=>{st.rain=+rr.value;st.scen=null;rv.textContent=st.rain+' мм/ч'});
+  const MAXY=13,LEV=5.2,BANK=3.0;
+  function level(){const Q=st.R;return 0.6+2.4*Math.pow(Q/6,0.5)}
+  const scen={rain:{t:'Ливень',f:h=>h<4?50:0},long:{t:'Затяжные дожди',f:h=>h<30?13:0},spring:{t:'Весеннее половодье',f:()=>0,melt:true}};
+  function start(k){st.scen=k;st.t=0;st.R=0.4;st.hist=[];st.broke=false;st.snow=k==='spring'?1:0;rr.value=0;st.rain=0}
+  const drops=Array.from({length:260},()=>({x:rnd(),y:rnd(),s:0.6+rnd()*0.8}));
+  function step(hrs){st.t+=hrs;let P=st.rain;if(st.scen){P=scen[st.scen].f(st.t);rr.value=P;rv.textContent=P+' мм/ч'}
+    let melt=0;if(st.snow>0){const temp=Math.min(1,st.t/24);melt=Math.min(st.snow,0.012*temp*hrs*(st.land===2?1.3:1));st.snow-=melt;melt*=1500/hrs}
+    const coef=COEF[st.land];const tau=st.land===0?10:st.land===1?6:3;st.R+=((P*coef+melt*coef+0.4)-st.R)*(1-Math.exp(-hrs/tau));
+    let h=level();if(st.levee&&h>BANK&&!st.broke){h=BANK+(h-BANK)*1.2;if(h>LEV){st.broke=true}}st.h=h;st.hist.push(h);if(st.hist.length>72*4)st.hist.shift();st.P=P}
+  function draw(t){const x=S.x,W=S.W,H=S.H;const top=H*0.12,bot=H*0.98;const Y=m=>bot-(m/MAXY)*(bot-top)*0.95;const P=st.P||0;
+    const dark=Math.min(1,P/40);const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgb(${110-70*dark},${150-90*dark},${200-120*dark})`);g.addColorStop(1,`rgb(${210-110*dark},${220-110*dark},${215-100*dark})`);x.fillStyle=g;x.fillRect(0,0,W,H);
+    if(P>0){x.fillStyle=`rgba(70,78,90,${0.35+0.5*dark})`;for(let i=0;i<9;i++){x.beginPath();x.ellipse(W*(i/8)+Math.sin(t*0.1+i)*20,H*0.05,W*0.12,H*0.07,0,0,7);x.fill()}}
+    /* земля */
+    x.beginPath();x.moveTo(0,H);for(let i=0;i<=200;i++){const u=i/200;x.lineTo(u*W,Y(prof(u)))}x.lineTo(W,H);x.closePath();const sg=x.createLinearGradient(0,top,0,H);sg.addColorStop(0,'#6b5640');sg.addColorStop(1,'#3a2c20');x.fillStyle=sg;x.fill();
+    x.lineWidth=5;x.strokeStyle=st.land===2?'#6f747a':'#5f8f3e';x.beginPath();for(let i=0;i<=200;i++){const u=i/200;const yy=Y(prof(u));i?x.lineTo(u*W,yy):x.moveTo(u*W,yy)}x.stroke();
+    if(st.snow>0.02){x.lineWidth=6*st.snow+1;x.strokeStyle='rgba(245,248,252,.95)';x.beginPath();for(let i=0;i<=200;i++){const u=i/200;const yy=Y(prof(u))-2;i?x.lineTo(u*W,yy):x.moveTo(u*W,yy)}x.stroke()}
+    /* лес / поле / город на склонах */
+    for(let i=0;i<26;i++){const u=i<13?0.005+i*0.011:0.8+(i-13)*0.015;if(Math.abs(u-0.05)<0.022||Math.abs(u-0.9)<0.022)continue;const gy=Y(prof(u));
+      if(st.land===0){x.fillStyle='#2f5a2c';x.beginPath();x.moveTo(u*W-9,gy);x.lineTo(u*W,gy-28);x.lineTo(u*W+9,gy);x.fill()}
+      else if(st.land===2){x.fillStyle=['#9aa3ab','#b8bec4','#7d868e'][i%3];const bh=18+(i*7)%22;x.fillRect(u*W-7,gy-bh,14,bh);x.fillStyle='rgba(255,240,180,.7)';for(let q=4;q<bh-4;q+=6)x.fillRect(u*W-4,gy-bh+q,3,2)}
+      else{x.strokeStyle='#c8b45a';x.lineWidth=2;x.beginPath();x.moveTo(u*W-6,gy);x.lineTo(u*W-4,gy-9);x.moveTo(u*W+2,gy);x.lineTo(u*W+4,gy-9);x.stroke()}}
+    /* дамба */
+    if(st.levee){x.fillStyle=st.broke?'#7a6a55':'#8d7b62';[[0.425],[0.565]].forEach(([u],ii)=>{const gy=Y(prof(u)),ly=Y(LEV);x.beginPath();x.moveTo(u*W-14,gy);x.lineTo(u*W-5,ly);x.lineTo(u*W+5,ly);x.lineTo(u*W+14,gy);x.fill();if(st.broke&&ii===0){x.fillStyle='#6b5640';x.fillRect(u*W-6,ly,12,gy-ly)}})}
+    /* дома */
+    let wetN=0;HOUSES.forEach(hh=>{const gy=Y(prof(hh.x)),wv=W*0.045,hv=wv*0.85,X0=hh.x*W-wv/2;x.fillStyle=hh.c;x.fillRect(X0,gy-hv,wv,hv);x.fillStyle=hh.r;x.beginPath();x.moveTo(X0-4,gy-hv);x.lineTo(hh.x*W,gy-hv-wv*0.5);x.lineTo(X0+wv+4,gy-hv);x.fill();
+      x.fillStyle='#5d7f9a';x.fillRect(X0+wv*0.15,gy-hv*0.75,wv*0.25,hv*0.3);x.fillRect(X0+wv*0.6,gy-hv*0.75,wv*0.25,hv*0.3);x.fillStyle='#5a3a26';x.fillRect(X0+wv*0.4,gy-hv*0.45,wv*0.2,hv*0.45);hh.wet=st.h>prof(hh.x)+0.15&&(!st.levee||st.broke||hh.x<0.1||hh.x>0.85);if(hh.wet)wetN++});
+    /* вода */
+    const wl=st.h,inside=u=>!st.levee||st.broke||wl<=BANK?true:(u>0.425&&u<0.565);
+    const pts=[];for(let i=0;i<=400;i++){const u=i/400;if(prof(u)<wl&&inside(u))pts.push(u)}
+    if(pts.length){const wy=Y(wl);const muddy=st.h>BANK+0.3;
+      const wg=x.createLinearGradient(0,wy,0,Y(0));wg.addColorStop(0,muddy?'rgba(140,124,92,.93)':'rgba(80,135,155,.92)');wg.addColorStop(1,muddy?'rgba(92,78,55,.96)':'rgba(35,70,90,.96)');x.fillStyle=wg;
+      for(const u of pts){const gy=Y(prof(u));const yy=wy+Math.sin(t*3+u*60)*1.2;x.fillRect(u*W,yy,W/400+1,gy-yy)}
+      x.strokeStyle='rgba(230,240,245,.7)';x.lineWidth=1.5;x.beginPath();for(let i=0;i<=400;i+=2){const u=i/400;if(!(prof(u)<wl&&inside(u)))continue;const yy=wy+Math.sin(t*3+u*60)*1.2;x.moveTo(u*W,yy);x.lineTo(u*W+W/200,yy)}x.stroke()}
+    /* дождь */
+    if(P>0){x.strokeStyle='rgba(210,225,240,.5)';x.lineWidth=1;x.beginPath();const n=Math.min(drops.length,Math.round(P*6));for(let i=0;i<n;i++){const d=drops[i];d.y+=0.02*d.s;if(d.y>1)d.y=0,d.x=rnd();x.moveTo(d.x*W,d.y*H);x.lineTo(d.x*W-3,d.y*H+12)}x.stroke()}
+    /* подписи уровней */
+    x.setLineDash([6,6]);x.strokeStyle='rgba(255,209,102,.8)';x.lineWidth=1.5;x.beginPath();x.moveTo(W*0.38,Y(BANK));x.lineTo(W*0.62,Y(BANK));x.stroke();x.setLineDash([]);
+    x.fillStyle='#ffd166';x.font='600 12px Onest,sans-serif';x.fillText('край берега',W*0.47,Y(BANK)-6);
+    return wetN}
+  function drawHG(){const w=hg.width,h=hg.height;hx.clearRect(0,0,w,h);const Yh=v=>h-8-(v/7)*(h-16);
+    hx.strokeStyle='#1b3a46';for(let v=1;v<7;v++){hx.beginPath();hx.moveTo(0,Yh(v));hx.lineTo(w,Yh(v));hx.stroke()}
+    hx.strokeStyle='#ffd166';hx.setLineDash([6,5]);hx.beginPath();hx.moveTo(0,Yh(BANK));hx.lineTo(w,Yh(BANK));hx.stroke();if(st.levee){hx.strokeStyle='#c8a46a';hx.beginPath();hx.moveTo(0,Yh(LEV));hx.lineTo(w,Yh(LEV));hx.stroke()}hx.setLineDash([]);
+    hx.strokeStyle='#38e2c6';hx.lineWidth=3;hx.beginPath();st.hist.forEach((v,i)=>{const X=i/(72*4)*w;i?hx.lineTo(X,Yh(v)):hx.moveTo(X,Yh(v))});hx.stroke();hx.fillStyle='#93b7b0';hx.font='20px Onest,sans-serif';hx.fillText(`${st.h.toFixed(1)} м`,w-80,24)}
+  for(let i=0;i<20;i++)step(0.25);
+  return {hint:'Выбери, что растёт вокруг реки, и запусти сценарий — или двигай ползунок дождя сам. Попробуй построить дамбу.',
+    buttons:[{t:'Ливень',pri:1,fn:()=>start('rain')},{t:'Затяжные дожди',fn:()=>start('long')},{t:'Весеннее половодье',fn:()=>start('spring')},
+      ...LAND.map((l,i)=>({t:l,on:()=>st.land===i,fn:()=>{st.land=i}})),{t:'Дамба',on:()=>st.levee,fn:()=>{st.levee=!st.levee;st.broke=false}}],
+    update(dt,t){S.fit();step(dt*1.5);const wet=draw(t);drawHG();st.sT=(st.sT||0)+dt;if(st.sT>0.4){st.sT=0;const el=$('#labStat');el.hidden=false;
+      const d=Math.floor(st.t/24)+1,hh=Math.floor(st.t%24);el.textContent=`${st.scen?scen[st.scen].t+' · ':''}сутки ${d}, ${String(hh).padStart(2,'0')}:00 · уровень ${st.h.toFixed(1)} м · ${LAND[st.land].toLowerCase()} впитывает ${Math.round((1-COEF[st.land])*100)}% дождя · затоплено домов: ${wet} из 6${st.broke?' · вода перелилась через дамбу!':''}`}}};
 }
 
-/* ---------- 2D: град ---------- */
+/* ---------- 2D: гроза и град ---------- */
+function cloudShape(x,cx,base,topY,W,anvil){/* рисует силуэт кучево-дождевого облака */
+  const bw=W*0.34;x.beginPath();x.moveTo(cx-bw,base);
+  for(let i=0;i<=10;i++){const u=i/10;const px=cx-bw+u*bw*0.9;const py=base-(base-topY)*Math.pow(Math.sin(u*PI/2),0.8)*0.75-Math.sin(u*9)*8;x.lineTo(px,py)}
+  x.lineTo(cx-bw*0.25,topY+20);x.quadraticCurveTo(cx-anvil*0.6,topY-10,cx-anvil,topY+6);x.lineTo(cx-anvil*0.9,topY+22);x.quadraticCurveTo(cx-bw*0.2,topY+40,cx-bw*0.15,topY+46);
+  x.lineTo(cx+bw*0.15,topY+46);x.quadraticCurveTo(cx+anvil*0.5,topY+34,cx+anvil*1.25,topY+18);x.lineTo(cx+anvil*1.3,topY+4);x.quadraticCurveTo(cx+anvil*0.6,topY-16,cx+bw*0.25,topY+20);
+  for(let i=10;i>=0;i--){const u=i/10;const px=cx+bw-u*bw*0.9;const py=base-(base-topY)*Math.pow(Math.sin(u*PI/2),0.8)*0.72-Math.cos(u*8)*9;x.lineTo(px,py)}x.lineTo(cx+bw,base);x.closePath()}
+function cbCloud(W,H,cxp,base,topY,dpr){const c=document.createElement('canvas');c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);const x=c.getContext('2d');x.scale(dpr,dpr);
+  const puff=(px,py,r,l)=>{const g=x.createRadialGradient(px-r*0.35,py-r*0.4,r*0.1,px,py,r);g.addColorStop(0,`rgb(${l},${l+2},${l+4})`);g.addColorStop(0.75,`rgb(${l-35},${l-30},${l-24})`);g.addColorStop(1,`rgba(${l-55},${l-50},${l-44},0)`);x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill()};
+  const rr=()=>Math.random();const aY=topY+H*0.05;
+  for(let i=0;i<70;i++){const u=i/69;const px=cxp-W*0.4+u*W*0.92;const edge=Math.min(u,1-u);const r=W*(0.025+0.05*Math.min(1,edge*3.5));puff(px,aY+(rr()-0.5)*H*0.03-edge*H*0.03,r,236)}
+  for(let i=0;i<90;i++){const v=rr();const py=base-v*(base-aY-H*0.02);const half=W*(0.17-0.06*v);const px=cxp+(rr()-0.5)*2*half;puff(px,py,W*(0.05+0.035*rr())*(1-0.3*v),220+Math.round(v*25))}
+  for(let i=0;i<26;i++){const px=cxp-W*0.2+rr()*W*0.4;puff(px,base-H*0.03,W*0.05,205)}
+  x.globalCompositeOperation='source-atop';const g=x.createLinearGradient(0,aY,0,base+H*0.02);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(0.55,'rgba(60,70,85,.15)');g.addColorStop(1,'rgba(35,42,52,.8)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.globalCompositeOperation='destination-over';const rg=x.createLinearGradient(0,base,0,H*0.88);rg.addColorStop(0,'rgba(70,80,95,.55)');rg.addColorStop(1,'rgba(70,80,95,.15)');x.fillStyle=rg;x.beginPath();x.moveTo(cxp+W*0.02,base);x.lineTo(cxp+W*0.2,base);x.lineTo(cxp+W*0.24,H*0.88);x.lineTo(cxp+W*0.05,H*0.88);x.fill();return c}
 function buildHail(host){
-  const st={up:1,y:150,vy:0,size:2,layers:[],falling:false,flash:0,cycles:0};
-  host.innerHTML=`<svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid meet" aria-label="Грозовое облако и растущая градина">
-   <rect width="600" height="340" fill="#0d2430"/><rect id="hFlash" width="600" height="340" fill="#fff" opacity="0"/>
-   <path d="M90,300 C70,250 120,220 150,215 C140,160 190,120 240,130 C250,70 320,40 360,70 L360,52 C420,40 520,44 560,60 C520,70 470,72 440,80 C470,100 470,140 440,160 C480,170 490,230 450,250 C470,280 430,305 390,300 Z" fill="#3c4f5c"/>
-   <path d="M120,300 C110,260 160,240 190,240 C190,190 230,160 270,170 C280,120 330,100 360,120 C400,110 430,150 410,180 C440,190 450,240 410,260 C420,290 390,305 360,300 Z" fill="#53697a"/>
-   <line x1="0" y1="150" x2="600" y2="150" stroke="#7fdcff" stroke-dasharray="6 6" opacity=".7"/><text x="10" y="144" fill="#7fdcff" font-size="12">0 °C: выше этой линии вода замерзает</text>
-   <g id="hArrows"></g><path id="hBolt" d="M470,250 L450,285 L462,285 L440,330" fill="none" stroke="#ffe066" stroke-width="4" opacity="0"/>
-   <g id="hStone"></g>
-   <g transform="translate(520,250)"><circle r="44" fill="#0b1c24" stroke="#1b3a46"/><g id="hCut"></g><text y="62" text-anchor="middle" fill="#93b7b0" font-size="12">разрез градины</text></g>
-   <text id="hTxt" x="10" y="330" fill="#e2f6f1" font-size="13"></text></svg>`;
-  const stone=host.querySelector('#hStone'),cutG=host.querySelector('#hCut'),arrows=host.querySelector('#hArrows'),txt=host.querySelector('#hTxt'),fl=host.querySelector('#hFlash'),bolt=host.querySelector('#hBolt');
-  const UP=[{t:'Слабый поток',v:110,max:5,name:'горошина'},{t:'Сильный поток',v:170,max:9,name:'вишня'},{t:'Очень сильный поток',v:240,max:15,name:'мяч для гольфа'}];
-  function drawArrows(){const n=[3,5,7][st.up];arrows.innerHTML=Array.from({length:n},(_,i)=>{const x=230+i*(160/(n-1||1));return `<path d="M${x},300 L${x},110" stroke="#ff9a4d" stroke-width="${2+st.up}" opacity=".55" marker-end="url(#ah)"/>`}).join('')+`<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#ff9a4d"/></marker></defs>`}
-  drawArrows();
-  function reset(){Object.assign(st,{y:290,vy:-0.5,size:2,layers:[],falling:false,cycles:0})}
-  reset();let phaseUp=true;
-  return {hint:'Смотри, как градина ходит вверх-вниз и каждый раз обрастает новым слоем. Сильнее поток — крупнее градина.',
-    buttons:UP.map((u,i)=>({t:u.t,on:()=>st.up===i,fn:()=>{st.up=i;drawArrows();reset()}})).concat([{t:'Ещё градину',fn:reset,pri:1}]),
-    update(dt,t){const U=UP[st.up];
-      if(!st.falling){const target=phaseUp?80:240;st.y+=(target-st.y)*dt*1.3;if(phaseUp&&st.y<95){phaseUp=false}if(!phaseUp&&st.y>225){phaseUp=true;st.cycles++;st.layers.push(st.cycles%2?'#e9f6ff':'#bfe3ff');st.size+=1.1+st.up*0.35;if(st.size>=U.max)st.falling=true}}
-      else{st.y+=dt*260;if(st.y>360){reset();phaseUp=true}}
-      stone.innerHTML=`<circle cx="320" cy="${st.y}" r="${st.size}" fill="#e9f6ff" stroke="#9fd0ff"/>`;
-      cutG.innerHTML=[...st.layers].reverse().map((c,i,a)=>`<circle r="${4+(a.length-i)*(36/Math.max(4,U.max/1.2))}" fill="${c}" stroke="#9fd0ff" stroke-width=".6"/>`).join('')+'<circle r="3" fill="#ffffff"/>';
-      txt.textContent=st.falling?`Градина стала слишком тяжёлой и падает. Размер: ${U.name}. Слоёв: ${st.layers.length}.`:`Кругов вверх-вниз: ${st.cycles}. Градина растёт…`;
-      st.flash-=dt;if(st.flash<-3+rnd()*0.02){st.flash=0.15}fl.setAttribute('opacity',st.flash>0?0.25:0);bolt.setAttribute('opacity',st.flash>0?1:0);
-      const el=$('#labStat');el.hidden=false;el.textContent=`Поток вверх: ${['около 40','около 60','около 90'][st.up]} км/ч`}};
+  const S=stage2d(host,`<div class="joy" style="width:170px"><div>Восходящий поток</div><input type="range" min="5" max="50" step="1" value="25" aria-label="Скорость восходящего потока" class="ur"><div class="jv uv"></div><canvas class="cut" width="200" height="200" style="width:120px;height:120px;margin-top:6px"></canvas><div class="cv" style="font-weight:500;color:var(--mute)">разрез градины</div></div>`);
+  const st={w:25,landed:[],dents:0,flash:0,big:null};const ur=host.querySelector('.ur'),uv=host.querySelector('.uv'),cut=host.querySelector('.cut'),cx2=cut.getContext('2d'),cvl=host.querySelector('.cv');
+  const sz=w=>Math.pow(w/14,2);const SIZES=[[0.5,'горошина'],[1.5,'вишня'],[2.5,'грецкий орех'],[4.3,'мяч для гольфа'],[6.7,'теннисный мяч'],[9,'апельсин'],[20,'дыня']];
+  const sizeName=d=>(SIZES.find(s=>d<=s[0])||SIZES[SIZES.length-1])[1];
+  const show=()=>{uv.textContent=`${st.w} м/с → град до ${sz(st.w)<1?sz(st.w).toFixed(1):Math.round(sz(st.w))} см (${sizeName(sz(st.w))})`};ur.addEventListener('input',()=>{st.w=+ur.value;show()});show();
+  const stones=Array.from({length:46},()=>newStone());function newStone(){return {u:0.35+rnd()*0.3,v:0.55+rnd()*0.1,d:0.05,layers:[],loops:0,wasUp:true,fall:false,ph:rnd()*6}}
+  const drops=Array.from({length:240},()=>({x:rnd(),y:rnd()}));const air=Array.from({length:26},()=>({u:0.44+rnd()*0.12,v:rnd()}));
+  function draw(t,dt){const x=S.x,W=S.W,H=S.H,cxp=W*0.45,base=H*0.62,topY=H*0.1,ground=H*0.88;
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#3b5268');g.addColorStop(0.6,'#8798a5');g.addColorStop(1,'#a3ab9c');x.fillStyle=g;x.fillRect(0,0,W,H);
+    /* облако */
+    if(!st.cb||st.cb.width!==Math.round(W*S.dpr)||st.cbH!==H){st.cbH=H;st.cb=cbCloud(W,H,cxp,base,topY,S.dpr)}
+    x.drawImage(st.cb,0,0,W,H);
+    if(st.flash>0){x.globalCompositeOperation='lighter';x.globalAlpha=st.flash*0.5;x.drawImage(st.cb,0,0,W,H);x.globalAlpha=1;x.globalCompositeOperation='source-over'}
+    /* уровни температуры */
+    const lv=[[0.55,'0 °C'],[0.36,'−20 °C'],[0.2,'−40 °C']];x.setLineDash([5,6]);x.lineWidth=1;lv.forEach(([v,tx])=>{const yy=topY+(base-topY)*v;x.strokeStyle='rgba(30,60,90,.5)';x.beginPath();x.moveTo(cxp-W*0.3,yy);x.lineTo(cxp+W*0.3,yy);x.stroke();x.fillStyle='#1d3a52';x.font='600 12px Onest,sans-serif';x.fillText(tx,cxp+W*0.3+4,yy+4)});x.setLineDash([]);
+    /* восходящий поток */
+    x.strokeStyle='rgba(255,150,60,.5)';x.lineWidth=2;air.forEach(a=>{a.v-=dt*st.w/200;if(a.v<0)a.v=1;const px=cxp+(a.u-0.5)*W*0.6,py=topY+(base-topY)*0.15+a.v*(ground-topY-(base-topY)*0.15);x.beginPath();x.moveTo(px,py);x.lineTo(px,py+10);x.lineTo(px-3,py+5);x.moveTo(px,py);x.lineTo(px+3,py+5);x.stroke()});
+    /* ливень на краю */
+    x.strokeStyle='rgba(60,80,110,.45)';x.lineWidth=1.2;x.beginPath();drops.forEach(d=>{d.y+=dt*1.2;if(d.y>1)d.y=0;const px=cxp+W*0.16+d.x*W*0.18,py=base+d.y*(ground-base);x.moveTo(px,py);x.lineTo(px-3,py+12)});x.stroke();
+    /* земля, дома, машина */
+    x.fillStyle='#5d7a45';x.fillRect(0,ground,W,H-ground);x.fillStyle='#3f3f44';x.fillRect(0,ground+8,W,10);
+    const car=cxp+W*0.24;x.fillStyle='#c8463c';x.beginPath();x.roundRect?x.roundRect(car-28,ground-14,56,14,4):x.rect(car-28,ground-14,56,14);x.fill();x.fillStyle='#a33a32';x.fillRect(car-16,ground-24,32,11);x.fillStyle='#9cc4dd';x.fillRect(car-13,ground-22,26,8);x.fillStyle='#222';x.beginPath();x.arc(car-17,ground,5,0,7);x.arc(car+17,ground,5,0,7);x.fill();
+    for(let q=0;q<Math.min(30,st.dents);q++){x.fillStyle='rgba(60,10,10,.5)';x.beginPath();x.arc(car-22+((q*37)%44),ground-18+((q*13)%10),1.6,0,7);x.fill()}
+    /* градины */
+    const k=W*0.6;stones.forEach(s=>{const strongCore=Math.exp(-Math.pow((s.u-0.5)/0.12,2));const up=st.w*strongCore*(s.v>0.15?1:0.3);const vt=14*Math.sqrt(s.d);
+      if(!s.fall){const net=up-vt;s.v-=net*dt*0.018;s.u+=(s.v>0.42?(0.5-s.u)*0.5:(s.u-0.5)*0.35+(s.u<0.5?-0.01:0.01))*dt+(rnd()-0.5)*0.003;
+        const inSuper=s.v>0.2&&s.v<0.6;if(inSuper)s.d+=dt*0.18*(0.4+st.w/25);
+        const goingUp=net>0;if(!goingUp){s.low=Math.max(s.low||0,s.v)}if(goingUp&&!s.wasUp&&(s.low||0)-(s.top||0)>0.12){s.loops++;s.layers.push(s.d);s.top=s.v;s.low=0}if(goingUp)s.top=Math.min(s.top??1,s.v);s.wasUp=goingUp;
+        if(s.v<0.12){s.v=0.12;s.u+=(rnd()-0.5)*0.05}
+        if(vt>st.w*1.02||s.v>0.75){s.fall=true}}
+      else{s.v+=dt*0.25;if(s.v>1.22){const d=Math.min(s.d,sz(st.w)*1.1);st.landed.push(d);if(st.landed.length>40)st.landed.shift();if(d>2&&Math.abs(cxp+(s.u-0.5)*k-car)<60)st.dents++;
+        if(!st.big||d>st.big.d)st.big={d,layers:s.layers.concat([s.d]),loops:s.loops};Object.assign(s,newStone())}}
+      const px=cxp+(s.u-0.5)*k,py=topY+s.v*(ground-topY)*0.82;const r=Math.max(2.5,Math.min(11,s.d*2.6));const hg=x.createRadialGradient(px-r*0.3,py-r*0.3,0.5,px,py,r);hg.addColorStop(0,'#ffffff');hg.addColorStop(1,'#a9c6dc');x.fillStyle=hg;x.strokeStyle='rgba(60,90,120,.7)';x.lineWidth=1;x.beginPath();x.arc(px,py,r,0,7);x.fill();x.stroke()});
+    /* молния внутри облака изредка */
+    if(rnd()<dt*0.25)st.flash=1;st.flash=Math.max(0,st.flash-dt*3);
+    return {cxp,base,topY,ground}}
+  function drawCut(){const w=cut.width;cx2.clearRect(0,0,w,w);const b=st.big;if(!b){cx2.fillStyle='#93b7b0';cx2.font='20px Onest';cx2.fillText('ждём град…',30,105);return}
+    const L=b.layers.length?b.layers:[b.d];const maxd=L[L.length-1];L.slice().reverse().forEach((d,i)=>{const r=90*d/maxd;cx2.fillStyle=i%2?'rgba(240,248,255,.95)':'rgba(190,215,235,.95)';cx2.beginPath();cx2.arc(w/2,w/2,r,0,7);cx2.fill()});
+    cx2.fillStyle='#ffffff';cx2.beginPath();cx2.arc(w/2,w/2,6,0,7);cx2.fill();cvl.textContent=`крупнейшая: ${b.d.toFixed(1)} см, слоёв: ${L.length}`}
+  return {hint:'Двигай ползунок: чем сильнее восходящий поток, тем дольше градины кружат в облаке и тем крупнее вырастают. Каждый круг добавляет слой льда.',
+    buttons:[{t:'Слабая гроза',fn:()=>{st.w=10;ur.value=10;show()}},{t:'Сильная гроза',fn:()=>{st.w=28;ur.value=28;show()}},{t:'Суперячейка',fn:()=>{st.w=48;ur.value=48;show()}},{t:'Починить машину',fn:()=>{st.dents=0}}],
+    update(dt,t){S.fit();const geo=draw(t,dt);drawCut();st.sT=(st.sT||0)+dt;if(st.sT>0.5){st.sT=0;const el=$('#labStat');el.hidden=false;const L=st.landed;const mx=L.length?Math.max(...L):0;
+      el.textContent=L.length?`Упало ${L.length} градин, самая большая ${mx.toFixed(1)} см — ${sizeName(mx)}.${st.dents?` Вмятин на машине: ${st.dents}.`:''}`:'Градины растут в облаке…'}}};
 }
+
 
 /* ---------- 3D: торнадо ---------- */
 function buildTornado(){
@@ -627,62 +842,97 @@ function buildTsunami(host){
       if(st.phase!=='done')info();draw()}};
 }
 
-/* ---------- полярное сияние ---------- */
+/* ---------- 2D: полярное сияние ---------- */
 function buildAurora(host){
-  const CITIES=[['Мурманск',64],['Санкт-Петербург',56],['Солнечногорск',51.6],['Москва',51],['Батуми',37]];
-  const st={kp:5,city:2,live:null};
-  const hb=host.getBoundingClientRect(),W=Math.max(480,Math.round(hb.width*1.5)),H=Math.max(400,Math.round(hb.height*1.5));
-  host.innerHTML=`<canvas width="${W}" height="${H}" aria-label="Ночное небо и полярное сияние"></canvas>`;
-  const cv=host.querySelector('canvas'),x=cv.getContext('2d');
-  const stars=Array.from({length:180},()=>[rnd()*W,rnd()*H*0.75,rnd()*1.4+0.3,rnd()*6]);
-  const bound=kp=>66.5-2.05*kp;
-  function vis(){const lat=CITIES[st.city][1],b=bound(st.kp);if(lat>=b)return 2;if(lat>=b-6)return 1;return 0}
-  function stat(){const v=vis(),c=CITIES[st.city][0];const el=$('#labStat');el.hidden=false;
-    el.textContent=`Kp ${st.kp}: ${v===2?`в небе над городом ${c} — сияние высоко!`:v===1?`${c}: низко над северным горизонтом, лучше за городом`:`${c}: сияния не видно`}${st.live!=null?` · сейчас по данным NOAA Kp ≈ ${st.live}`:''}`}
-  async function loadKp(){try{const r=await fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json');const d=await r.json();const last=d[d.length-1];const v=Array.isArray(last)?parseFloat(last[1]):parseFloat(last.Kp??last.kp_index??last.estimated_kp);if(isFinite(v)){st.live=Math.round(v*10)/10;stat();return st.live}}catch(e){}return null}
-  loadKp();stat();
-  function draw(t){const v=vis();x.fillStyle='#030a14';x.fillRect(0,0,W,H);
-    const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#02060f');gr.addColorStop(1,'#0a2030');x.fillStyle=gr;x.fillRect(0,0,W,H);
-    stars.forEach(s=>{x.globalAlpha=0.5+0.5*Math.sin(t*1.5+s[3]);x.fillStyle='#fff';x.fillRect(s[0],s[1],s[2],s[2])});x.globalAlpha=1;
-    if(v>0){const base=v===2?H*0.62:H*0.78,hgt=v===2?H*0.5:H*0.2,str=Math.min(1,0.35+st.kp/9);x.globalCompositeOperation='lighter';
-      for(let band=0;band<3;band++){for(let px=0;px<W;px+=3){const off=band*120;const yb=base-40*Math.sin(px*0.006+t*0.25+band)-20*Math.sin(px*0.017-t*0.4+band*2);
-        const a=str*(0.25+0.75*Math.pow(0.5+0.5*Math.sin(px*0.05+t*1.3+off),2))*(v===1?0.6:1)*(band===0?1:0.55);const top=yb-hgt*(0.7+0.3*Math.sin(px*0.01+t*0.3+band));
-        const g=x.createLinearGradient(0,yb,0,top);g.addColorStop(0,`rgba(80,255,150,${a*0.9})`);g.addColorStop(0.45,`rgba(60,230,140,${a*0.5})`);g.addColorStop(0.8,`rgba(200,60,140,${a*0.35*(st.kp>=6?1.6:1)})`);g.addColorStop(1,'rgba(200,40,90,0)');
-        x.fillStyle=g;x.fillRect(px,top,3,yb-top+6)}}x.globalCompositeOperation='source-over'}
-    x.fillStyle='#02070b';x.beginPath();x.moveTo(0,H);for(let px=0;px<=W;px+=24){const tree=(px/24)%3===0;x.lineTo(px,H-60-(tree?40:12)*Math.abs(Math.sin(px*0.37)))}x.lineTo(W,H);x.fill();
-    x.fillStyle='#e2f6f1';x.font='600 20px Onest,sans-serif';x.fillText('север ↑',W/2-36,H-18);
-    x.fillStyle='rgba(6,17,23,.86)';const my=Math.round(H*0.4);x.fillRect(W-250,my,234,62);x.fillStyle='#93b7b0';x.font='14px Onest,sans-serif';x.fillText('Геомагнитная буря, Kp',W-238,my+22);
-    for(let k=0;k<=9;k++){x.fillStyle=k<=st.kp?(k>=7?'#ff4d6d':k>=5?'#ffb347':'#38e2c6'):'#1b3a46';x.fillRect(W-238+k*22,my+32,18,18)}}
-  return {hint:'Выбери город и силу магнитной бури Kp. Чем сильнее буря, тем южнее видно сияние.',
-    buttons:CITIES.map((c,i)=>({t:c[0],on:()=>st.city===i,fn:()=>{st.city=i;stat()}})).concat([{t:'Kp −',fn:()=>{st.kp=Math.max(0,st.kp-1);stat()}},{t:'Kp +',fn:()=>{st.kp=Math.min(9,st.kp+1);stat()}},{t:'Kp сейчас',pri:1,fn:async()=>{const v=st.live!=null?st.live:await loadKp();if(v!=null){st.kp=Math.min(9,Math.round(v));stat()}else toast('Не получилось загрузить текущий Kp. Нужен интернет.')}}]),
-    update(dt,t){draw(t)}};
+  const S=stage2d(host,`<div class="joy" style="width:200px"><div>Вид на Землю сверху</div><canvas class="pm" width="320" height="320" style="width:100%;height:auto;margin-top:4px"></canvas><input type="range" min="0" max="9" step="1" value="5" aria-label="Индекс Kp" class="kr"><div class="jv kv"></div></div>`);
+  const CITIES=[['Мурманск',68.97,33.08,64],['Санкт-Петербург',59.94,30.31,56],['Солнечногорск',56.18,36.98,51.6],['Москва',55.76,37.62,51],['Батуми',41.64,41.63,37]];
+  const st={kp:5,city:2,live:null,wind:0};const kr=host.querySelector('.kr'),kv=host.querySelector('.kv'),pm=host.querySelector('.pm'),px=pm.getContext('2d');
+  const bound=kp=>66.5-2.05*kp;const vis=()=>{const lat=CITIES[st.city][3],b=bound(st.kp);return lat>=b?2:lat>=b-6?1:0};
+  kr.addEventListener('input',()=>{st.kp=+kr.value;upd()});
+  function upd(){kv.textContent=`Kp ${st.kp}${st.kp>=7?' — сильная буря':st.kp>=5?' — буря':' — спокойно'}`;const v=vis(),c=CITIES[st.city][0];const el=$('#labStat');el.hidden=false;
+    el.textContent=`${v===2?`${c}: сияние высоко в небе!`:v===1?`${c}: сияние низко над северным горизонтом`:`${c}: сияния не видно`}${st.live!=null?` · сейчас Kp ≈ ${st.live} (NOAA)`:''}`;drawMap()}
+  async function loadKp(){try{const d=await fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json').then(r=>r.json());const last=d[d.length-1];const v=Array.isArray(last)?parseFloat(last[1]):parseFloat(last.Kp??last.kp_index??last.estimated_kp);if(isFinite(v)){st.live=Math.round(v*10)/10;upd();return st.live}}catch(e){}return null}
+  /* карта сверху: проекция с Северного полюса по текстуре Земли */
+  let mapImg=null;const R=150,CX=160,CY=160;
+  (function(){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const c=document.createElement('canvas');c.width=720;c.height=360;const g=c.getContext('2d');g.drawImage(im,0,0,720,360);const src=g.getImageData(0,0,720,360).data;
+      const out=px.createImageData(320,320);for(let j=0;j<320;j++)for(let i=0;i<320;i++){const dx=i-CX,dy=j-CY,r=Math.hypot(dx,dy);const k=(j*320+i)*4;if(r>R){out.data[k+3]=0;continue}
+        const lat=90-r/R*60,lon=Math.atan2(dx,dy)*180/PI;const sx=Math.floor((lon+180)/360*720)%720,sy=Math.floor((90-lat)/180*360);const q=(sy*720+sx)*4;const night=0.55;out.data[k]=src[q]*night;out.data[k+1]=src[q+1]*night;out.data[k+2]=src[q+2]*night+12;out.data[k+3]=255}
+      mapImg=document.createElement('canvas');mapImg.width=mapImg.height=320;mapImg.getContext('2d').putImageData(out,0,0);drawMap()}catch(e){}};im.src=(window.SP&&SP.EARTH)||'https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-day.jpg'})();
+  const toXY=(lat,lon)=>{const r=(90-lat)/60*R,a=lon*PI/180;return [CX+r*Math.sin(a),CY+r*Math.cos(a)]};
+  const MP=[80.7,-72.7];/* геомагнитный полюс */
+  function geo(mlat,mlon){const p=MP[0]*PI/180,l0=MP[1]*PI/180,a=mlat*PI/180,b=mlon*PI/180;const sl=Math.sin(a)*Math.sin(p)+Math.cos(a)*Math.cos(p)*Math.cos(b);const lat=Math.asin(sl);
+    const lon=l0+Math.atan2(Math.cos(a)*Math.sin(b),Math.sin(a)*Math.cos(p)-Math.cos(a)*Math.sin(p)*Math.cos(b));return [lat*180/PI,((lon*180/PI+540)%360)-180]}
+  function drawMap(t){px.clearRect(0,0,320,320);px.fillStyle='#08121a';px.beginPath();px.arc(CX,CY,R,0,7);px.fill();if(mapImg)px.drawImage(mapImg,0,0);
+    const b=bound(st.kp);[[b+4,'rgba(80,255,150,.25)',18],[b+2,'rgba(80,255,150,.55)',8]].forEach(([ml,col,w])=>{px.strokeStyle=col;px.lineWidth=w;px.beginPath();for(let i=0;i<=72;i++){const [la,lo]=geo(ml,i*5);const [X,Y]=toXY(la,lo);i?px.lineTo(X,Y):px.moveTo(X,Y)}px.stroke()});
+    CITIES.forEach(([n,la,lo],i)=>{const [X,Y]=toXY(la,lo);px.fillStyle=i===st.city?'#ffd166':'#e2f6f1';px.beginPath();px.arc(X,Y,i===st.city?6:4,0,7);px.fill();if(i===st.city){px.font='600 18px Onest';px.textAlign=X>CX?'right':'left';px.fillText(n,X>CX?X-8:X+8,Y+5);px.textAlign='left'}});
+    px.strokeStyle='#38e2c6';px.lineWidth=2;px.beginPath();px.arc(CX,CY,R,0,7);px.stroke()}
+  /* небо */
+  const stars=Array.from({length:220},()=>[rnd(),rnd()*0.7,rnd()*1.4+0.3,rnd()*6]);let low=null,lowX=null;
+  function curtain(x,W,H,yb,hgt,ph,str,t,kpRed){const N=Math.ceil(W/3);for(let i=0;i<N;i++){const u=i/N;const fold=Math.sin(u*7+ph+t*0.12)*0.6+Math.sin(u*19-t*0.3+ph*2)*0.25;const yb2=yb+fold*H*0.06;
+      const ray=Math.pow(0.5+0.5*Math.sin(u*160+ph*5+t*1.7+Math.sin(u*30+t*0.6)*3),3);const pulse=0.6+0.4*Math.sin(t*0.9+u*8+ph);const a=str*(0.12+0.88*ray)*pulse;
+      const top=yb2-hgt*(0.75+0.25*Math.sin(u*11+ph+t*0.2));const g=x.createLinearGradient(0,yb2,0,top);g.addColorStop(0,`rgba(140,255,180,${a})`);g.addColorStop(0.08,`rgba(70,255,140,${a*0.8})`);g.addColorStop(0.55,`rgba(40,200,120,${a*0.35})`);g.addColorStop(0.8,`rgba(190,60,150,${a*0.25*kpRed})`);g.addColorStop(1,'rgba(160,40,120,0)');
+      x.fillStyle=g;x.fillRect(u*W,top,3.2,yb2-top+3)}}
+  function drawSky(t){const W=S.W,H=S.H,x0=S.x;const v=vis();const hor=H*0.72;
+    if(!low||low.width!==Math.round(W/2)){low=document.createElement('canvas');low.width=Math.round(W/2);low.height=Math.round(H/2);lowX=low.getContext('2d')}
+    const g=x0.createLinearGradient(0,0,0,hor);g.addColorStop(0,'#01030a');g.addColorStop(1,'#0b1a2b');x0.fillStyle=g;x0.fillRect(0,0,W,H);
+    stars.forEach(s=>{x0.globalAlpha=0.4+0.5*Math.sin(t*1.3+s[3]);x0.fillStyle='#fff';x0.fillRect(s[0]*W,s[1]*hor,s[2],s[2])});x0.globalAlpha=1;
+    if(v>0){const str=Math.min(1,0.35+st.kp/10)*(v===1?0.55:1);const yb=v===2?H*0.5:hor-H*0.04,hgt=v===2?H*0.42:H*0.22;const kpRed=st.kp>=6?1.6:0.8;
+      lowX.clearRect(0,0,low.width,low.height);lowX.save();lowX.scale(0.5,0.5);lowX.globalCompositeOperation='lighter';curtain(lowX,W,H,yb,hgt,0,str,t,kpRed);curtain(lowX,W,H,yb-H*0.07,hgt*0.8,2.1,str*0.6,t,kpRed);if(st.kp>=6)curtain(lowX,W,H,yb-H*0.14,hgt*0.7,4.2,str*0.4,t,kpRed);lowX.restore();
+      x0.globalCompositeOperation='lighter';x0.filter='blur(3px)';x0.drawImage(low,0,0,W,H);x0.filter='none';x0.globalAlpha=0.8;x0.drawImage(low,0,0,W,H);x0.globalAlpha=1;
+      /* отражение в озере */
+      x0.save();x0.beginPath();x0.rect(0,hor,W,H-hor);x0.clip();x0.translate(0,hor*2);x0.scale(1,-1);x0.globalAlpha=0.35;x0.drawImage(low,0,0,W,H);x0.restore();x0.globalAlpha=1;x0.globalCompositeOperation='source-over'}
+    const lg=x0.createLinearGradient(0,hor,0,H);lg.addColorStop(0,'rgba(10,25,40,.55)');lg.addColorStop(1,'rgba(2,6,10,.9)');x0.fillStyle=lg;x0.fillRect(0,hor,W,H-hor);
+    x0.fillStyle='#02060a';x0.beginPath();x0.moveTo(0,hor+2);for(let i=0;i<=W;i+=10){const tr=Math.abs(Math.sin(i*0.37))*(i%30===0?34:16);x0.lineTo(i,hor-tr*(i<W*0.35||i>W*0.7?1:0.4))}x0.lineTo(W,hor+2);x0.fill();
+    x0.fillStyle='rgba(230,240,255,.9)';x0.font='600 15px Onest,sans-serif';x0.fillText('север ↑',W/2-28,hor+22)}
+  setTimeout(()=>{upd();loadKp()},0);
+  return {hint:'Выбери город и силу магнитной бури (ползунок Kp). Зелёное кольцо на карте — где сейчас светится сияние. Чем сильнее буря, тем шире кольцо и тем южнее видно сияние.',
+    buttons:CITIES.map((c,i)=>({t:c[0],on:()=>st.city===i,fn:()=>{st.city=i;upd()}})).concat([{t:'Kp сейчас (NOAA)',pri:1,fn:async()=>{const v=st.live!=null?st.live:await loadKp();if(v!=null){st.kp=Math.min(9,Math.round(v));kr.value=st.kp;upd()}else toast('Не получилось загрузить текущий Kp. Нужен интернет.')}}]),
+    update(dt,t){S.fit();drawSky(t)}};
 }
 
-/* ---------- молния и гром ---------- */
+/* ---------- 2D: молния и гром ---------- */
 function buildLightning(host){
-  const hb=host.getBoundingClientRect(),W=Math.max(480,Math.round(hb.width*1.5)),H=Math.max(400,Math.round(hb.height*1.5));
-  host.innerHTML=`<canvas width="${W}" height="${H}" aria-label="Гроза: молния и гром"></canvas>`;
-  const cv=host.querySelector('canvas'),x=cv.getContext('2d');
-  const st={bolt:null,flash:0,wait:null,dist:0,real:null,shake:0};
+  const S=stage2d(host);const st={rod:true,dist:1,bolt:null,flash:0,wait:null,real:null,shake:0,mode:'cg',T:0};const DIST=[1,3,8];
   let ac=null;
-  function thunder(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const n=ac.sampleRate*2.5,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=(l+0.02*(Math.random()*2-1))/1.02;d[i]=l*3.5*Math.exp(-i/n*2.2)*(0.6+0.4*Math.sin(i/n*30))}
-    const s=ac.createBufferSource();s.buffer=b;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=260+400/(1+st.dist);const gn=ac.createGain();gn.gain.value=Math.min(0.9,1.6/(0.6+st.dist));s.connect(f).connect(gn).connect(ac.destination);s.start()}catch(e){}}
-  function makeBolt(x0,y0,y1){const segs=[];function br(xa,ya,len,ang,w,depth){let xx=xa,yy=ya;while(yy<y1&&len>0){const nx=xx+Math.sin(ang)*14+(rnd()-0.5)*18,ny=yy+Math.cos(ang)*14;segs.push([xx,yy,nx,ny,w]);xx=nx;yy=ny;len-=14;ang+=(rnd()-0.5)*0.35;if(depth<3&&rnd()<0.06)br(xx,yy,len*0.4,ang+(rnd()<0.5?-0.7:0.7),w*0.5,depth+1)}}br(x0,y0,900,(rnd()-0.5)*0.3,4,0);return segs}
-  function strike(){if(st.wait)return;st.dist=Math.round((1+rnd()*5)*10)/10;const bx=W*0.15+rnd()*W*0.7;st.bolt=makeBolt(bx,150,H-70);st.flash=1;const delay=st.dist/0.343;st.wait={t0:performance.now(),delay}}
-  function realBtn(){if(st.real==null){st.real=performance.now();toast('Считаю… Нажми «Гром!», когда услышишь гром.')}else{const s=(performance.now()-st.real)/1000;st.real=null;const km=s*0.343;const el=$('#labStat');el.hidden=false;el.textContent=`Гром через ${s.toFixed(1)} с → гроза примерно в ${km.toFixed(1)} км.${km<10?' Это близко: уходи в здание!':''}`}}
-  function draw(t){const sh=st.shake>0?(rnd()-0.5)*st.shake*14:0;x.save();x.translate(sh,0);
-    x.fillStyle='#0a1622';x.fillRect(-20,0,W+40,H);
-    for(let i=0;i<9;i++){x.fillStyle=`rgba(${60+i*6},${72+i*6},${88+i*6},.95)`;x.beginPath();x.ellipse(W*(0.1+i*0.1)+Math.sin(t*0.2+i)*10,110+(i%3)*18,150,70,0,0,7);x.fill()}
-    x.fillStyle='#07110a';x.fillRect(-20,H-70,W+40,70);for(let i=0;i<6;i++){const hx=W*(0.08+i*0.16);x.fillStyle='#1a1410';x.fillRect(hx,H-100,40,30);x.beginPath();x.moveTo(hx-6,H-100);x.lineTo(hx+20,H-120);x.lineTo(hx+46,H-100);x.fill()}
-    if(st.bolt&&st.flash>0){x.strokeStyle=`rgba(255,250,210,${st.flash})`;x.shadowColor='#ffe066';x.shadowBlur=24;st.bolt.forEach(s=>{x.lineWidth=s[4];x.beginPath();x.moveTo(s[0],s[1]);x.lineTo(s[2],s[3]);x.stroke()});x.shadowBlur=0;x.fillStyle=`rgba(255,255,255,${st.flash*0.25})`;x.fillRect(-20,0,W+40,H)}
-    x.restore();
-    if(st.wait){const s=(performance.now()-st.wait.t0)/1000;x.fillStyle='rgba(6,17,23,.86)';x.fillRect(W/2-170,H/2-40,340,80);x.fillStyle='#e2f6f1';x.font=`700 ${Math.round(W/22)}px Onest,sans-serif`;x.textAlign='center';x.fillText(`считаем: ${s.toFixed(1)} с`,W/2,H/2+10);x.textAlign='left'}}
-  return {hint:'Свет долетает мгновенно, а звук идёт около 3 секунд на каждый километр. Нажми «Молния!» и дождись грома.',
-    buttons:[{t:'Молния!',pri:1,fn:strike},{t:'Засечь настоящую грозу: вспышка / гром',fn:realBtn}],
-    update(dt,t){st.flash=Math.max(0,st.flash-dt*2.2);st.shake=Math.max(0,st.shake-dt*2);
-      if(st.wait){const s=(performance.now()-st.wait.t0)/1000;if(s>=st.wait.delay){st.wait=null;st.shake=Math.max(0.3,1-st.dist/6);thunder();const el=$('#labStat');el.hidden=false;el.textContent=`БАХ! Гром пришёл через ${(st.dist/0.343).toFixed(1)} с → молния ударила в ${st.dist} км (раздели секунды на 3).`}}
-      draw(t)}};
+  function thunder(d){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const n=ac.sampleRate*3,b=ac.createBuffer(1,n,ac.sampleRate),D=b.getChannelData(0);let l=0;
+      for(let i=0;i<n;i++){l=(l+0.02*(Math.random()*2-1))/1.02;const crack=i<ac.sampleRate*0.15&&d<2?(Math.random()*2-1)*0.5*(1-i/(ac.sampleRate*0.15)):0;D[i]=l*3.5*Math.exp(-i/n*2.4)*(0.6+0.4*Math.sin(i/n*25))+crack}
+      const s=ac.createBufferSource();s.buffer=b;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=180+900/(1+d*d);const gn=ac.createGain();gn.gain.value=Math.min(0.9,1.4/(0.5+d));s.connect(f).connect(gn).connect(ac.destination);s.start()}catch(e){}}
+  const scene=()=>{const W=S.W,H=S.H,gy=H*0.86;return {W,H,gy,cloud:H*0.22,tower:{x:W*0.2,top:gy-H*0.45},tree:{x:W*0.52,top:gy-H*0.2},house:{x:W*0.76,top:gy-H*0.17,rod:gy-H*0.17-24}}};
+  function seg(path,x0,y0,x1,y1,rough,branches,depth){/* ступенчатый лидер */const pts=[[x0,y0]];const n=Math.max(4,Math.round(Math.hypot(x1-x0,y1-y0)/14));for(let i=1;i<n;i++){const u=i/n;pts.push([x0+(x1-x0)*u+(rnd()-0.5)*rough,y0+(y1-y0)*u+(rnd()-0.5)*rough*0.3])}pts.push([x1,y1]);path.push({pts,depth});
+    if(depth<2)for(let i=2;i<pts.length-2;i++)if(rnd()<branches){const [bx,by]=pts[i];const len=40+rnd()*80;seg(path,bx,by,bx+(rnd()-0.5)*len*1.4,by+len*(0.5+rnd()*0.5),rough*0.8,branches*0.4,depth+1)}}
+  function strike(){if(st.bolt)return;const G=scene();
+    if(st.mode==='ic'){const p=[];seg(p,G.W*0.15,G.cloud-10,G.W*0.85,G.cloud+10,40,0.25,1);st.bolt={paths:p,t:0,stage:'stroke',ic:true};st.flash=1;sched();return}
+    const targets=[{n:'башню',x:G.tower.x,y:G.tower.top,w:1.0},{n:'дерево',x:G.tree.x,y:G.tree.top,w:0.75},{n:st.rod?'громоотвод на доме':'дом',x:G.house.x,y:st.rod?G.house.rod:G.house.top,w:st.rod?0.95:0.55},{n:'поле',x:G.W*(0.32+rnd()*0.1),y:G.gy,w:0.25}];
+    const sx=G.W*(0.25+rnd()*0.5);let best=targets[0],bs=-1;targets.forEach(t=>{const sc=t.w*(1+rnd()*0.6)/(1+Math.abs(t.x-sx)/G.W*2);if(sc>bs){bs=sc;best=t}});
+    const p=[];seg(p,sx,G.cloud+20,best.x,best.y,26,0.18,0);st.bolt={paths:p,t:0,stage:'leader',target:best,streamers:targets.slice(0,3)};st.T=0}
+  function sched(){const d=DIST[st.dist];st.wait={t0:performance.now(),delay:d/0.343,d}}
+  function realBtn(){if(st.real==null){st.real=performance.now();toast('Считаю… Нажми ещё раз, когда услышишь гром.')}else{const s=(performance.now()-st.real)/1000;st.real=null;const km=s*0.343;const el=$('#labStat');el.hidden=false;el.textContent=`Гром через ${s.toFixed(1)} с → гроза примерно в ${km.toFixed(1)} км.${s<30?' Меньше 30 секунд: пора в здание!':''}`}}
+  function draw(t,dt){const x=S.x,G=scene(),{W,H,gy}=G;const sh=st.shake>0?(rnd()-0.5)*st.shake*12:0;x.save();x.translate(sh,0);
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1420');g.addColorStop(1,'#26323c');x.fillStyle=g;x.fillRect(-20,0,W+40,H);
+    for(let i=0;i<12;i++){x.fillStyle=`rgba(${46+i*4},${54+i*4},${66+i*4},.96)`;x.beginPath();x.ellipse(W*(i/11)+Math.sin(t*0.15+i)*12,G.cloud-30+(i%3)*14,W*0.13,H*0.11,0,0,7);x.fill()}
+    x.strokeStyle='rgba(150,170,190,.25)';x.lineWidth=1;x.beginPath();for(let i=0;i<120;i++){const px=(i*97+t*60)%W,py=G.cloud+30+((i*53+t*300)%(gy-G.cloud-30));x.moveTo(px,py);x.lineTo(px-2,py+9)}x.stroke();
+    x.fillStyle='#16201a';x.fillRect(-20,gy,W+40,H-gy);
+    x.strokeStyle='#5e6670';x.lineWidth=3;x.beginPath();x.moveTo(G.tower.x-14,gy);x.lineTo(G.tower.x,G.tower.top);x.lineTo(G.tower.x+14,gy);for(let q=1;q<6;q++){const yy=gy-(gy-G.tower.top)*q/6,ww=14*(1-q/6);x.moveTo(G.tower.x-ww,yy);x.lineTo(G.tower.x+ww,yy)}x.stroke();x.fillStyle='#ff4d4d';x.beginPath();x.arc(G.tower.x,G.tower.top,3,0,7);x.fill();
+    x.fillStyle='#3d2a1c';x.fillRect(G.tree.x-4,gy-30,8,30);x.fillStyle='#1f3a22';x.beginPath();x.arc(G.tree.x,G.tree.top+22,24,0,7);x.arc(G.tree.x-14,G.tree.top+34,16,0,7);x.arc(G.tree.x+14,G.tree.top+34,16,0,7);x.fill();
+    const hx=G.house.x;x.fillStyle='#8a7f72';x.fillRect(hx-30,G.house.top+14,60,gy-G.house.top-14);x.fillStyle='#5a2a20';x.beginPath();x.moveTo(hx-36,G.house.top+16);x.lineTo(hx,G.house.top-8);x.lineTo(hx+36,G.house.top+16);x.fill();x.fillStyle='#ffd98a';x.fillRect(hx-18,G.house.top+26,12,10);x.fillRect(hx+6,G.house.top+26,12,10);
+    if(st.rod){x.strokeStyle='#c9d2da';x.lineWidth=2;x.beginPath();x.moveTo(hx,G.house.top-8);x.lineTo(hx,G.house.rod);x.moveTo(hx+30,G.house.top+16);x.lineTo(hx+34,gy);x.stroke()}
+    const b=st.bolt;if(b){b.t+=dt;
+      if(b.stage==='leader'){const prog=Math.min(1,b.t/0.45);x.strokeStyle='rgba(190,170,255,.75)';x.lineWidth=1.3;b.paths.forEach(p=>{const n=Math.floor(p.pts.length*Math.min(1,prog*(p.depth?1.2:1)));x.beginPath();for(let i=0;i<n;i++){const [a,c]=p.pts[i];i?x.lineTo(a,c):x.moveTo(a,c)}x.stroke()});
+        if(prog>0.7){x.strokeStyle='rgba(200,190,255,.8)';x.lineWidth=1;b.streamers.forEach(s=>{const L=(prog-0.7)/0.3*30*(s===b.target?1.4:0.8);x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x+(rnd()-0.5)*6,s.y-L);x.stroke()})}
+        if(prog>=1){b.stage='stroke';b.t=0;st.flash=1;sched()}}
+      else{const a=Math.max(0,1-b.t/0.35)+(b.t<0.5&&rnd()<0.3?0.6:0);x.shadowColor='#e8f0ff';x.shadowBlur=24;b.paths.forEach(p=>{x.strokeStyle=`rgba(255,255,255,${Math.min(1,a*(p.depth?0.55:1))})`;x.lineWidth=p.depth?1.5:(b.ic?2.5:4);x.beginPath();p.pts.forEach(([u,v],i)=>i?x.lineTo(u,v):x.moveTo(u,v));x.stroke()});x.shadowBlur=0;if(b.t>0.7)st.bolt=null}}
+    x.restore();if(st.flash>0){x.fillStyle=`rgba(230,235,255,${st.flash*0.35})`;x.fillRect(0,0,W,H);st.flash=Math.max(0,st.flash-dt*3)}
+    if(st.wait){const s=(performance.now()-st.wait.t0)/1000;x.fillStyle='rgba(6,17,23,.86)';const bw=Math.min(W*0.8,360);x.fillRect(W/2-bw/2,H*0.42,bw,64);x.fillStyle='#e2f6f1';x.textAlign='center';x.font=`700 ${Math.round(Math.min(28,W/18))}px Onest,sans-serif`;x.fillText(`считаем: ${s.toFixed(1)} с`,W/2,H*0.42+42);x.textAlign='left'}}
+  return {hint:'Нажми «Молния!»: из облака вниз ползёт лидер, навстречу тянутся искры с высоких предметов, и где они встретятся — туда и ударит. Свет прилетает мгновенно, гром — около 3 секунд на километр.',
+    buttons:[{t:'Молния!',pri:1,fn:()=>{st.mode='cg';strike()}},{t:'Внутри облака',fn:()=>{st.mode='ic';strike()}},{t:'Громоотвод на доме',on:()=>st.rod,fn:()=>{st.rod=!st.rod}},
+      {t:'Гроза в 1 км',on:()=>st.dist===0,fn:()=>{st.dist=0}},{t:'3 км',on:()=>st.dist===1,fn:()=>{st.dist=1}},{t:'8 км',on:()=>st.dist===2,fn:()=>{st.dist=2}},{t:'Засечь настоящую грозу',fn:realBtn}],
+    update(dt,t){S.fit();st.shake=Math.max(0,st.shake-dt*2);
+      if(st.wait){const s=(performance.now()-st.wait.t0)/1000;if(s>=st.wait.delay){const d=st.wait.d;st.wait=null;st.shake=Math.max(0.25,1-d/8);thunder(d);const el=$('#labStat');el.hidden=false;
+        const tg=st.bolt&&st.bolt.target?st.bolt.target.n:(st.lastT||'');el.textContent=`БАХ! Гром пришёл через ${(d/0.343).toFixed(1)} с → молния в ${d} км (секунды делим на 3).`}}
+      if(st.bolt&&st.bolt.target&&st.bolt.stage==='stroke'&&!st.bolt.said){st.bolt.said=1;st.lastT=st.bolt.target.n;const el=$('#labStat');el.hidden=false;el.textContent=`Молния ударила в ${st.bolt.target.n}. ${st.bolt.target.n.includes('громоотвод')?'Ток ушёл по проводу в землю, дом цел.':st.bolt.target.n==='дом'?'Без громоотвода дом мог загореться!':''} Теперь считаем секунды до грома…`}
+      draw(t,dt)}};
 }
+
 
 /* ---------- переключение тем ---------- */
 let side=$('#labSide');
