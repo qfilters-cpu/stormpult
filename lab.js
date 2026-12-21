@@ -70,9 +70,9 @@ const INFO={
   steps:['Тёплая вода (от 26,5 °C) испаряется, и воздух над ней насыщается паром.','Влажный воздух стекается к центру по спирали у самой поверхности — оранжевые частицы.','В стене глаза он взлетает вверх (жёлтые), пар конденсируется, и выделяется тепло. Это главное топливо урагана.','Наверху холодный сухой воздух растекается от центра (голубые) и закручивается в обратную сторону.','В самом глазе воздух медленно опускается и нагревается, облака тают — там тихо.'],
   facts:['За сутки ураган выделяет столько тепла, что это в сотни раз больше всей электроэнергии, которую вырабатывают электростанции мира.','Облака в стене глаза поднимаются до 15 км — выше, чем летают пассажирские самолёты.','Спиральные полосы дождя тянутся на сотни километров. Между ними бывают почти спокойные промежутки.','Если смотреть сверху, в Северном полушарии ураган крутится против часовой стрелки, а наверху отток уходит по часовой.']},
  volcano:{title:'Как устроен вулкан',
-  intro:'Под вулканом на глубине нескольких километров лежит магматический очаг. Когда давление газов в магме становится больше, чем может выдержать порода сверху, магма прорывается по жерлу. Переключай типы вулканов: они извергаются совсем по-разному.',
+  intro:'Под вулканом на глубине нескольких километров лежит магматический очаг. Когда давление газов в магме становится больше, чем может выдержать порода сверху, магма прорывается по жерлу. Сравни два типа извержения: взрывное с колонной пепла и спокойное, когда лава течёт по склонам, остывает и превращается в новый камень.',
   steps:['Глубоко под землёй порода плавится и собирается в магматический очаг.','Магма легче окружающей породы и медленно поднимается вверх.','В ней растворены газы — как углекислый газ в газировке. Чем ближе к поверхности, тем сильнее они рвутся наружу.','Вязкая магма держит газы, пока не взорвётся: так рождается пепловая колонна стратовулкана.','Жидкая базальтовая магма отпускает газы спокойно и течёт рекой — так растут щитовые вулканы.'],
-  facts:['Конус стратовулкана — это слоёный пирог из пепла и застывшей лавы, накопленный за тысячи извержений. Его видно в разрезе.','Мауна-Кеа на Гавайях, если считать от подножия на дне океана, выше Эвереста — около 10 км.','Самый высокий вулкан в Солнечной системе — Олимп на Марсе, почти 22 км.','После извержения Тамбора в 1815 году пепел закрыл солнце, и 1816-й назвали «годом без лета».','Ключевская Сопка на Камчатке — самый высокий действующий вулкан Евразии, около 4,75 км.']},
+  facts:['Конус стратовулкана — это слоёный пирог из пепла и застывшей лавы, накопленный за тысячи извержений. Его видно в разрезе.','Мауна-Кеа на Гавайях, если считать от подножия на дне океана, выше Эвереста — около 10 км.','Самый высокий вулкан в Солнечной системе — Олимп на Марсе, почти 22 км.','После извержения Тамбора в 1815 году пепел закрыл солнце, и 1816-й назвали «годом без лета».','Ключевская Сопка на Камчатке — самый высокий действующий вулкан Евразии, около 4,75 км.','Лава снаружи быстро покрывается коркой, а внутри потока может оставаться жидкой неделями. Когда поток вытекает, остаются пустые лавовые трубы-пещеры.','В пепловой колонне частицы трутся друг о друга и электризуются — поэтому над извергающимся вулканом бьют молнии.','Тепловизоры на спутниках видят горячую лаву даже сквозь дым — так NASA замечает извержения, которые ты видишь на глобусе.']},
  quake:{title:'Как случается землетрясение',
   intro:'Две плиты земной коры трутся друг о друга, но зацепились. Напряжение копится годами, пока порода не лопнет. Нажми «Землетрясение!» и посмотри на дорогу, пересекающую разлом.',
   steps:['Плиты движутся навстречу или вдоль друг друга — на несколько сантиметров в год.','На разломе они сцеплены, и порода изгибается, как сжатая пружина.','В очаге (гипоцентре) порода лопается, и плиты за секунды сдвигаются на сантиметры или метры.','От очага бегут волны. P-волны быстрые и приходят первыми, S-волны медленнее, зато трясут сильнее.','Точка на поверхности прямо над очагом называется эпицентром.'],
@@ -219,73 +219,202 @@ function buildHurricane(o){
 }
 
 /* ---------- 3D: вулкан ---------- */
-const PROF={strato:[[0.01,3.3],[0.35,3.35],[0.7,3.95],[1.05,3.75],[2.0,2.6],[3.2,1.6],[4.6,0.8],[6.2,0.25],[8,0.02]],
-            shield:[[0.01,1.25],[0.3,1.3],[0.6,1.52],[1.4,1.42],[3,1.05],[4.8,0.6],[6.5,0.25],[8,0.02]]};
-function profY(pr,r){if(r<=pr[0][0])return pr[0][1];for(let i=1;i<pr.length;i++){if(r<=pr[i][0]){const a=pr[i-1],b=pr[i];return a[1]+(b[1]-a[1])*(r-a[0])/(b[0]-a[0])}}return 0}
-function sectionTex(kind){
-  const W=1024,H=540,X0=-9,X1=9,Y0=-4.5,Y1=6;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  const px=v=>(v-X0)/(X1-X0)*W,py=v=>(Y1-v)/(Y1-Y0)*H;const pr=PROF[kind];
-  for(let i=0;i<9;i++){x.fillStyle=i%2?'#5b4636':'#6e5844';x.fillRect(0,py(-i*0.5),W,py(-(i+1)*0.5)-py(-i*0.5)+1)}
-  const layers=kind==='strato'?14:9;
-  for(let L=0;L<layers;L++){const k=1-L/layers*0.92;x.beginPath();x.moveTo(px(-8),py(0));
-    for(let i=pr.length-1;i>=0;i--){const [r,y]=pr[i];x.lineTo(px(-r),py(y*k))}for(let i=0;i<pr.length;i++){const [r,y]=pr[i];x.lineTo(px(r),py(y*k))}
-    x.closePath();x.fillStyle=kind==='strato'?(L%2?'#8a7a69':'#4b3b33'):(L%2?'#3c3433':'#2f2928');x.fill()}
-  const top=pr[0][1];
-  const g=x.createRadialGradient(px(0),py(-2.7),5,px(0),py(-2.7),150);g.addColorStop(0,'#ffd27a');g.addColorStop(0.4,'#ff6a1f');g.addColorStop(1,'#8a1a05');
-  x.fillStyle=g;x.beginPath();x.ellipse(px(0),py(-2.7),px(2.2)-px(0),py(-2.7)-py(-2.0),0,0,7);x.fill();
-  const cw=kind==='strato'?0.22:0.3;const g2=x.createLinearGradient(0,py(top),0,py(-2.1));g2.addColorStop(0,'#ffb347');g2.addColorStop(1,'#ff4d1a');
-  x.fillStyle=g2;x.beginPath();x.moveTo(px(-cw),py(-2.1));x.quadraticCurveTo(px(-cw*1.6),py(top*0.4),px(-cw),py(top));x.lineTo(px(cw),py(top));x.quadraticCurveTo(px(cw*1.6),py(top*0.4),px(cw),py(-2.1));x.closePath();x.fill();
-  x.fillStyle='#ff7b39';[[-1.4,0.6],[1.2,1.0],[-0.6,-0.9],[0.9,-1.4]].forEach(([a,b])=>{if(kind==='strato'||b<0.4){x.fillRect(px(Math.min(0,a)),py(b),Math.abs(px(a)-px(0)),5)}});
-  const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;return {tx,w:X1-X0,h:Y1-Y0,cy:(Y1+Y0)/2};
-}
+/* ---------- 3D: вулкан (рельеф, пепел, лава, которая течёт и застывает) ---------- */
+function noiseGen(seed){const p=new Uint8Array(512);const pm=[...Array(256).keys()];let s=seed;const r=()=>((s=(s*16807)%2147483647)/2147483647);
+  for(let i=255;i>0;i--){const j=Math.floor(r()*(i+1));[pm[i],pm[j]]=[pm[j],pm[i]]}for(let i=0;i<512;i++)p[i]=pm[i&255];
+  const v=(ix,iy)=>p[(p[ix&255]+(iy&255))&511]/255;
+  const n=(x,y)=>{const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,ux=fx*fx*(3-2*fx),uy=fy*fy*(3-2*fy);const a=v(ix,iy),b=v(ix+1,iy),c=v(ix,iy+1),d=v(ix+1,iy+1);return (a+(b-a)*ux+(c-a)*uy+(a-b-c+d)*ux*uy)*2-1};
+  return (x,y,o=4)=>{let t=0,a=0.5,f=1;for(let i=0;i<o;i++){t+=a*n(x*f,y*f);f*=2.03;a*=0.5}return t}}
+const sstep=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+function puffTex(soft){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
+  if(soft){const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(0.35,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128)}
+  else for(let i=0;i<26;i++){const a=rnd()*6.28,d=rnd()*30,r=16+rnd()*26,cx=64+Math.cos(a)*d,cy=64+Math.sin(a)*d;const g=x.createRadialGradient(cx,cy,0,cx,cy,r);const b=200+Math.floor(rnd()*55);
+    g.addColorStop(0,`rgba(${b},${b},${b},.55)`);g.addColorStop(1,`rgba(${b},${b},${b},0)`);x.fillStyle=g;x.fillRect(0,0,128,128)}
+  return new T.CanvasTexture(c)}
+function spriteCloud(n,tex,additive){
+  const g=new T.BufferGeometry(),pos=new Float32Array(n*3),col=new Float32Array(n*4),siz=new Float32Array(n);
+  g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('rgba',new T.BufferAttribute(col,4));g.setAttribute('size',new T.BufferAttribute(siz,1));
+  const m=new T.ShaderMaterial({uniforms:{map:{value:tex},scale:{value:600}},transparent:true,depthWrite:false,blending:additive?T.AdditiveBlending:T.NormalBlending,
+    vertexShader:'attribute float size;attribute vec4 rgba;varying vec4 vC;uniform float scale;void main(){vC=rgba;vec4 mv=modelViewMatrix*vec4(position,1.0);gl_PointSize=size*scale/max(0.1,-mv.z);gl_Position=projectionMatrix*mv;}',
+    fragmentShader:'uniform sampler2D map;varying vec4 vC;void main(){vec4 t=texture2D(map,gl_PointCoord);float a=vC.a*t.a;if(a<0.004)discard;gl_FragColor=vec4(vC.rgb*t.rgb,a);}'});
+  const o=new T.Points(g,m);o.frustumCulled=false;
+  const S={x:new Float32Array(n),y:new Float32Array(n),z:new Float32Array(n),r:new Float32Array(n),g:new Float32Array(n),b:new Float32Array(n),a:new Float32Array(n),s:new Float32Array(n)};
+  const idx=new Uint32Array(n).map((_,i)=>i),dep=new Float32Array(n);
+  function flush(sort){m.uniforms.scale.value=R.domElement.height/(2*Math.tan(cam.fov*PI/360));
+    if(sort){const cx=cam.position.x,cy=cam.position.y,cz=cam.position.z;for(let i=0;i<n;i++){const dx=S.x[i]-cx,dy=S.y[i]-cy,dz=S.z[i]-cz;dep[i]=dx*dx+dy*dy+dz*dz}idx.sort((a,b)=>dep[b]-dep[a])}
+    for(let k=0;k<n;k++){const i=idx[k];pos[k*3]=S.x[i];pos[k*3+1]=S.y[i];pos[k*3+2]=S.z[i];col[k*4]=S.r[i];col[k*4+1]=S.g[i];col[k*4+2]=S.b[i];col[k*4+3]=S.a[i];siz[k]=S.s[i]}
+    g.attributes.position.needsUpdate=true;g.attributes.rgba.needsUpdate=true;g.attributes.size.needsUpdate=true}
+  return {o,S,flush,n}}
+
 function buildVolcano(){
-  const s=new T.Scene();lights(s,true);const st={cut:true,erupt:true,kind:'strato'};const cut=new T.Plane(new T.Vector3(0,0,-1),0.0);
-  const root=new T.Group();s.add(root);let parts={};
-  const glow=new T.PointLight(0xff7a2a,0,30);s.add(glow);
+  const s=new T.Scene();
+  const N=129,SZ=34,CELL=SZ/(N-1),YB=-9;
+  const st={kind:'strato',cut:false,erupt:true,night:false,thermal:false,pyro:null,bolt:0,boltT:1.5,tick:0,rockCells:0,front:null,newRock:null};
+  const amb=new T.AmbientLight(0xffffff,0.35),sun=new T.DirectionalLight(0xfff0dc,1.6),hemi=new T.HemisphereLight(0xbcd8ff,0x3b2d22,0.5);sun.position.set(-20,14,10);s.add(amb,sun,hemi);
+  const vent=new T.PointLight(0xff4a12,0,36,2);s.add(vent);const flashL=new T.PointLight(0xbfd8ff,0,60,1.2);s.add(flashL);
+  const sky=c=>{const cv=document.createElement('canvas');cv.width=4;cv.height=256;const x=cv.getContext('2d');const g=x.createLinearGradient(0,0,0,256);c.forEach((k,i)=>g.addColorStop(i/(c.length-1),k));x.fillStyle=g;x.fillRect(0,0,4,256);const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;return t};
+  const SKY={day:sky(['#5d8fc0','#a9c6de','#dfe6e4']),night:sky(['#02040a','#0a1424','#1c2230'])};
+  const cut=new T.Plane(new T.Vector3(0,0,-1),0);
+  const root=new T.Group();s.add(root);
+  const G=new Float32Array(N*N),G0=new Float32Array(N*N),L=new Float32Array(N*N),TT=new Float32Array(N*N),rock=new Float32Array(N*N),heat=new Float32Array(N*N),dL=new Float32Array(N*N),dQ=new Float32Array(N*N);
+  const base=new Float32Array(N*N*3),crk=new Float32Array(N*N);let terrain,lavaM,skirt,plane,trees,treeCell=[],treeBurn,fountain,plume,bombs,pyro,boltLine;
+  const ix=(i,j)=>j*N+i,X=i=>-SZ/2+i*CELL;
+  const gAt=(x,z)=>{const i=Math.max(0,Math.min(N-2,(x+SZ/2)/CELL)),j=Math.max(0,Math.min(N-2,(z+SZ/2)/CELL));const i0=Math.floor(i),j0=Math.floor(j),fx=i-i0,fz=j-j0;
+    const a=G[ix(i0,j0)]+L[ix(i0,j0)],b=G[ix(i0+1,j0)]+L[ix(i0+1,j0)],c=G[ix(i0,j0+1)]+L[ix(i0,j0+1)],d=G[ix(i0+1,j0+1)]+L[ix(i0+1,j0+1)];return a+(b-a)*fx+(c-a)*fz+(a-b-c+d)*fx*fz};
+  function height(x,z,kind,nz){const r=Math.hypot(x,z),a=Math.atan2(z,x);const w=nz(x*0.18,z*0.18,3);const rr=r*(1+0.13*w);let h;
+    if(kind==='strato'){h=11/(1+Math.pow(rr/4.3,2.2));
+      const gul=Math.pow(Math.abs(Math.sin(a*9+nz(x*0.25,z*0.25,2)*3+r*0.2)),0.7);h*=1-0.1*gul*sstep(1.4,3,r)*(1-sstep(9,13,r));
+      h-=2.4*Math.max(0,1-Math.pow(r/1.3,2));h+=0.2*Math.exp(-Math.pow((r-1.3)/0.35,2));
+      h+=nz(x*0.55,z*0.55,4)*0.32*sstep(0.8,2.5,r);
+      h+=Math.max(0,nz(x*0.11+7,z*0.11-3,3))*2.2*sstep(8,14,r);
+    }else{h=4.6*Math.exp(-Math.pow(rr/8.5,1.45));
+      h-=1.25*Math.exp(-Math.pow(r/1.75,6));
+      const gul=Math.pow(Math.abs(Math.sin(a*5+nz(x*0.2,z*0.2,2)*1.5)),0.5);h-=0.55*(1-gul)*sstep(1.8,3.5,r)*(1-sstep(10,14,r));
+      const br=Math.atan2(Math.sin(a-0.95),Math.cos(a-0.95));h-=0.5*Math.exp(-br*br/0.08)*sstep(0.8,1.8,r)*(1-sstep(2.4,4,r));
+      h+=0.45*Math.exp(-Math.pow((z+0.35*x)/1.2,2))*sstep(1.5,3,r)*(1-sstep(8,13,r));
+      h+=nz(x*0.6,z*0.6,4)*0.16;h+=Math.max(0,nz(x*0.1+3,z*0.1,3))*1.6*sstep(9,16,r)}
+    const e=Math.max(Math.abs(x),Math.abs(z));h*=1-sstep(17,20,e)*0.6;return h+0.25}
+  const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+  function baseColor(i,j,kind,nz){const k=ix(i,j),h=G0[k],x=X(i),z=X(j),r=Math.hypot(x,z);
+    const sl=Math.hypot(G0[ix(Math.min(N-1,i+1),j)]-G0[ix(Math.max(0,i-1),j)],G0[ix(i,Math.min(N-1,j+1))]-G0[ix(i,Math.max(0,j-1))])/(2*CELL);
+    const n=nz(x*0.9,z*0.9,3),n2=nz(x*3.1+9,z*3.1,2);let c;
+    const grass=mix([0.2,0.31,0.14],[0.33,0.4,0.2],0.5+0.5*n),forest=[0.12,0.22,0.1],rockC=mix([0.33,0.29,0.26],[0.46,0.41,0.36],0.5+0.5*n2),ash=mix([0.2,0.185,0.18],[0.3,0.27,0.25],0.5+0.5*n2);
+    if(kind==='strato'){c=mix(n>0.1?forest:grass,rockC,sstep(1.4,3.2,h+n*0.8)+sstep(0.7,1.3,sl)*0.6);c=mix(c,ash,sstep(4.5,6.2,h+n));
+      const snow=sstep(6.3,7.1,h+n*0.9-0.6*Math.max(0,n2))*(1-sstep(2.2,3.2,sl))*(r>1.6?1:0);c=mix(c,[0.93,0.95,0.98],snow);
+      if(r<1.4)c=mix([0.32,0.17,0.12],[0.18,0.14,0.13],sstep(0.4,1.3,r));
+    }else{const flowLines=0.5+0.5*Math.sin(Math.atan2(z,x)*23+nz(x*0.4,z*0.4,2)*6);
+      c=mix([0.36,0.26,0.19],[0.52,0.37,0.26],flowLines*0.6+0.3*n2);c=mix(c,[0.36,0.2,0.14],0.25*Math.max(0,n));c=mix(c,mix(grass,forest,0.5+0.5*n2),(1-sstep(1.2,2.6,h+n))*sstep(4,7,r));if(r<1.9)c=mix([0.24,0.13,0.1],c,sstep(1.2,1.9,r))}
+    const v=0.92+0.16*n2;return [c[0]*v,c[1]*v,c[2]*v]}
+  function sectionTexture(kind){const W=1024,H=512,Y1=13,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+    const px=v=>(v+SZ/2)/SZ*W,py=v=>(Y1-v)/(Y1-YB)*H,row=Math.floor(N/2),prof=i=>G0[ix(i,row)];
+    for(let yy=0;yy<H;yy++){const y=Y1-yy/H*(Y1-YB);const band=Math.floor((y-YB)*1.6);x.fillStyle=y<0?['#4a3a2c','#56442f','#3f3226','#5e4a35'][band&3]:'#000';x.fillRect(0,yy,W,1)}
+    for(let i=0;i<N-1;i++){const x0=px(X(i)),x1=px(X(i+1)),top=prof(i);for(let y=0;y<top;y+=0.06){const d=top-y;let c;
+        if(kind==='strato')c=Math.floor(d/0.42)%2?'#7d6c5a':'#3d3532';else c=Math.floor(d/0.22)%2?'#2b2624':'#3a322e';if(d<0.1)c=kind==='strato'?'#5a5049':'#1d1a19';
+        x.fillStyle=c;x.fillRect(x0,py(y+0.06),x1-x0+1,py(y)-py(y+0.06)+1)}}
+    const glow=(cx,cy,rx,ry)=>{const g=x.createRadialGradient(px(cx),py(cy),2,px(cx),py(cy),rx/SZ*W);g.addColorStop(0,'#fff3b0');g.addColorStop(0.35,'#ff9a2a');g.addColorStop(0.8,'#c2310b');g.addColorStop(1,'#5a1405');x.fillStyle=g;x.beginPath();x.ellipse(px(cx),py(cy),rx/SZ*W,ry/(Y1-YB)*H,0,0,7);x.fill()};
+    if(kind==='strato'){glow(0,-6.2,5.2,1.9);const topY=prof(Math.floor(N/2))-0.2;const gr=x.createLinearGradient(0,py(-5),0,py(topY));gr.addColorStop(0,'#ff8a1f');gr.addColorStop(1,'#ffd66b');x.fillStyle=gr;
+      x.beginPath();x.moveTo(px(-0.45),py(-4.6));x.lineTo(px(-0.3),py(topY));x.lineTo(px(0.3),py(topY));x.lineTo(px(0.45),py(-4.6));x.fill();
+      x.strokeStyle='#ff7a1f';x.lineWidth=5;x.beginPath();x.moveTo(px(0.2),py(1.5));x.lineTo(px(3),py(3.2));x.lineTo(px(3.5),py(2.6));x.stroke();x.beginPath();x.moveTo(px(-0.2),py(-2.5));x.lineTo(px(-4),py(-2.3));x.stroke()}
+    else{const g=x.createLinearGradient(0,py(YB),0,py(-3));g.addColorStop(0,'rgba(255,120,30,.9)');g.addColorStop(1,'rgba(255,120,30,.2)');x.fillStyle=g;x.beginPath();x.moveTo(px(-4),py(YB));x.quadraticCurveTo(px(-1),py(-4),px(-0.6),py(-3.2));x.lineTo(px(0.6),py(-3.2));x.quadraticCurveTo(px(1),py(-4),px(4),py(YB));x.fill();
+      glow(0,-2.6,3.2,0.9);const topY=prof(Math.floor(N/2))-0.1;x.fillStyle='#ffb347';x.fillRect(px(-0.28),py(topY),px(0.28)-px(-0.28),py(-2)-py(topY));x.strokeStyle='#ff8a1f';x.lineWidth=4;x.beginPath();x.moveTo(px(0.1),py(-1));x.lineTo(px(5),py(0.4));x.stroke()}
+    x.globalCompositeOperation='destination-out';x.beginPath();x.moveTo(0,0);x.lineTo(0,py(prof(0)));for(let i=0;i<N;i++)x.lineTo(px(X(i)),py(prof(i)));x.lineTo(W,0);x.closePath();x.fill();x.globalCompositeOperation='source-over';
+    const tx=new T.CanvasTexture(cv);tx.colorSpace=T.SRGBColorSpace;return {tx,w:SZ,h:Y1-YB,cy:(Y1+YB)/2}}
   function build(){
-    root.clear();const pr=PROF[st.kind];const clip=st.cut?[cut]:[];
-    const cone=new T.Mesh(new T.LatheGeometry(pr.map(p=>new T.Vector2(p[0],p[1])),120),new T.MeshStandardMaterial({color:st.kind==='strato'?0x76655a:0x3e3634,roughness:.95,flatShading:true,side:T.DoubleSide,clippingPlanes:clip}));root.add(cone);
-    const snow=st.kind==='strato'?new T.Mesh(new T.LatheGeometry(pr.slice(0,4).map(p=>new T.Vector2(p[0]*1.003,p[1]+0.01)),120),new T.MeshStandardMaterial({color:0xf2f5f7,roughness:.8,side:T.DoubleSide,clippingPlanes:clip})):null;if(snow)root.add(snow);
-    const groundGeo=new T.BoxGeometry(18,4.5,18);const ground=new T.Mesh(groundGeo,[0,0,0,0,0,0].map((_,i)=>new T.MeshStandardMaterial({color:i===2?0x3b5a34:0x5b4636,roughness:1,clippingPlanes:clip})));ground.position.y=-2.25;root.add(ground);
-    const hole=new T.Mesh(new T.CircleGeometry(7.95,96),new T.MeshStandardMaterial({color:st.kind==='strato'?0x6d5d52:0x3a3331,roughness:1,clippingPlanes:clip}));hole.rotation.x=-PI/2;hole.position.y=0.005;root.add(hole);
-    const sec=sectionTex(st.kind);const plane=new T.Mesh(new T.PlaneGeometry(sec.w,sec.h),new T.MeshBasicMaterial({map:sec.tx,side:T.DoubleSide}));plane.position.set(0,sec.cy,0.002);plane.visible=st.cut;
-    root.add(plane);
-    /* обрезать текстуру по форме: верх над профилем прозрачный */
-    const ctx=sec.tx.image.getContext('2d');const W=sec.tx.image.width,H=sec.tx.image.height;ctx.globalCompositeOperation='destination-out';ctx.beginPath();
-    const px=v=>(v+9)/18*W,py=v=>(6-v)/10.5*H;ctx.moveTo(0,0);ctx.lineTo(0,py(0));ctx.lineTo(px(-8),py(0));for(let i=pr.length-1;i>=0;i--)ctx.lineTo(px(-pr[i][0]),py(pr[i][1]));
-    for(let i=0;i<pr.length;i++)ctx.lineTo(px(pr[i][0]),py(pr[i][1]));ctx.lineTo(px(8),py(0));ctx.lineTo(W,py(0));ctx.lineTo(W,0);ctx.closePath();ctx.fill();
-    ctx.globalCompositeOperation='source-over';sec.tx.needsUpdate=true;plane.material.transparent=true;
-    /* извержение */
-    const A=st.kind==='strato'?2600:0,ash=A?pointsObj(A,0.9,0.55,null):null;const B=st.kind==='strato'?90:450,bombs=pointsObj(B,st.kind==='strato'?0.28:0.22,1,null);
-    const Lf=st.kind==='shield'?900:0,lava=Lf?pointsObj(Lf,0.32,0.95,null):null;
-    [ash,bombs,lava].forEach(o=>o&&root.add(o));
-    const au=Float32Array.from({length:A},()=>rnd()),aa=Float32Array.from({length:A},()=>rnd()*2*PI),ar=Float32Array.from({length:A},()=>rnd());
-    const bv=new Float32Array(B*4);const resetB=i=>{const top=pr[0][1]+0.1;const a=rnd()*2*PI,h=st.kind==='strato'?(1.5+rnd()*3):(0.6+rnd()*1.2),sp=st.kind==='strato'?(0.4+rnd()*1.2):(0.15+rnd()*0.35);
-      bv[i*4]=Math.cos(a)*sp;bv[i*4+1]=Math.sqrt(2*9.8*h)*0.5;bv[i*4+2]=Math.sin(a)*sp;bv[i*4+3]=0;const p=bombs.geometry.attributes.position.array;p[i*3]=0;p[i*3+1]=top;p[i*3+2]=0};
-    for(let i=0;i<B;i++){resetB(i);bv[i*4+3]=rnd()*3}
-    const lu=Float32Array.from({length:Lf},()=>rnd()),la=Float32Array.from({length:Lf},(_,i)=>[0.4,1.6,2.7,3.9,5.2][i%5]+(rnd()-0.5)*0.25);
-    parts={ash,bombs,lava,au,aa,ar,bv,resetB,lu,la,pr};
+    root.clear();const nz=noiseGen(st.kind==='strato'?11:29);const clip=st.cut?[cut]:[];
+    for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=ix(i,j);G0[k]=G[k]=height(X(i),X(j),st.kind,nz);L[k]=0;TT[k]=0;rock[k]=0;heat[k]=0}
+    for(let j=0;j<N;j++)for(let i=0;i<N;i++){const c=baseColor(i,j,st.kind,nz),k=ix(i,j);crk[k]=0.5+0.5*nz(X(i)*1.7+40,X(j)*1.7,2);base[k*3]=Math.pow(c[0],2.2);base[k*3+1]=Math.pow(c[1],2.2);base[k*3+2]=Math.pow(c[2],2.2)}
+    const geo=new T.PlaneGeometry(SZ,SZ,N-1,N-1);geo.rotateX(-PI/2);const P=geo.attributes.position.array;for(let k=0;k<N*N;k++)P[k*3+1]=G[k];
+    geo.setAttribute('color',new T.BufferAttribute(new Float32Array(N*N*3),3));geo.computeVertexNormals();
+    terrain=new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,roughness:0.95,metalness:0,clippingPlanes:clip,side:T.DoubleSide}));root.add(terrain);
+    const lg=new T.PlaneGeometry(SZ,SZ,N-1,N-1);lg.rotateX(-PI/2);lg.setAttribute('color',new T.BufferAttribute(new Float32Array(N*N*3),3));
+    lavaM=new T.Mesh(lg,new T.MeshBasicMaterial({vertexColors:true,clippingPlanes:clip}));lavaM.visible=st.kind==='shield';root.add(lavaM);
+    /* бока «диорамы» */
+    const sk=[];const edge=(i,j)=>G[ix(i,j)];const push=(ax,az,ay,bx,bz,by)=>{sk.push(ax,ay,az,bx,by,bz,ax,YB,az, bx,by,bz,bx,YB,bz,ax,YB,az)};
+    for(let i=0;i<N-1;i++){push(X(i),-SZ/2,edge(i,0),X(i+1),-SZ/2,edge(i+1,0));push(X(i+1),SZ/2,edge(i+1,N-1),X(i),SZ/2,edge(i,N-1));push(-SZ/2,X(i+1),edge(0,i+1),-SZ/2,X(i),edge(0,i));push(SZ/2,X(i),edge(N-1,i),SZ/2,X(i+1),edge(N-1,i+1))}
+    const sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(new Float32Array(sk),3));sg.computeVertexNormals();
+    skirt=new T.Mesh(sg,new T.MeshStandardMaterial({color:0x4d3c2c,roughness:1,side:T.DoubleSide,clippingPlanes:clip}));root.add(skirt);
+    const sec=sectionTexture(st.kind);plane=new T.Mesh(new T.PlaneGeometry(sec.w,sec.h),new T.MeshBasicMaterial({map:sec.tx,transparent:true,side:T.DoubleSide}));plane.position.set(0,sec.cy,0.002);plane.visible=st.cut;root.add(plane);
+    /* лес */
+    const TN=420,cone=new T.ConeGeometry(0.22,0.75,6);cone.translate(0,0.37,0);trees=new T.InstancedMesh(cone,new T.MeshStandardMaterial({roughness:1,clippingPlanes:clip}),TN);treeCell=[];treeBurn=new Uint8Array(TN);
+    const m4=new T.Matrix4(),col=new T.Color();let n=0,tries=0;while(n<TN&&tries<20000){tries++;const x=(rnd()-0.5)*SZ*0.92,z=(rnd()-0.5)*SZ*0.92,i=Math.round((x+SZ/2)/CELL),j=Math.round((z+SZ/2)/CELL),k=ix(i,j),h=G[k];
+      const lim=st.kind==='strato'?3.0:1.3;if(h>lim||Math.hypot(x,z)<(st.kind==='strato'?5:7)||nz(x*0.35,z*0.35,2)<-0.05)continue;const sc=0.7+rnd()*0.8;
+      m4.makeScale(sc,sc*(0.9+rnd()*0.5),sc);m4.setPosition(x,h-0.05,z);trees.setMatrixAt(n,m4);col.setRGB(0.1+rnd()*0.06,0.24+rnd()*0.1,0.1);trees.setColorAt(n,col);treeCell.push([k,x,z,sc,h]);n++}
+    trees.count=n;root.add(trees);
+    plume=spriteCloud(st.kind==='strato'?1500:260,puffTex(false),false);root.add(plume.o);
+    bombs=spriteCloud(st.kind==='strato'?120:520,puffTex(true),false);root.add(bombs.o);
+    pyro=spriteCloud(700,puffTex(false),false);root.add(pyro.o);
+    const PS=plume.S;for(let i=0;i<plume.n;i++){PS.a[i]=0}plume.seed=Float32Array.from({length:plume.n},()=>rnd());plume.u=Float32Array.from({length:plume.n},()=>rnd());
+    bombs.v=new Float32Array(bombs.n*4);for(let i=0;i<bombs.n;i++){resetBomb(i);bombs.v[i*4+3]=rnd()*2}
+    boltLine=new T.LineSegments(new T.BufferGeometry(),new T.LineBasicMaterial({color:0xe6f0ff,transparent:true,opacity:0,blending:T.AdditiveBlending}));root.add(boltLine);
+    st.pyro=null;st.rockCells=0;st.front=null;st.newRock=null;recolor();updateTerrain(false);applyLook();
   }
+  const top=()=>gAt(0,0);
+  function resetBomb(i){const S=bombs.S,v=bombs.v,a=rnd()*6.28;const strato=st.kind==='strato';const sp=strato?0.6+rnd()*2.2:0.12+rnd()*0.5,up=strato?7+rnd()*7:3+rnd()*4.5;
+    v[i*4]=Math.cos(a)*sp;v[i*4+1]=up;v[i*4+2]=Math.sin(a)*sp;v[i*4+3]=0;S.x[i]=(rnd()-0.5)*0.5;S.z[i]=(rnd()-0.5)*0.5;S.y[i]=top()+0.2}
+  function lavaColor(t){if(t>0.92)return [1,0.88,0.45];if(t>0.6)return mix([1,0.42,0.04],[1,0.88,0.45],(t-0.6)/0.32);if(t>0.35)return mix([0.62,0.07,0.02],[1,0.5,0.06],(t-0.35)/0.25);return mix([0.09,0.075,0.07],[0.62,0.07,0.02],Math.max(0,(t-0.15)/0.2))}
+  function thermal(v){return v<0.25?mix([0.05,0.03,0.25],[0.45,0.05,0.55],v/0.25):v<0.5?mix([0.45,0.05,0.55],[0.95,0.25,0.1],(v-0.25)/0.25):v<0.8?mix([0.95,0.25,0.1],[1,0.85,0.2],(v-0.5)/0.3):mix([1,0.85,0.2],[1,1,1],(v-0.8)/0.2)}
+  function recolor(){const C=terrain.geometry.attributes.color.array;for(let k=0;k<N*N;k++){let c;
+      if(st.thermal)c=thermal(Math.min(1,0.08+heat[k]*0.7+(G0[k]>0?0:0)));
+      else if(rock[k]>0){const f=Math.min(1,rock[k]);c=mix([base[k*3],base[k*3+1],base[k*3+2]],[0.012,0.011,0.011],f);if(heat[k]>0.05)c=mix(c,[0.35,0.05,0.02],Math.min(1,heat[k]*0.6))}
+      else c=[base[k*3],base[k*3+1],base[k*3+2]];C[k*3]=c[0];C[k*3+1]=c[1];C[k*3+2]=c[2]}
+    terrain.geometry.attributes.color.needsUpdate=true}
+  function updateTerrain(normals){const P=terrain.geometry.attributes.position.array;for(let k=0;k<N*N;k++)P[k*3+1]=G[k];terrain.geometry.attributes.position.needsUpdate=true;if(normals)terrain.geometry.computeVertexNormals()}
+  function updateLava(t){const P=lavaM.geometry.attributes.position.array,C=lavaM.geometry.attributes.color.array;
+    for(let k=0;k<N*N;k++){if(L[k]>0.004){P[k*3+1]=G[k]+Math.max(L[k],0.04)+0.03;const gl=sstep(0.5,0.95,TT[k]+0.5*crk[k]-0.38+0.05*Math.sin(t*2+crk[k]*25));const cr=0.012+0.02*crk[k];const c=st.thermal?thermal(0.55+TT[k]*0.45):mix([cr,cr*0.92,cr*0.9],lavaColor(TT[k]),gl);const f=0.9+0.1*Math.sin(t*3+crk[k]*40);C[k*3]=c[0]*f;C[k*3+1]=c[1]*f;C[k*3+2]=c[2]*f}else{P[k*3+1]=G[k]-0.08;C[k*3]=C[k*3+1]=C[k*3+2]=0.01}}
+    lavaM.geometry.attributes.position.needsUpdate=true;lavaM.geometry.attributes.color.needsUpdate=true}
+  function applyLook(){const nt=st.night;s.background=nt?SKY.night:SKY.day;s.fog=new T.Fog(nt?0x0a1220:0xc9d6dc,60,140);
+    amb.intensity=nt?0.1:0.35;sun.intensity=nt?0.18:1.6;sun.color.set(nt?0x9db4ff:0xfff0dc);hemi.intensity=nt?0.08:0.5}
+  /* симуляция лавы */
+  let lavaOn=false;
+  function lavaStep(h){const src=st.kind==='shield'&&st.erupt;let any=false;dL.fill(0);dQ.fill(0);
+    if(src){const R0=1.0/CELL,c=(N-1)/2;for(let j=Math.floor(c-R0);j<=Math.ceil(c+R0);j++)for(let i=Math.floor(c-R0);i<=Math.ceil(c+R0);i++){if(Math.hypot(i-c,j-c)>R0)continue;const k=ix(i,j);const add=0.3*h;TT[k]=(TT[k]*L[k]+add)/(L[k]+add);L[k]+=add}}
+    for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const k=ix(i,j);const l=L[k];if(l<=0.0005)continue;any=true;if(TT[k]<0.2)continue;
+      const H0=G[k]+l;const nb=[k-1,k+1,k-N,k+N];let S=0;const d=[0,0,0,0];for(let q=0;q<4;q++){const dd=H0-G[nb[q]]-L[nb[q]];if(dd>0){d[q]=dd;S+=dd}}
+      if(S<=0)continue;const mob=16*TT[k]*TT[k]*TT[k];const out=Math.min(l*0.24,mob*S*h);for(let q=0;q<4;q++)if(d[q]>0){const f=out*d[q]/S;dL[nb[q]]+=f;dQ[nb[q]]+=f*TT[k]}dL[k]-=out;dQ[k]-=out*TT[k]}
+    for(let k=0;k<N*N;k++){if(dL[k]!==0){const q=TT[k]*L[k]+dQ[k];L[k]+=dL[k];TT[k]=L[k]>1e-6?Math.max(0,Math.min(1,q/L[k])):0}
+      if(L[k]>0.0005){const cool=(0.009+0.011/(L[k]+0.08))*h;TT[k]-=cool;heat[k]=Math.max(heat[k],TT[k]);
+        if(TT[k]<0.17){G[k]+=L[k];rock[k]=1;L[k]=0;TT[k]=0;st.dirty=true;st.rockCells++;st.newRock=k}}
+      else if(L[k]>0){L[k]=0}
+      if(heat[k]>0&&L[k]<=0.0005)heat[k]=Math.max(0,heat[k]-h*0.01)}
+    lavaOn=any||src}
+  function burnTrees(test){const m4=new T.Matrix4(),col=new T.Color();let ch=false;for(let n=0;n<treeCell.length;n++){if(treeBurn[n])continue;const [k,x,z,sc]=treeCell[n];if(test(k,x,z)){treeBurn[n]=1;ch=true;
+      m4.makeScale(sc*0.5,sc*0.45,sc*0.5);m4.setPosition(x,G[k]-0.05,z);trees.setMatrixAt(n,m4);col.setRGB(0.05,0.045,0.04);trees.setColorAt(n,col)}}
+    if(ch){trees.instanceMatrix.needsUpdate=true;trees.instanceColor.needsUpdate=true}}
+  function startPyro(){if(st.kind!=='strato'){toast('Пирокластические потоки бывают у взрывных вулканов. Включи «Взрывное».');return}
+    const a0=orb.th+(rnd()-0.5)*0.5;const path=[];let x=Math.sin(a0)*1.6,z=Math.cos(a0)*1.6;for(let q=0;q<400;q++){path.push([x,z]);const e=0.3,hx=(gAt(x+e,z)-gAt(x-e,z))/(2*e),hz=(gAt(x,z+e)-gAt(x,z-e))/(2*e);
+      const g=Math.hypot(hx,hz)||1;const rx=x/Math.hypot(x,z),rz=z/Math.hypot(x,z);const dx=-hx/g*0.6+rx*0.4,dz=-hz/g*0.6+rz*0.4,dn=Math.hypot(dx,dz);x+=dx/dn*0.12;z+=dz/dn*0.12;if(Math.max(Math.abs(x),Math.abs(z))>18)break}
+    st.pyro={t:0,path};pyro.q1=Float32Array.from({length:pyro.n},()=>rnd());pyro.q2=Float32Array.from({length:pyro.n},()=>rnd()-0.5);pyro.q3=Float32Array.from({length:pyro.n},()=>rnd());orb.shake=0.5}
+  function updPlume(dt,t){const S=plume.S,n=plume.n,strato=st.kind==='strato',T0=top();
+    for(let i=0;i<n;i++){let u=plume.u[i]+=dt*(strato?0.075:0.12)*(0.8+0.4*plume.seed[i]);if(u>1)u=plume.u[i]=u-1;const sd=plume.seed[i],a=sd*61.7;
+      if(strato){const y=T0+16*(1-Math.pow(1-u,1.7));const spread=0.35+3.2*Math.pow(u,1.2)+(y>T0+12?(y-T0-12)*1.5:0);const ang=a+u*2.5;
+        S.x[i]=Math.cos(ang)*spread*Math.sqrt(sd)+7*u*u*u;S.z[i]=Math.sin(ang)*spread*Math.sqrt(sd)*0.9;S.y[i]=y+Math.sin(t*0.8+a)*0.25*u;
+        S.s[i]=1.1+6.5*Math.pow(u,0.8);const fade=sstep(0,0.04,u)*(1-sstep(0.78,1,u));S.a[i]=(st.erupt?1:0)*fade*(st.thermal?0.35:0.62);
+        const hot=1-sstep(0.0,0.07,u),b=0.24+0.3*u+0.12*sd;let c=[b,b*0.95,b*0.9];if(st.night)c=[c[0]*0.35,c[1]*0.35,c[2]*0.4];c=mix(c,[1,0.45,0.1],hot*0.8);if(st.thermal)c=mix([0.25,0.05,0.4],[1,0.6,0.15],hot);
+        S.r[i]=c[0];S.g[i]=c[1];S.b[i]=c[2];
+      }else{const y=T0+0.3+u*4;S.x[i]=Math.cos(a)*0.4*u+u*u*2;S.z[i]=Math.sin(a)*0.4*u;S.y[i]=y;S.s[i]=0.8+2.5*u;S.a[i]=(st.erupt?1:0)*sstep(0,0.1,u)*(1-sstep(0.6,1,u))*0.35;const b=st.night?0.25:0.85;S.r[i]=b;S.g[i]=b;S.b[i]=b*1.02}}
+    plume.flush(true)}
+  function updBombs(dt){const S=bombs.S,v=bombs.v,T0=top();for(let i=0;i<bombs.n;i++){if(v[i*4+3]>0){v[i*4+3]-=dt;S.a[i]=0;continue}
+      v[i*4+1]-=9.8*dt;S.x[i]+=v[i*4]*dt;S.y[i]+=v[i*4+1]*dt;S.z[i]+=v[i*4+2]*dt;const gy=gAt(S.x[i],S.z[i]);
+      if(S.y[i]<gy&&v[i*4+1]<0){resetBomb(i);v[i*4+3]=rnd()*(st.kind==='strato'?1:0.2)}
+      const hgt=S.y[i]-T0;S.s[i]=st.kind==='strato'?0.6:0.45;S.a[i]=st.erupt?1:0;const c=st.thermal?[1,0.9,0.4]:[1,0.5+0.35*Math.max(0,Math.min(1,hgt/8)),0.12];S.r[i]=c[0];S.g[i]=c[1];S.b[i]=c[2]}
+    bombs.flush(false)}
+  function updPyro(dt){const S=pyro.S,p=st.pyro;if(!p){if(pyro.live){for(let i=0;i<pyro.n;i++)S.a[i]=0;pyro.flush(false);pyro.live=false}return}pyro.live=true;p.t+=dt;
+    const front=Math.min(p.path.length-1,Math.floor(p.t*22));for(let i=0;i<pyro.n;i++){const back=pyro.q1[i]*Math.min(front,90);const q=Math.max(0,front-Math.floor(back));const [x,z]=p.path[q];
+      const age=back/90,spread=0.8+age*3;S.x[i]=x+pyro.q2[i]*spread*2;S.z[i]=z+(pyro.q3[i]-0.5)*spread*2;S.y[i]=gAt(S.x[i],S.z[i])+0.4+age*4*pyro.q3[i];S.s[i]=2.2+age*6;
+      const fade=p.t>5?Math.max(0,1-(p.t-5)/3):1;S.a[i]=0.72*fade;const glow=(1-sstep(0,0.08,age))*(1-pyro.q3[i]);let c=mix([0.66,0.62,0.57],[0.9,0.42,0.14],glow*0.6);c=mix(c,[0.42,0.39,0.36],pyro.q3[i]*0.4);if(st.night)c=mix([0.12,0.11,0.1],[0.9,0.3,0.08],glow);if(st.thermal)c=mix([0.5,0.1,0.5],[1,0.8,0.2],glow+0.3);
+      S.r[i]=c[0];S.g[i]=c[1];S.b[i]=c[2]}
+    st.front=p.path[front];burnTrees((k,x,z)=>Math.hypot(x-p.path[front][0],z-p.path[front][1])<1.6&&front>4);
+    if(p.t>8)st.pyro=null;pyro.flush(true)}
+  function bolt(){const T0=top(),pts=[];let x=1+rnd()*2,y=T0+8+rnd()*5,z=(rnd()-0.5)*2;const y1=y-3-rnd()*4;while(y>y1){const nx=x+(rnd()-0.5)*0.9,ny=y-0.4-rnd()*0.4,nz=z+(rnd()-0.5)*0.6;pts.push(x,y,z,nx,ny,nz);if(rnd()<0.2)pts.push(nx,ny,nz,nx+(rnd()-0.5)*1.5,ny-0.6,nz);x=nx;y=ny;z=nz}
+    boltLine.geometry.dispose();boltLine.geometry=new T.BufferGeometry();boltLine.geometry.setAttribute('position',new T.BufferAttribute(new Float32Array(pts),3));st.bolt=0.18;flashL.position.set(x,y+2,z)}
   build();
-  const cg=hex('#9b938c'),cd=hex('#5d5650'),co=hex('#ffb347'),cr=hex('#c2310b');
-  return {scene:s,view:{th:0.35,ph:1.12,r:24,target:[0,1.2,0]},rMin:7,rMax:45,phMax:1.75,
-    hint:'Включай разрез, чтобы увидеть магматический очаг и жерло. Переключи тип вулкана: стратовулкан взрывается, щитовой тихо изливает лаву.',
-    controls:[{t:'Разрез',get:()=>st.cut,set:v=>{st.cut=v;build()}},{t:'Извержение',get:()=>st.erupt,set:v=>{st.erupt=v}}],
-    buttons:[{t:'Стратовулкан',on:()=>st.kind==='strato',fn:()=>{st.kind='strato';build()}},{t:'Щитовой вулкан',on:()=>st.kind==='shield',fn:()=>{st.kind='shield';build()}}],
-    labels:[{t:'Кратер',p:()=>[0,PROF[st.kind][0][1]+0.9,0]},{t:'Магматический очаг',p:[0,-2.7,0.05],warm:1,when:()=>st.cut},{t:'Жерло',p:()=>[0.35,PROF[st.kind][0][1]*0.45,0.05],warm:1,when:()=>st.cut},
-      {t:'Слои пепла и застывшей лавы',p:[2.6,1.3,0.05],when:()=>st.cut&&st.kind==='strato'},{t:'Слои застывшей базальтовой лавы',p:[3.2,0.6,0.05],when:()=>st.cut&&st.kind==='shield'},
-      {t:'Пепловая колонна',p:[2.2,8.5,0],when:()=>st.erupt&&st.kind==='strato'},{t:'Лавовые потоки',p:[4.2,0.9,2.6],warm:1,when:()=>st.erupt&&st.kind==='shield'},{t:'Лавовый фонтан',p:[0,2.9,0],warm:1,when:()=>st.erupt&&st.kind==='shield'}],
-    update(dt,t){const p=parts,pr=p.pr,top=pr[0][1];glow.position.set(0,top+0.5,0);glow.intensity=st.erupt?(st.kind==='strato'?40:25)*(0.8+0.2*Math.sin(t*7)):0;
-      [p.ash,p.bombs,p.lava].forEach(o=>o&&(o.visible=st.erupt));if(!st.erupt)return;
-      if(p.ash){const P=p.ash.geometry.attributes.position.array,C=p.ash.geometry.attributes.color.array;for(let i=0;i<p.au.length;i++){let u=(p.au[i]+=dt*0.09);if(u>1)u=p.au[i]=u-1;
-        const r=0.2+u*u*3.8*(0.4+p.ar[i]),h=top+u*8.5;P[i*3]=r*Math.cos(p.aa[i])+u*u*2.6;P[i*3+1]=h+Math.sin(p.aa[i]*3+t)*0.2;P[i*3+2]=r*Math.sin(p.aa[i]);
-        const k=u<0.08?1:0;const c=k?co:(u<0.5?cd:cg);C[i*3]=c[0];C[i*3+1]=c[1];C[i*3+2]=c[2]}p.ash.geometry.attributes.position.needsUpdate=true;p.ash.geometry.attributes.color.needsUpdate=true}
-      {const P=p.bombs.geometry.attributes.position.array,C=p.bombs.geometry.attributes.color.array;for(let i=0;i<p.bv.length/4;i++){if(p.bv[i*4+3]>0){p.bv[i*4+3]-=dt;continue}
-        p.bv[i*4+1]-=9.8*dt*0.5;P[i*3]+=p.bv[i*4]*dt*2;P[i*3+1]+=p.bv[i*4+1]*dt;P[i*3+2]+=p.bv[i*4+2]*dt*2;const rr=Math.hypot(P[i*3],P[i*3+2]);
-        if(P[i*3+1]<profY(pr,rr)&&p.bv[i*4+1]<0){p.resetB(i);p.bv[i*4+3]=rnd()*0.6}C[i*3]=1;C[i*3+1]=0.45+0.3*rnd();C[i*3+2]=0.1}p.bombs.geometry.attributes.position.needsUpdate=true;p.bombs.geometry.attributes.color.needsUpdate=true}
-      if(p.lava){const P=p.lava.geometry.attributes.position.array,C=p.lava.geometry.attributes.color.array;for(let i=0;i<p.lu.length;i++){let u=(p.lu[i]+=dt*0.05);if(u>1)u=p.lu[i]=u-1;
-        const r=0.6+u*6.4,a=p.la[i]+Math.sin(u*6+i)*0.05;P[i*3]=r*Math.cos(a);P[i*3+1]=profY(pr,r)+0.06;P[i*3+2]=r*Math.sin(a);
-        const c=u<0.6?co:cr;C[i*3]=c[0];C[i*3+1]=c[1]*(1-u*0.5);C[i*3+2]=c[2]}p.lava.geometry.attributes.position.needsUpdate=true;p.lava.geometry.attributes.color.needsUpdate=true}
+  function lavaFront(){let best=null,bd=0;for(let k=0;k<N*N;k+=2){if(L[k]>0.01&&TT[k]>0.3){const i=k%N,j=Math.floor(k/N),d=Math.hypot(X(i),X(j));if(d>bd){bd=d;best=[X(i),G[k]+L[k]+0.3,X(j),TT[k]]}}}return best}
+  function stat(){const el=$('#labStat');el.hidden=false;
+    if(st.kind==='strato')el.textContent=st.pyro?'Пирокластический поток: раскалённая лавина газа и пепла мчится вниз быстрее 100 км/ч и сжигает всё на пути.':`Колонна пепла поднимается примерно на ${st.erupt?'15':'0'} км, ветер сносит «зонтик» в сторону. Бомбы — куски лавы — летят на сотни метров.`;
+    else{const f=st.front;const ha=Math.round(st.rockCells*2.4);el.textContent=`Лава у жерла ≈ 1150 °C${f?` · на краю потока ≈ ${Math.round(700+450*f[3])} °C`:''} · застыла новая земля: ${ha} га`}}
+  const asp=stage.clientWidth/Math.max(1,stage.clientHeight);
+  return {scene:s,view:{th:0.6,ph:1.02,r:asp<0.8?78:asp<1.2?58:48,target:[0,6,0]},rMin:12,rMax:110,phMax:1.62,
+    hint:'Крути и приближай. «Взрывное» — стратовулкан с колонной пепла, «Лавовое» — лава течёт по склонам и застывает новым камнем. Включи «Ночь», чтобы увидеть свечение.',
+    controls:[{t:'Извержение',get:()=>st.erupt,set:v=>{st.erupt=v}},{t:'Разрез',get:()=>st.cut,set:v=>{st.cut=v;build()}},{t:'Ночь',get:()=>st.night,set:v=>{st.night=v;applyLook()}},{t:'Тепловизор',get:()=>st.thermal,set:v=>{st.thermal=v;recolor()}}],
+    buttons:[{t:'Взрывное',on:()=>st.kind==='strato',fn:()=>{st.kind='strato';build();stat()}},{t:'Лавовое',on:()=>st.kind==='shield',fn:()=>{st.kind='shield';build();stat()}},
+      {t:'Пирокластический поток',fn:startPyro,when:()=>st.kind==='strato'},{t:'Новый рельеф',fn:()=>{build();stat()},when:()=>st.kind==='shield'}],
+    labels:[{t:'Кратер',p:()=>[0,top()+0.8,0],when:()=>!st.cut},{t:'Пепловая колонна',p:()=>[1.5,top()+9,0],when:()=>st.kind==='strato'&&st.erupt},{t:'Зонтик пепла сносит ветер',p:()=>[8,top()+15.5,0],when:()=>st.kind==='strato'&&st.erupt},
+      {t:'Вулканическая молния',p:()=>[flashL.position.x,flashL.position.y,flashL.position.z],warm:1,when:()=>st.bolt>0},
+      {t:'Пирокластический поток',p:()=>st.pyro&&st.front?[st.front[0],gAt(st.front[0],st.front[1])+1.5,st.front[1]]:null,warm:1,when:()=>!!st.pyro},
+      {t:'Лавовый фонтан',p:()=>[0,top()+3,0],warm:1,when:()=>st.kind==='shield'&&st.erupt},
+      {t:'Лава течёт: сверху корка, внутри жидко',p:()=>st.kind==='shield'&&st.front?[st.front[0],st.front[1],st.front[2]]:null,warm:1,when:()=>st.kind==='shield'&&!st.cut},
+      {t:'Застывшая лава — новый камень',p:()=>{if(st.kind!=='shield'||st.newRock==null||st.rockCells<40)return null;const k=st.newRock;return [X(k%N),G[k]+0.3,X(Math.floor(k/N))]},when:()=>!st.thermal},
+      {t:'Магматический очаг',p:()=>st.kind==='strato'?[0,-6.2,0.05]:[0,-2.6,0.05],warm:1,when:()=>st.cut},{t:'Жерло',p:()=>[0.4,st.kind==='strato'?1.5:-1,0.05],warm:1,when:()=>st.cut},
+      {t:'Слои пепла и лавы',p:[5.5,1.2,0.05],when:()=>st.cut&&st.kind==='strato'},{t:'Горячая точка мантии',p:[0,-7.5,0.05],warm:1,when:()=>st.cut&&st.kind==='shield'}],
+    update(dt,t){
+      vent.position.set(0,top()+0.8,0);vent.intensity=st.erupt?(st.kind==='strato'?(st.night?80:30):(st.night?28:14))*(0.75+0.25*Math.sin(t*9)+0.1*Math.sin(t*23)):0;
+      const steps=st.kind==='shield'?2:0;for(let q=0;q<steps;q++)lavaStep(Math.min(dt,0.033));
+      if(st.kind==='shield'){burnTrees(k=>L[k]>0.02&&TT[k]>0.3);updateLava(t)}
+      st.tick+=dt;if(st.tick>0.5){st.tick=0;if(st.dirty){st.dirty=false;updateTerrain(true);recolor()}else if(st.thermal)recolor();if(st.kind==='shield')st.front=lavaFront();stat()}
+      updPlume(dt,t);updBombs(dt);updPyro(dt);
+      if(st.kind==='strato'&&st.erupt){st.boltT-=dt;if(st.boltT<0){st.boltT=0.8+rnd()*2.2;bolt()}}
+      st.bolt=Math.max(0,st.bolt-dt);boltLine.material.opacity=st.bolt>0?1:0;flashL.intensity=st.bolt>0?(st.night?220:80):0;
+      plane.visible=st.cut;
     }};
 }
 
@@ -564,7 +693,7 @@ function renderSide(id){const I=INFO[id],tp=TOPICS.find(t=>t.id===id);
    <div class="row" style="margin-top:10px">${tp.layer?`<button class="btn pri" id="labFind">Найти на глобусе сейчас</button>`:tp.find==='aurora'?`<a class="btn pri" href="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast" target="_blank" rel="noopener">Прогноз сияния (NOAA)</a>`:`<button class="btn pri" id="labFind">Проверить прогноз грозы</button>`}</div>`;
   const lf=$('#labFind');if(lf)lf.onclick=()=>findLive(tp.layer)}
 function renderCtl(){const box=$('#labCtl');if(!box||!cur)return;
-  box.innerHTML=(cur.controls||[]).map((c,i)=>`<button class="btn" data-ci="${i}" aria-pressed="${!!c.get()}">${esc(c.t)}</button>`).join('')+(cur.buttons||[]).map((b,i)=>`<button class="btn${b.pri?' pri':''}" data-bi="${i}"${b.on?` aria-pressed="${!!b.on()}"`:''}>${esc(b.t)}</button>`).join('');
+  box.innerHTML=(cur.controls||[]).map((c,i)=>`<button class="btn" data-ci="${i}" aria-pressed="${!!c.get()}">${esc(c.t)}</button>`).join('')+(cur.buttons||[]).map((b,i)=>b.when&&!b.when()?'':`<button class="btn${b.pri?' pri':''}" data-bi="${i}"${b.on?` aria-pressed="${!!b.on()}"`:''}>${esc(b.t)}</button>`).join('');
   box.onclick=e=>{const c=e.target.closest('[data-ci]'),b=e.target.closest('[data-bi]');if(c){const k=cur.controls[+c.dataset.ci];k.set(!k.get())}if(b)cur.buttons[+b.dataset.bi].fn();renderCtl()}}
 function findLive(layer){
   if(!layer){document.getElementById('t-radar')?.click();toast('Выбери город: если на неделе ожидается гроза или град, пульт покажет предупреждение.');return}
