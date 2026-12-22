@@ -61,6 +61,8 @@ html.hc .top{background:#000}
 .tabs .tb{flex-direction:column;gap:4px;min-height:64px;min-width:74px;padding:6px 8px;font-size:12.5px;font-weight:600}
 .tabs .tb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:900px){.tabs{justify-content:center}.tabs .tb{min-width:96px;font-size:13.5px}}
+@media(max-width:640px){.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:6px;padding:2px 12px 12px}.tabs .tb{min-width:0;min-height:58px;font-size:12px;padding:4px 2px}.tabs .tb svg{width:22px;height:22px}.top .wrap{padding-top:10px;padding-bottom:6px}.brand svg{width:36px;height:36px}}
+#toTop{position:fixed;right:14px;bottom:14px;z-index:40;width:52px;height:52px;border-radius:50%;font-size:22px;padding:0;background:var(--panel2);border:1.5px solid var(--acc);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.4)}
 </style>
 <header class="top">
   <div class="wrap">
@@ -118,6 +120,7 @@ html.hc .gstatus,html.hc .gctl .btn,html.hc .gmode .btn{background:#000}
 .map2d img{width:100%;height:100%;display:block}
 .map2d svg{position:absolute;inset:0;width:100%;height:100%}
 .map2d .mk{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;border:2px solid #fff;padding:0;cursor:pointer}
+.map2d .mk.tl{width:auto;height:auto;padding:1px 5px;border-radius:999px;background:rgba(6,17,23,.85);color:#e2f6f1;font:600 11px Onest,sans-serif;z-index:2}
 .tlab[data-key="Солнечногорск"]{transform:translate(-25%,-110%)}.tlab[data-key="Москва"]{transform:translate(25%,45%)}.tlab[data-key="Тбилиси"]{transform:translate(45%,55%)}.tlab[data-key="Батуми"]{transform:translate(-45%,-55%)}
 .tlab .wi{display:none;margin-right:3px}.z2 .tlab .wi{display:inline}.tlab.home{font-weight:700}
 @media(max-width:600px){.z1 .tlab .c,.tlab.home .c{display:inline}}
@@ -180,19 +183,9 @@ html.hc .tlab{pointer-events:auto;cursor:pointer;background:rgba(6,17,23,.82);co
 .fav .btn{border:0;border-radius:0}
 </style>
 <section id="radar" role="tabpanel" aria-labelledby="t-radar" hidden>
-  <h2 style="font-size:clamp(24px,4vw,34px);margin-bottom:8px">Радар и источники</h2>
-  <p class="mute" style="margin:0 0 16px;max-width:70ch">Где настоящие метеорологи смотрят на шторма. Сайты на английском, но карты понятны и без перевода. Ниже живая погода по любой точке Земли.</p>
-  <div class="src">
-    <a href="https://zoom.earth/" target="_blank" rel="noopener"><b>Zoom Earth</b><span>Живые спутниковые снимки облаков и маршруты активных ураганов. Лучшее место, чтобы увидеть глаз бури.</span></a>
-    <a href="https://www.windy.com/" target="_blank" rel="noopener"><b>Windy</b><span>Анимация ветра, давления, волн и осадков. Можно включить русский язык в настройках.</span></a>
-    <a href="https://www.nhc.noaa.gov/" target="_blank" rel="noopener"><b>NOAA NHC</b><span>Национальный центр ураганов США: официальные прогнозы по Атлантике и востоку Тихого океана.</span></a>
-    <a href="https://open-meteo.com/" target="_blank" rel="noopener"><b>Open-Meteo</b><span>Открытые прогнозы погоды. Отсюда пульт берёт температуру и ветер.</span></a>
-    <a href="https://eonet.gsfc.nasa.gov/" target="_blank" rel="noopener"><b>NASA EONET</b><span>Каталог природных событий NASA: шторма, вулканы, пожары, наводнения.</span></a>
-    <a href="https://earthquake.usgs.gov/earthquakes/map/" target="_blank" rel="noopener"><b>USGS: землетрясения</b><span>Геологическая служба США: карта толчков по всей планете в реальном времени.</span></a>
-    <a href="https://meteoinfo.ru/" target="_blank" rel="noopener"><b>Гидрометцентр России</b><span>Официальные прогнозы и штормовые предупреждения на русском.</span></a>
-  </div>
-
-  <div class="wx">
+  <h2 style="font-size:clamp(24px,4vw,34px);margin-bottom:8px">Погода</h2>
+  <p class="mute" style="margin:0 0 4px;max-width:70ch">Живая погода по любой точке Земли. Ниже — сайты, где настоящие метеорологи смотрят на шторма.</p>
+  <div class="wx" style="margin-top:12px">
     <div class="card">
       <h3 style="font-size:20px;margin-bottom:12px">Живая погода</h3>
       <form id="wxForm" class="row" style="flex-wrap:nowrap" autocomplete="off">
@@ -211,11 +204,24 @@ html.hc .tlab{pointer-events:auto;cursor:pointer;background:rgba(6,17,23,.82);co
       </div>
       <div class="card">
         <p class="lbl">Дневник наблюдений</p>
-        <p class="mute" style="margin:0 0 10px;font-size:15px">Запиши, что видишь за окном. Пульт сам добавит дату и погоду из места, которое открыто слева.</p>
+        <p class="mute" style="margin:0 0 10px;font-size:15px">Запиши, что видишь за окном. Пульт сам добавит дату и погоду из места, которое открыто в «Живой погоде».</p>
         <button class="btn pri" id="wxDiary" style="width:100%">Записать в дневник</button>
       </div>
     </div>
   </div>
+  <details class="card" style="margin-top:16px" id="srcBox">
+    <summary>Где смотрят настоящие метеорологи</summary>
+    <p class="mute" style="margin:4px 0 12px;max-width:70ch">Большинство сайтов на английском, но карты понятны и без перевода.</p>
+    <div class="src">
+    <a href="https://meteoinfo.ru/" target="_blank" rel="noopener"><b>Гидрометцентр России</b><span>Официальные прогнозы и штормовые предупреждения на русском.</span></a>
+    <a href="https://zoom.earth/" target="_blank" rel="noopener"><b>Zoom Earth</b><span>Живые спутниковые снимки облаков и маршруты активных ураганов. Лучшее место, чтобы увидеть глаз бури.</span></a>
+    <a href="https://www.windy.com/" target="_blank" rel="noopener"><b>Windy</b><span>Анимация ветра, давления, волн и осадков. Можно включить русский язык в настройках.</span></a>
+    <a href="https://open-meteo.com/" target="_blank" rel="noopener"><b>Open-Meteo</b><span>Открытые прогнозы погоды. Отсюда пульт берёт температуру и ветер.</span></a>
+    <a href="https://eonet.gsfc.nasa.gov/" target="_blank" rel="noopener"><b>NASA EONET</b><span>Каталог природных событий NASA: шторма, вулканы, пожары, наводнения.</span></a>
+    <a href="https://earthquake.usgs.gov/earthquakes/map/" target="_blank" rel="noopener"><b>USGS: землетрясения</b><span>Геологическая служба США: карта толчков по всей планете в реальном времени.</span></a>
+    <a href="https://www.nhc.noaa.gov/" target="_blank" rel="noopener"><b>NOAA NHC</b><span>Только на английском. Национальный центр ураганов США: официальные прогнозы по Атлантике и востоку Тихого океана.</span></a>
+  </div>
+  </details>
 </section>
 
 <!-- ============ ARCHIVE ============ -->
@@ -250,7 +256,7 @@ html.hc #ovSvg{background:#000}
   <p class="mute" style="margin:0 0 14px;max-width:70ch">Самые знаменитые ураганы, тайфуны и циклоны. Маршруты упрощены по ключевым точкам, цифры округлены. Ветер указан как устойчивый, по оценке за 1 минуту. Нет нужного шторма? Нажми «В Википедии» — найдём любой.</p>
   <form id="arForm" class="row" style="flex-wrap:nowrap" autocomplete="off" role="search">
     <label for="arQ" style="position:absolute;left:-9999px">Поиск по архиву</label>
-    <input class="inp" id="arQ" name="arQ" placeholder="Имя, год, океан или слово: «рекорд», «Флорида», «2005»">
+    <input class="inp" id="arQ" name="arQ" placeholder="Имя, год или слово: «рекорд»">
     <button class="btn" type="button" id="arWiki">В Википедии</button>
     <button class="btn" type="button" id="arClear">Сброс</button>
   </form>
@@ -259,7 +265,7 @@ html.hc #ovSvg{background:#000}
   <p class="lbl" style="margin-top:12px">Сила</p>
   <div class="row" id="fCat" role="group" aria-label="Фильтр по силе"></div>
   <div id="wikiOut" aria-live="polite"></div>
-  <p id="arCount" class="mute" style="margin:14px 0 0" aria-live="polite"></p>
+  <div class="row" style="margin-top:14px;align-items:center;justify-content:space-between"><p id="arCount" class="mute" style="margin:0" aria-live="polite"></p><button class="btn" type="button" id="ovJump">Шторм над моим городом ↓</button></div>
   <div class="cards" id="arCards"></div>
 
   <div class="ov" id="overlay">
@@ -407,6 +413,7 @@ html.hc .ruler .bar{background:#fff}
 
 <footer class="wrap mute" style="padding-bottom:32px;font-size:14px">Данные: NASA EONET, USGS, Open-Meteo. Архивные цифры: NOAA, JMA, JTWC и метеослужбы стран, округлённо. Текстура Земли: NASA Blue Marble. Снимки штормов и статьи: Википедия.</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="btn" id="toTop" hidden aria-label="Наверх">↑</button>
 
 <script src="storms2.js"></script>
 <script src="lab.js"></script>
@@ -444,7 +451,7 @@ const CATCOL={'-1':'#6ec6ff',0:'#38e2c6',1:'#ffe066',2:'#ffb347',3:'#ff7b39',4:'
 const catName=c=>c>=1?`Категория ${c}`:c===0?'Тропический шторм':'Депрессия';
 
 /* ======== archive data ======== */
-const OCEANS={atl:'Атлантика',epac:'Тихий, восток',wpac:'Тихий, запад',nio:'Индийский, север',south:'Южное полушарие'};
+const OCEANS={atl:'Атлантика',epac:'Тихий, восток',wpac:'Тихий, запад',nio:'Индийский, север',south:'Южное полушарие',med:'Средиземное море'};
 const STORMS=[
 {id:'katrina',name:'Катрина',en:'Katrina',year:2005,type:'Ураган',ocean:'atl',wind:280,pres:902,dates:'23–31 августа 2005',place:'Багамы, Флорида, Луизиана',
  radii:{gale:370,hurr:165,eye:40},tags:'новый орлеан нагон дамбы сша',
@@ -454,7 +461,7 @@ const STORMS=[
 {id:'haiyan',name:'Хайян',en:'Haiyan (Yolanda)',year:2013,type:'Тайфун',ocean:'wpac',wind:315,pres:895,dates:'3–11 ноября 2013',place:'Филиппины, Вьетнам',
  radii:{gale:300,hurr:90,eye:15},tags:'филиппины таклобан рекорд суша',
  story:'Обрушился на Филиппины на самом пике силы. Это один из сильнейших тропических циклонов при выходе на сушу за всю историю наблюдений. В городе Таклобан нагон поднял воду на 5–6 метров, погибли более 6000 человек.',
- sci:['Тайфун и ураган — одно и то же явление. Название зависит только от места: к западу от линии перемены дат в Тихом океане это тайфун, в Атлантике ураган, в Индийском океане циклон.','Узкий залив перед Таклобаном сработал как воронка: зажатая берегами вода поднималась выше, чем в открытом море.'],
+ sci:['Тайфун и ураган — одно и то же явление. Название зависит только от места: на северо-западе Тихого океана это тайфун, в Атлантике и на северо-востоке Тихого океана ураган, в Индийском океане и южнее экватора циклон.','Узкий залив перед Таклобаном сработал как воронка: зажатая берегами вода поднималась выше, чем в открытом море.'],
  trk:[[6.1,152.2],[6.5,147.5],[7.2,142.5],[8.2,137.2],[9.6,132.0],[10.4,128.0],[11.0,125.7],[11.2,124.0],[11.5,121.8],[12.0,119.5],[13.5,116.0],[15.0,113.0],[17.5,109.5],[20.4,107.2],[22.5,107.5]],peak:5},
 {id:'patricia',name:'Патрисия',en:'Patricia',year:2015,type:'Ураган',ocean:'epac',wind:345,pres:872,dates:'20–24 октября 2015',place:'Тихоокеанское побережье Мексики',
  radii:{gale:220,hurr:55,eye:11},tags:'рекорд ветер мексика быстрая интенсификация',
@@ -630,7 +637,7 @@ function flatApply(){const z=$('#zoomer');if(!z)return;setZoom(flat.scale>=4?0.6
 function drawFlat(ms){
   const pathsSvg=ms.filter(m=>m.path).map(m=>{let segs=[[]];m.path.forEach((p,i)=>{if(i&&Math.abs(p[1]-m.path[i-1][1])>180)segs.push([]);segs[segs.length-1].push(`${(p[1]+180).toFixed(2)},${(90-p[0]).toFixed(2)}`)});return segs.map(s=>`<polyline points="${s.join(' ')}" fill="none" stroke="${m.color}" stroke-width="0.6" vector-effect="non-scaling-stroke" style="stroke-width:3px"/>`).join('')}).join('');
   $('#flatSvg').innerHTML=pathsSvg;
-  $('#flatMk').innerHTML=ms.map((m,i)=>`<button class="mk" data-i="${i}" aria-label="${esc(m.title)}" style="left:${(m.lng+180)/3.6}%;top:${(90-m.lat)/1.8}%;background:${m.color}"></button>`).join('');
+  $('#flatMk').innerHTML=ms.map((m,i)=>m.kind==='temp'?`<button class="mk tl" data-i="${i}" aria-label="${esc(m.title)}" style="left:${(m.lng+180)/3.6}%;top:${(90-m.lat)/1.8}%;border-color:${m.color}">${esc(m.t)}</button>`:`<button class="mk" data-i="${i}" aria-label="${esc(m.title)}" style="left:${(m.lng+180)/3.6}%;top:${(90-m.lat)/1.8}%;background:${m.color}"></button>`).join('');
   $('#flatMk').onclick=e=>{const b=e.target.closest('.mk');if(b)select(ms[+b.dataset.i])};
 }
 
@@ -646,8 +653,9 @@ function refresh(){
   renderList(ms);renderLayerBtns();
 }
 function renderList(ms){
-  const sorted=[...ms].sort((a,b)=>(b.rank||0)-(a.rank||0));
-  $('#listTitle').textContent=`События на глобусе: ${ms.length}`;
+  const small=ms.filter(m=>m.kind==='quake'&&m.mag<5).length;
+  const sorted=[...ms].filter(m=>!(m.kind==='quake'&&m.mag<5)).sort((a,b)=>(b.rank||0)-(a.rank||0));
+  $('#listTitle').textContent=`События на глобусе: ${ms.length}`+(small?`. В списке не показаны слабые землетрясения (меньше M5): ${small}, они есть на глобусе.`:'');
   $('#evList').innerHTML=sorted.length?sorted.slice(0,80).map(m=>`<button class="btn" data-id="${esc(m.uid||m.id)}"><span class="dot" style="background:${m.color}"></span><span>${esc(m.title)}<br><span class="mute" style="font-size:13px">${esc(m.sub||'')}</span></span></button>`).join('')
    :`<p class="mute" style="margin:0">Сейчас здесь пусто. Включи другие слои или переключись на «Архив».</p>`;
   $('#evList').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const m=ms.find(x=>(x.uid||x.id)===b.dataset.id);if(m)select(m)};
@@ -676,6 +684,30 @@ function setStatus(t){$('#gStatus').textContent=t}
 /* live data */
 const TR=[[/Super Typhoon/i,'Супертайфун'],[/Typhoon/i,'Тайфун'],[/Hurricane/i,'Ураган'],[/Tropical Cyclone/i,'Тропический циклон'],[/Tropical Storm/i,'Тропический шторм'],[/Tropical Depression/i,'Тропическая депрессия'],[/Cyclone/i,'Циклон'],[/Storm/i,'Шторм']];
 const ruStorm=t=>{for(const [r,v] of TR)if(r.test(t))return t.replace(r,v);return t};
+/* перевод мест из USGS и NASA: «76 km SSW of Ende, Indonesia» → «76 км к юго-юго-западу от Ende, Индонезия» */
+const PLACE_RU={'Japan':'Япония','Indonesia':'Индонезия','Russia':'Россия','Alaska':'Аляска','Turkey':'Турция','Türkiye':'Турция','Mexico':'Мексика','Guatemala':'Гватемала','Nicaragua':'Никарагуа','Chile':'Чили','Peru':'Перу','Ecuador':'Эквадор','Colombia':'Колумбия','Argentina':'Аргентина','Bolivia':'Боливия','Philippines':'Филиппины','Papua New Guinea':'Папуа — Новая Гвинея','Vanuatu':'Вануату','Tonga':'Тонга','Fiji':'Фиджи','New Zealand':'Новая Зеландия','Australia':'Австралия','China':'Китай','Taiwan':'Тайвань','India':'Индия','Iran':'Иран','Afghanistan':'Афганистан','Pakistan':'Пакистан','Nepal':'Непал','Myanmar':'Мьянма','Greece':'Греция','Italy':'Италия','Iceland':'Исландия','Portugal':'Португалия','Spain':'Испания','Tanzania':'Танзания','Ethiopia':'Эфиопия','Kenya':'Кения','Congo':'Конго','Democratic Republic of the Congo':'ДР Конго','Hawaii':'Гавайи','California':'Калифорния','Canada':'Канада','United States':'США','USA':'США','Northern Mariana Islands':'Северные Марианские острова','Guam':'Гуам','Solomon Islands':'Соломоновы острова','Samoa':'Самоа','American Samoa':'Американское Самоа','New Caledonia':'Новая Каледония','Kermadec Islands':'острова Кермадек','South Sandwich Islands':'Южные Сандвичевы острова','Aleutian Islands':'Алеутские острова','Rat Islands':'Крысьи острова','Kuril Islands':'Курильские острова','Kamchatka':'Камчатка','Hokkaido':'Хоккайдо','Honshu':'Хонсю','Kyushu':'Кюсю','Ryukyu Islands':'острова Рюкю','Izu Islands':'острова Идзу','Bonin Islands':'острова Огасавара','Easter Island':'остров Пасхи','Mid-Atlantic Ridge':'Срединно-Атлантический хребет','Africa':'Африка','Caribbean Sea':'Карибское море','Puerto Rico':'Пуэрто-Рико','Dominican Republic':'Доминиканская Республика','Haiti':'Гаити','Cuba':'Куба','Jamaica':'Ямайка','Venezuela':'Венесуэла','Brazil':'Бразилия','Honduras':'Гондурас','El Salvador':'Сальвадор','Costa Rica':'Коста-Рика','Panama':'Панама','Madagascar':'Мадагаскар','Mozambique':'Мозамбик','South Africa':'ЮАР','Egypt':'Египет','Libya':'Ливия','Algeria':'Алжир','Morocco':'Марокко','Kazakhstan':'Казахстан','Kyrgyzstan':'Киргизия','Tajikistan':'Таджикистан','Georgia':'Грузия','Armenia':'Армения','Azerbaijan':'Азербайджан','Mongolia':'Монголия','South Korea':'Южная Корея','North Korea':'КНДР','Vietnam':'Вьетнам','Thailand':'Таиланд','Malaysia':'Малайзия','Sri Lanka':'Шри-Ланка','Bangladesh':'Бангладеш','Iraq':'Ирак','Syria':'Сирия','Saudi Arabia':'Саудовская Аравия','Yemen':'Йемен','Oman':'Оман','Ukraine':'Украина','Romania':'Румыния','Bulgaria':'Болгария','Serbia':'Сербия','Albania':'Албания','Croatia':'Хорватия','France':'Франция','Germany':'Германия','Norway':'Норвегия','Svalbard':'Шпицберген','Greenland':'Гренландия','Antarctica':'Антарктида','Severo-Kuril’sk':'Северо-Курильск',"Severo-Kuril'sk":'Северо-Курильск','Ossora':'Оссора','Vilyuchinsk':'Вилючинск','Petropavlovsk-Kamchatsky':'Петропавловск-Камчатский','Ust’-Kamchatsk Staryy':'Усть-Камчатск','Kurilsk':'Курильск','Oregon':'Орегон','Nevada':'Невада','Washington':'Вашингтон','Texas':'Техас','Oklahoma':'Оклахома','Montana':'Монтана','Idaho':'Айдахо','Utah':'Юта','Wyoming':'Вайоминг','Puerto Rico region':'район Пуэрто-Рико','region':'район'};
+const DIR_RU={N:'северу',S:'югу',E:'востоку',W:'западу',NE:'северо-востоку',NW:'северо-западу',SE:'юго-востоку',SW:'юго-западу',NNE:'северо-северо-востоку',NNW:'северо-северо-западу',SSE:'юго-юго-востоку',SSW:'юго-юго-западу',ENE:'востоку-северо-востоку',ESE:'востоку-юго-востоку',WNW:'западу-северо-западу',WSW:'западу-юго-западу'};
+const VOLC_RU={'Etna':'Этна','Stromboli':'Стромболи','Kilauea':'Килауэа','Sheveluch':'Шивелуч','Bezymianny':'Безымянный','Klyuchevskoy':'Ключевская Сопка','Karymsky':'Карымский','Krasheninnikov':'Крашенинникова','Chikurachki':'Чикурачки','Ebeko':'Эбеко','Krakatau':'Кракатау','Merapi':'Мерапи','Semeru':'Семеру','Fuego':'Фуэго','Popocatepetl':'Попокатепетль','Mayon':'Майон','Kanlaon':'Канлаон','Sakurajima':'Сакурадзима','Aira':'Аира (Сакурадзима)','Yasur':'Ясур','Masaya':'Масая','Sabancaya':'Сабанкая','Reventador':'Ревентадор','Sangay':'Сангай','Santa Maria':'Санта-Мария','Ibu':'Ибу','Dukono':'Дуконо','Marapi':'Марапи','Lewotobi':'Левотоби','Lewotolok':'Левотолок','Manam':'Манам','Langila':'Лангила','Ambae':'Амбаэ','Telica':'Телика','Suwanosejima':'Суваносэдзима','Kikai':'Кикай','Whakaari/White Island':'Уайт-Айленд (Факаари)','Nevados del Chillan':'Невадос-де-Чильян','Puracé':'Пурасе','Karangtang':'Карангетанг','Tengger Caldera':'кальдера Тенггер (Бромо)','Erta Ale':'Эрта-Але','Nyiragongo':'Ньирагонго','Taal':'Тааль','Great Sitkin':'Грейт-Ситкин','Shishaldin':'Шишалдин','Fagradalsfjall':'Фаградальсфьядль','Sundhnukur':'Сундхнукур','Reykjanes':'Рейкьянес'};
+const ruName=s=>{s=String(s||'').trim();return PLACE_RU[s]||s};
+function ruPlace(p){
+  p=String(p||'').trim();if(!p)return '';
+  let m=p.match(/^(\d+)\s*km\s+([NSEW]{1,3})\s+of\s+(.+)$/i);
+  if(m)return `${m[1]} км к ${DIR_RU[m[2].toUpperCase()]||m[2]} от города ${ruPlace(m[3])}`;
+  m=p.match(/^(.+?)\s+region$/i);if(m)return `район: ${ruPlace(m[1])}`;
+  const parts=p.split(/,\s*/);if(parts.length>1)return parts.map(ruPlace).join(', ');
+  m=p.match(/^(north|south|east|west|northeast|northwest|southeast|southwest) of (.+)$/i);
+  if(m)return `${ruPlace(m[2])} (к ${DIR_RU[{north:'N',south:'S',east:'E',west:'W',northeast:'NE',northwest:'NW',southeast:'SE',southwest:'SW'}[m[1].toLowerCase()]]})`;
+  m=p.match(/^(?:off|near) the coast of (.+)$/i);if(m)return `${ruPlace(m[1])} (у берега)`;
+  m=p.match(/^(northern|southern|eastern|western|central)\s+(.+)$/i);
+  if(m)return `${ruPlace(m[2])} (${{northern:'север',southern:'юг',eastern:'восток',western:'запад',central:'центр'}[m[1].toLowerCase()]})`;
+  return ruName(p);
+}
+function ruEvent(title){ /* «Etna Volcano, Italy» → «Этна, Италия»; «Wildfire - X, Chile» → «X, Чили» */
+  let t=String(title||'').replace(/^(Wildfires?|Prescribed Fire|Fire|Floods?|Flooding)\s*[-–:]\s*/i,'').replace(/\s+Volcano\b/i,'').replace(/\s+(Wildfire|Fire|Complex Fire|Floods?|Flooding)\b/i,'');
+  const parts=t.split(/,\s*/);const head=parts.shift();
+  const h=VOLC_RU[head]||ruPlace(head);
+  return [h,...parts.map(ruPlace)].join(', ');
+}
 const when=d=>{try{return new Date(d).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}catch(e){return d}};
 function center(g){if(!g)return null;if(g.type==='Point')return [g.coordinates[1],g.coordinates[0]];if(g.type==='Polygon'&&g.coordinates[0]){const r=g.coordinates[0];let a=0,b=0;r.forEach(p=>{b+=p[0];a+=p[1]});return [a/r.length,b/r.length]}return null}
 const KIND={volcano:['Вулкан','#ff4d6d'],fire:['Пожар','#ff7b39'],flood:['Наводнение','#6ec6ff']};
@@ -690,9 +722,9 @@ async function loadLive(){
      lines:[['Статус','активен'],['Последние данные',when(g.date)],...(kmh?[['Ветер',`${fmt(kmh)} км/ч (${fmt(kt)} узл.)`]]:[]),['Точек маршрута',String(gs.length)]],
      summary:'Данные NASA EONET. Линия показывает, где шторм уже прошёл. Самую свежую картинку смотри на Zoom Earth.',path:gs.length>1?gs.map(x=>[x.coordinates[1],x.coordinates[0]]):null}}).filter(Boolean)}).catch(e=>{liveErr.push('шторма')}),
    ...['volcanoes:volcano:40','wildfires:fire:60','floods:flood:40'].map(s=>{const [cat,k,lim]=s.split(':');return eonet(cat,lim).then(evs=>{live[k]=evs.map(e=>{const gs=e.geometry||[];const g=gs[gs.length-1];const p=center(g);if(!p)return null;
-     return {kind:k,uid:e.id,lat:p[0],lng:p[1],color:KIND[k][1],size:0.35,alt:0.012,rank:k==='volcano'?50:10,title:`${KIND[k][0]}: ${e.title}`,sub:`${KIND[k][0]} · NASA EONET`,lines:[['Последние данные',when(g.date)]],summary:''}}).filter(Boolean)}).catch(()=>liveErr.push(KIND[k][0].toLowerCase()))}),
+     return {kind:k,uid:e.id,lat:p[0],lng:p[1],color:KIND[k][1],size:0.35,alt:0.012,rank:k==='volcano'?50:10,title:`${KIND[k][0]}: ${ruEvent(e.title)}`,sub:`${KIND[k][0]} · NASA EONET`,lines:[['Последние данные',when(g.date)]],summary:''}}).filter(Boolean)}).catch(()=>liveErr.push(KIND[k][0].toLowerCase()))}),
    getJSON('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson').then(d=>{live.quake=(d.features||[]).map(f=>{const m=f.properties.mag||0;const c=f.geometry.coordinates;
-     return {kind:'quake',uid:f.id,lat:c[1],lng:c[0],color:m>=6?'#ff4d6d':'#ffd166',size:0.15+Math.max(0,m-4)*0.18,alt:0.01+Math.max(0,m-4)*0.02,rank:m*10,title:`Землетрясение M${m.toFixed(1)}`,sub:f.properties.place||'',
+     return {kind:'quake',mag:m,uid:f.id,lat:c[1],lng:c[0],color:m>=6?'#ff4d6d':'#ffd166',size:0.15+Math.max(0,m-4)*0.18,alt:0.01+Math.max(0,m-4)*0.02,rank:m*10,title:`Землетрясение M${m.toFixed(1)}`,sub:ruPlace(f.properties.place||''),
      lines:[['Магнитуда',m.toFixed(1)],['Глубина',fmt(c[2])+' км'],['Время',when(f.properties.time)]],summary:m>=6?'Сильное землетрясение: такое ощущается на сотни километров.':'Умеренный толчок. Каждый шаг магнитуды — примерно в 32 раза больше энергии.'}})}).catch(()=>liveErr.push('землетрясения')),
    loadTemps()
   ];
@@ -749,7 +781,7 @@ $('#wxForm').addEventListener('submit',async e=>{e.preventDefault();const q=$('#
     $('#wxOut').onclick=ev=>{const b=ev.target.closest('[data-g]');if(b){const x=r[+b.dataset.g];$('#wxOut').onclick=null;weather(x.name,x.latitude,x.longitude)}};
   }catch(err){offlineWx()}
 });
-function offlineWx(){$('#wxOut').innerHTML='<p>Нет связи с Open-Meteo. Проверь интернет. Если пульт открыт по ссылке claude.ai, живые данные там отключены, открой HTML-файл.</p>'}
+function offlineWx(){$('#wxOut').innerHTML='<p>Нет связи с сервисом погоды Open-Meteo. Проверь интернет и попробуй ещё раз.</p>'}
 const dirName=d=>['северный','северо-восточный','восточный','юго-восточный','южный','юго-западный','западный','северо-западный'][Math.round(d/45)%8];
 let lastWx=null;
 async function weather(name,lat,lon){
@@ -757,7 +789,7 @@ async function weather(name,lat,lon){
   try{
     const d=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_gusts_10m_max&timezone=auto&forecast_days=7`);
     const c=d.current,dl=d.daily;lastWx={name,lat,lon};emit('wx:'+name);
-    const t=v=>(v>0?'+':'')+Math.round(v)+'°';
+    const t=v=>{const r=Math.round(v);return (r>0?'+':r<0?'−':'')+Math.abs(r)+'°'};
     const danger=dl.weather_code.map((w,i)=>({w,i})).filter(x=>x.w>=95||dl.wind_gusts_10m_max[x.i]>=72);
     const days=dl.time.map((dt,i)=>{const dd=new Date(dt+'T12:00');return `<div><b>${dd.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric'})}</b><br>${t(dl.temperature_2m_max[i])} / ${t(dl.temperature_2m_min[i])}<br><span class="mute">${esc(WMO[dl.weather_code[i]]||'')}</span><br><span class="mute">порывы ${fmt(dl.wind_gusts_10m_max[i])} км/ч</span></div>`}).join('');
     $('#wxOut').innerHTML=`<p class="lbl">${esc(name)} · ${Number(lat).toFixed(2)}, ${Number(lon).toFixed(2)}</p>
@@ -819,6 +851,7 @@ async function wikiOpen(lang,title){
     $('#wDiary').onclick=()=>window.DIARY&&DIARY.compose({tag:d.title,text:''});
   }catch(e){box.innerHTML='<p>Статья не загрузилась. Попробуй ещё раз.</p>'}
 }
+$('#ovJump').onclick=()=>$('#overlay').scrollIntoView({behavior:'smooth',block:'start'});
 $('#arClear').onclick=()=>{$('#wikiOut').innerHTML='';$('#arQ').value='';arF={o:'all',c:'all'};renderFilters();renderArchive()};
 
 function ptWind(s,i){const n=s.trk.length-1,p=s.peak;if(i<=p)return s.wind*(0.4+0.6*(p?i/p:1));return s.wind*(1-0.62*(i-p)/Math.max(1,n-p))}
@@ -909,7 +942,7 @@ function drawOverlay(){
   $('#ovSvg').innerHTML=`${g}
    <circle r="${s.radii.gale}" fill="#ff8a3d" fill-opacity=".16" stroke="#ff8a3d" stroke-width="${R/150}"/>
    <circle r="${s.radii.hurr}" fill="#ff4d6d" fill-opacity=".28" stroke="#ff4d6d" stroke-width="${R/150}"/>
-   <circle r="${Math.max(s.radii.eye/2,R/120)}" fill="#061117" stroke="#fff" stroke-width="${R/250}"/>
+   ${s.radii.eye?`<circle r="${Math.max(s.radii.eye/2,R/120)}" fill="#061117" stroke="#fff" stroke-width="${R/250}"/>`:`<circle r="${R/120}" fill="#fff"/>`}
    ${cities}
    <text x="${-R+fs*0.6}" y="${R-fs*1.6}" font-size="${fs*0.85}" fill="#ff8a3d">штормовой ветер</text>
    <text x="${-R+fs*0.6}" y="${R-fs*0.6}" font-size="${fs*0.85}" fill="#ff4d6d">ураганный ветер</text>`;
@@ -917,9 +950,9 @@ function drawOverlay(){
   const names=inside.map(x=>x[0]);
   $('#ovText').innerHTML=`<p style="margin:0 0 8px"><b>${esc(s.type)} ${esc(s.name)}</b> с центром в точке «${esc(ov.cname)}»:</p>
    <ul style="margin:0;padding-left:20px">
-   <li>ураганный ветер (от 119 км/ч) — радиус около ${fmt(s.radii.hurr)} км;</li>
-   <li>штормовой ветер (от 63 км/ч) — радиус около ${fmt(s.radii.gale)} км;</li>
-   <li>глаз бури — около ${fmt(s.radii.eye)} км в поперечнике.</li></ul>
+   <li>${s.radii.hurr?`ураганный ветер (от 119 км/ч) — радиус около ${fmt(s.radii.hurr)} км;`:'ураганного ветра (от 119 км/ч) у этого шторма не было;'}</li>
+   <li>штормовой ветер (от 63 км/ч) — радиус около ${fmt(s.radii.gale)} км${s.radii.eye?';':'.'}</li>
+   ${s.radii.eye?`<li>глаз бури — около ${fmt(s.radii.eye)} км в поперечнике.</li>`:''}</ul>
    <p style="margin:10px 0 0">${names.length?`Штормовой ветер накрыл бы: ${esc(names.slice(0,12).join(', '))}${names.length>12?' и ещё '+(names.length-12):''}.`:'Даже соседние города остались бы почти без штормового ветра: этот шторм очень компактный.'}</p>
    <p class="mute" style="margin:8px 0 0;font-size:14px">Размеры примерные, у настоящих штормов зона ветра несимметрична.</p>`;
 }
@@ -993,7 +1026,7 @@ $('#wVal').addEventListener('input',renderWind);
 const num=v=>{const n=parseFloat(String(v).replace(',','.').replace(/\s/g,''));return isFinite(n)?n:null};
 const toKmh=()=>{const n=num($('#wVal').value);return n==null?null:n*WU[wUnit][1]};
 const BEAU=[[0.3,'Штиль: дым поднимается прямо вверх.'],[1.6,'Тихий ветер: дым слегка отклоняется.'],[3.4,'Лёгкий ветер: шелестят листья, чувствуешь его лицом.'],[5.5,'Слабый ветер: флаги развеваются, листья всё время в движении.'],[8,'Умеренный: поднимается пыль и бумажки, качаются ветки.'],[10.8,'Свежий: качаются тонкие деревья, на воде барашки.'],[13.9,'Сильный: гудят провода, трудно держать зонт.'],[17.2,'Крепкий: качаются целые деревья, идти против ветра тяжело.'],[20.8,'Шторм (8 баллов): ломаются ветки, почти невозможно идти.'],[24.5,'Сильный шторм: срывает черепицу и ломает слабые конструкции.'],[28.5,'Жестокий шторм: вырывает деревья с корнем. На суше бывает редко.'],[32.7,'Очень жестокий шторм: большие разрушения.'],[1e9,'Ураган (12 баллов по Бофорту): начинается шкала ураганов.']];
-function meaning(kmh){kmh=Math.round(kmh);const ms=kmh/3.6;if(kmh>=252)return 'Ураган 5 категории: устоят только самые прочные здания. Как ехать на крыше машины, мчащейся по шоссе в 2,5 раза быстрее разрешённого.';if(kmh>=209)return 'Ураган 4 категории: рушатся стены и крыши, вырваны почти все деревья.';if(kmh>=178)return 'Ураган 3 категории: сильно повреждает дома, без света и воды можно остаться на недели.';if(kmh>=119)return 'Ураган 1–2 категории: срывает кровлю, валит деревья и столбы.';return BEAU.find(b=>ms<b[0])[1]}
+function meaning(kmh){kmh=Math.round(kmh);const ms=kmh/3.6;if(kmh>=252)return 'Ураган 5 категории: устоят только самые прочные здания. Как ехать на крыше машины, мчащейся по шоссе в 2,3 раза быстрее разрешённых 110 км/ч.';if(kmh>=209)return 'Ураган 4 категории: рушатся стены и крыши, вырваны почти все деревья.';if(kmh>=178)return 'Ураган 3 категории: сильно повреждает дома, без света и воды можно остаться на недели.';if(kmh>=119)return 'Ураган 1–2 категории: срывает кровлю, валит деревья и столбы.';return BEAU.find(b=>ms<b[0])[1]}
 function ruler(el,min,max,val,marks){
   const pos=v=>Math.max(0,Math.min(100,(v-min)/(max-min)*100));
   el.innerHTML=`<div class="bar"></div>${marks.map((m,i)=>`<span class="m ${i%2?'dn':'up'}${m[2]?' mid':''}" style="left:${pos(m[0])}%">${esc(m[1])}</span>`).join('')}${val!=null?`<span class="ptr" style="left:${pos(val)}%"></span>`:''}`;
@@ -1038,13 +1071,13 @@ function renderP(){
 renderFilters();renderArchive();renderOvBtns();renderSim();renderWind();renderP();
 window.SP={emit,weather,STORMS,ARTEM,go,select,store,esc,fmt,toast,norm,sscat,catName,CATCOL,OCEANS,getJSON,WMO,EARTH,simCalc,sim,renderSim,get lastWx(){return lastWx},get live(){return live}};
 go(location.hash.slice(1)||'globe',true);
+{const tt=$('#toTop');addEventListener('scroll',()=>{tt.hidden=scrollY<1200},{passive:true});tt.onclick=()=>scrollTo({top:0,behavior:'smooth'})}
 }
 </script>
 <script src="diary.js"></script>
 <script src="sim2.js"></script>
 <script src="quiz2.js"></script>
 <script src="holiday.js"></script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>
 (function(){
   if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(r){r.update()}).catch(function(){})});
@@ -1054,7 +1087,7 @@ go(location.hash.slice(1)||'globe',true);
   addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;b.hidden=false});
   b.addEventListener('click',function(){
     if(dp){dp.prompt();dp.userChoice.finally(function(){dp=null;b.hidden=true})}
-    else hint('Нажми кнопку «Поделиться» внизу Safari, затем «На экран "Домой"». Иконка пульта появится рядом с другими приложениями.');
+    else hint('Нажми кнопку «Поделиться» (в Safari внизу, в Chrome рядом с адресом), затем «На экран "Домой"». Иконка пульта появится рядом с другими приложениями.');
   });
   if(!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent))b.hidden=false;
   addEventListener('appinstalled',function(){b.hidden=true;hint('Готово! Пульт теперь открывается с главного экрана.')});

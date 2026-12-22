@@ -21,7 +21,7 @@ host.innerHTML=`<div class="card" style="margin-top:16px">
   <div><canvas id="stC" width="${W}" height="${H}" aria-label="Карта Атлантики с ураганом"></canvas>
    <div class="row" style="margin-top:10px"><span class="lbl" style="margin:0">Где начать:</span><span id="stStarts" class="row"></span></div></div>
   <div>
-   <div class="row"><button class="btn pri" id="stGo">Запустить</button><button class="btn" id="stSst" aria-pressed="false">Тёплая вода</button><button class="btn" id="stSpd" aria-pressed="false">Быстрее ×3</button></div>
+   <div class="row"><button class="btn pri" id="stGo">Запустить</button><button class="btn" id="stSst" aria-pressed="false">Карта воды</button><button class="btn" id="stSpd" aria-pressed="false">Быстрее ×3</button></div>
    <div class="pad" role="group" aria-label="Подтолкнуть шторм"><span></span><button class="btn" data-d="0,1" aria-label="Толкнуть на север">↑</button><span></span><button class="btn" data-d="-1,0" aria-label="Толкнуть на запад">←</button><button class="btn" data-d="0,0" aria-label="Не толкать">•</button><button class="btn" data-d="1,0" aria-label="Толкнуть на восток">→</button><span></span><button class="btn" data-d="0,-1" aria-label="Толкнуть на юг">↓</button><span></span></div>
    <div class="hud" aria-live="polite"><div><b id="hW">—</b><span>ветер, км/ч</span></div><div><b id="hC">—</b><span>категория</span></div><div><b id="hT">—</b><span>вода под штормом</span></div><div><b id="hD">—</b><span>прожил</span></div></div>
    <p id="hMsg" style="margin:12px 0 0"></p>
@@ -31,7 +31,7 @@ host.innerHTML=`<div class="card" style="margin-top:16px">
 const cv=host.querySelector('#stC'),cx=cv.getContext('2d');
 const $=s=>host.querySelector(s);
 let bg=null,mask=null,heat=null,visible=false,raf=0,lastT=0;
-const STARTS=[['Острова Зелёного Мыса',13,-25],['Восточные Карибы',14,-58],['Мексиканский залив',23,-90]];
+const STARTS=[['Кабо-Верде',13,-25],['Восточные Карибы',14,-58],['Мексиканский залив',23,-90]];
 let startI=0;
 $('#stStarts').innerHTML=STARTS.map((s,i)=>`<button class="btn" data-s="${i}" aria-pressed="${i===0}" style="min-height:44px">${s[0]}</button>`).join('');
 /* модель воды (типичный сентябрь) */
@@ -56,7 +56,7 @@ function buildHeat(){const c=document.createElement('canvas');c.width=W/5;c.heig
 let S=null,push=[0,0],target=null,speed=1,run=false;
 function reset(){const s=STARTS[startI];S={lat:s[1],lon:s[2],v:55,h:0,trk:[[s[1],s[2],55]],max:55,land:[],dead:false,msg:''};target=null;push=[0,0];run=false;$('#stGo').textContent='Запустить';hud();draw()}
 function steer(lat){if(lat<22)return [-19,3.5];if(lat<29){const f=(lat-22)/7;return [-19+f*22,3.5+f*9]}return [12+Math.min(18,(lat-29)*1.6),11]}
-const PLACES=[['Флорида',24.5,31,-87.5,-80],['побережье США',29,45,-82,-66],['Кубу',19.8,23.3,-85,-74],['остров Гаити',17.5,20.3,-74.6,-68.2],['Пуэрто-Рико',17.9,18.6,-67.3,-65.5],['Ямайку',17.6,18.6,-78.5,-76],['Юкатан',17.5,21.6,-91,-86.7],['Мексику',14,30,-100,-91],['Центральную Америку',7,17.5,-92,-77],['Африку',5,35,-17.5,-10],['Канаду',43,50,-70,-52],['Багамы',21,27.3,-80,-72.5]];
+const PLACES=[['Флориду',24.5,31,-87.5,-80],['побережье США',29,45,-82,-66],['Кубу',19.8,23.3,-85,-74],['остров Гаити',17.5,20.3,-74.6,-68.2],['Пуэрто-Рико',17.9,18.6,-67.3,-65.5],['Ямайку',17.6,18.6,-78.5,-76],['Юкатан',17.5,21.6,-91,-86.7],['Мексику',14,30,-100,-91],['Центральную Америку',7,17.5,-92,-77],['Африку',5,35,-17.5,-10],['Канаду',43,50,-70,-52],['Багамы',21,27.3,-80,-72.5]];
 function placeName(lat,lon){const p=PLACES.find(p=>lat>=p[1]&&lat<=p[2]&&lon>=p[3]&&lon<=p[4]);return p?p[0]:'сушу'}
 function step(dt){ /* dt в часах */
   const [bu,bv]=steer(S.lat);let pu=push[0]*14,pv=push[1]*14;
@@ -79,7 +79,7 @@ function step(dt){ /* dt в часах */
 function hud(){if(!S)return;const t=sst(S.lat,S.lon),land=isLand(S.lat,S.lon);const c=sscat(S.v);
   $('#hW').textContent=fmt(S.v);$('#hC').textContent=c>=1?c+'-я':c===0?'шторм':'депрессия';$('#hC').style.color=CATCOL[c];
   $('#hT').textContent=land?'суша':fmt(t,1)+' °C';$('#hD').textContent=fmt(S.h/24,1)+' сут.';
-  $('#hMsg').textContent=S.msg||'Нажми «Запустить». Подсказка: ищи тёплую воду (кнопка «Тёплая вода») и держись подальше от суши.';
+  $('#hMsg').textContent=S.msg||'Нажми «Запустить». Подсказка: ищи тёплую воду (кнопка «Карта воды» покажет, где она) и держись подальше от суши.';
   const b=store.get('steerBest',null);$('#hRec').textContent=b?`Твой рекорд: ${fmt(b.days,1)} сут., ${fmt(b.max)} км/ч в пике.`:''}
 function draw(now){
   cx.clearRect(0,0,W,H);

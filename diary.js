@@ -5,7 +5,7 @@ const {esc,fmt,toast,store,getJSON,WMO,go,norm}=SP;
 const $=s=>document.querySelector(s);
 const sec=document.getElementById('diary');if(!sec)return;
 const APP='https://qfilters-cpu.github.io/stormpult/';
-const PLACES=[['Солнечногорск',56.18,36.98],['Москва',55.76,37.62],['Зеленоград',55.99,37.21],['Батуми',41.64,41.63]];
+const PLACES=[['Солнечногорск',56.18,36.98],['Москва',55.76,37.62],['Зеленоград',55.99,37.21],['Батуми, у папы',41.64,41.63]];
 let list=store.get('diary',[]);
 const old=store.get('notes','');
 if(!list.length&&old&&old.trim()){list.push({id:'n'+Date.now(),ts:Date.now(),text:old.trim(),place:'',wx:null});store.set('diary',list);store.set('notes','')}
@@ -70,7 +70,7 @@ function renderForm(){
 $('#dPlaces').onclick=e=>{const b=e.target.closest('[data-pl]');if(!b)return;const n=b.dataset.pl;const c=n?coordsOf(n):null;draft.place=n;draft.lat=c?c[0]:null;draft.lon=c?c[1]:null;renderForm()};
 
 const when=ts=>new Date(ts).toLocaleString('ru-RU',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
-const sgn=v=>(v>0?'+':v<0?'−':'')+fmt(Math.abs(v),1);
+const sgn=v=>{const r=Math.round(v*10)/10;return (r>0?'+':r<0?'−':'')+fmt(Math.abs(r),1)};
 function entText(e){const p=[when(e.ts)+(e.place?' · '+e.place:'')];if(e.wx)p.push(`${sgn(e.wx.t)} °C, ${WMO[e.wx.code]||''}, ветер ${fmt(e.wx.w)} км/ч, давление ${fmt(e.wx.p)} гПа`);if(e.ev)p.push('Событие: '+e.ev.title);if(e.text)p.push(e.text);return p.join('\n')}
 function shareLinks(text){const t=encodeURIComponent(text);return {tg:`https://t.me/share/url?url=${encodeURIComponent(APP)}&text=${t}`,wa:`https://wa.me/?text=${encodeURIComponent(text+'\n'+APP)}`}}
 async function share(text){if(navigator.share){try{await navigator.share({title:'Дневник «Штормового пульта»',text});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(text);toast('Текст скопирован — вставь его в сообщение.')}catch(e){toast('Не получилось поделиться. Попробуй Telegram или WhatsApp.')}}
@@ -128,7 +128,7 @@ $('#dFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const 
 
 window.DIARY={
   show(){renderForm();renderFeed();renderChart()},
-  compose(o){o=o||{};if(!o.place&&o.lat!=null&&o.ev)o.place='Там, где событие';if(o.place){draft.place=o.place;draft.lat=o.lat!=null?o.lat:null;draft.lon=o.lon!=null?o.lon:null;if(draft.lat==null){const c=coordsOf(o.place);if(c){draft.lat=c[0];draft.lon=c[1]}}}
+  compose(o){o=o||{};if(!o.place&&o.lat!=null&&o.ev)o.place=`Точка ${(+o.lat).toFixed(1)}, ${(+o.lon).toFixed(1)}`;if(o.place){draft.place=o.place;draft.lat=o.lat!=null?o.lat:null;draft.lon=o.lon!=null?o.lon:null;if(draft.lat==null){const c=coordsOf(o.place);if(c){draft.lat=c[0];draft.lon=c[1]}}}
     draft.tag=o.tag||'';draft.ev=o.ev||null;go('diary');setTimeout(()=>{$('#dText').value=o.text||'';$('#dForm').scrollIntoView({behavior:'smooth',block:'start'});$('#dText').focus({preventScroll:true})},60)}
 };
 })();

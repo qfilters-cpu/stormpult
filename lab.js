@@ -10,7 +10,8 @@ function loadScript(src){return new Promise((res,rej)=>{const s=document.createE
 /* ---------- стили и разметка ---------- */
 const css=`
 .labtabs{margin:14px 0;display:grid!important;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
-.labtabs .lt{flex-direction:column;gap:6px;aspect-ratio:1/1;min-height:0;padding:6px;font-size:13px;font-weight:600}
+.labtabs .lt{flex-direction:column;gap:6px;aspect-ratio:1/1;min-height:0;padding:6px;font-size:13px;font-weight:600;text-align:center;line-height:1.15;hyphens:auto;overflow-wrap:anywhere}
+@media(max-width:420px){.labtabs{grid-template-columns:repeat(3,minmax(0,1fr))}.labtabs .lt{aspect-ratio:auto;min-height:84px;font-size:12px}}
 .labtabs .lt svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:900px){.labtabs{grid-template-columns:repeat(10,minmax(0,1fr))}}
 .labgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
@@ -88,7 +89,7 @@ const INFO={
  tornado:{title:'Как рождается торнадо',
   intro:'Торнадо — самый быстрый ветер на Земле, но маленький: воронка обычно шириной от десятков до сотен метров. Он опускается из особого грозового облака — суперячейки, которое само медленно вращается.',
   steps:['Тёплый влажный воздух у земли и холодный сухой наверху — атмосфера становится неустойчивой, как пружина.','Ветер внизу и на высоте дует с разной скоростью и в разные стороны, и воздух закручивается горизонтальным валом.','Мощный восходящий поток грозы поднимает этот вал и ставит вертикально — облако начинает вращаться. Это мезоциклон.','Вращение сжимается и ускоряется, как фигуристка, прижавшая руки, и из облака опускается воронка.','Когда воронка касается земли, это уже торнадо. Он поднимает облако обломков и пыли.'],
-  facts:['Силу торнадо оценивают по шкале Фудзиты (EF0–EF5) — по разрушениям, потому что приборы редко переживают встречу с воронкой.','Больше всего торнадо в США, на Великих равнинах. Это место называют «Аллеей торнадо».','Торнадо бывают и в России: в 1984 году под Ивановом прошли сильнейшие смерчи в истории страны.','Над водой торнадо называют смерчем. Летом их нередко видно у побережья Чёрного моря, в том числе у Сочи и Батуми.','Радар видит торнадо по «крючку» на краю грозы и по ветру, который в соседних точках дует в противоположные стороны.']},
+  facts:['Силу торнадо оценивают по шкале Фудзиты (EF0–EF5) — по разрушениям, потому что приборы редко переживают встречу с воронкой.','Больше всего торнадо в США, на Великих равнинах. Это место называют «Аллеей торнадо».','Торнадо бывают и в России: в 1984 году под Ивановом прошли сильнейшие смерчи в истории страны.','По-русски торнадо называют смерчем, а над водой — водяным смерчем. Летом водяные смерчи нередко видно у побережья Чёрного моря, в том числе у Сочи и Батуми.','Радар видит торнадо по «крючку» на краю грозы и по ветру, который в соседних точках дует в противоположные стороны.']},
  tsunami:{title:'Как идёт цунами',
   intro:'Цунами — волна, которая захватывает всю толщу океана от дна до поверхности. Её рождает землетрясение под водой, оползень или извержение. Посмотри, как она мчится через океан и вырастает у берега.',
   steps:['Под дном океана плиты резко сдвигаются, и участок дна подскакивает на метры вверх.','Над ним поднимается вся вода — на поверхности появляется пологий холм шириной в сотню километров.','Холм расползается волнами. В открытом океане они бегут со скоростью около 700–800 км/ч, но высотой меньше метра.','У берега глубина падает, волна тормозит, задние части нагоняют передние — и она растёт в высоту.','Часто перед волной море отступает от берега. Это сигнал: нужно сразу уходить повыше.'],
@@ -956,7 +957,7 @@ async function pick(id){
   renderSide(id);const tp=TOPICS.find(t=>t.id===id);const host=$('#lab2d');$('#labStat').hidden=true;labelsEl.innerHTML='';labelEls=[];
   if(tp.d3){host.style.display='none';canvas.style.display='block';$('#labCam').style.display='flex';$('#labHint').textContent='Загружаю 3D…';
     const ok=await ensureThree();if(curId!==id)return;
-    if(!ok){cur=null;canvas.style.display='none';$('#labCam').style.display='none';$('#labHint').textContent='3D-модель не загрузилась: нужен интернет и браузер с поддержкой WebGL. Описание и факты — рядом.';return}
+    if(!ok){cur=null;canvas.style.display='none';$('#labCam').style.display='none';$('#labHint').textContent='3D-модель не загрузилась: нужен интернет и браузер с поддержкой WebGL. Описание и факты — рядом.';const ip=side.querySelector('p');if(ip)ip.textContent=INFO[id].intro.replace(/\s*[^.!?]*(Включи «|Крути|Двигай|Переключай)[^.!?]*[.!?]/g,'');return}
     if(cur&&cur.scene)disposeScene(cur.scene);
     cur=id==='hurricane'?buildHurricane(simOpt):id==='volcano'?buildVolcano():id==='tornado'?buildTornado():buildQuake();simOpt=null;
     Object.assign(orb,{th:cur.view.th,ph:cur.view.ph,r:cur.view.r*1.6,tr:cur.view.r,target:cur.view.target.slice()});
