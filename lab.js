@@ -10,7 +10,7 @@ function loadScript(src){return new Promise((res,rej)=>{const s=document.createE
 /* ---------- стили и разметка ---------- */
 const css=`
 .labtabs{margin:14px 0;display:grid!important;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
-.labtabs .lt{flex-direction:column;gap:6px;aspect-ratio:1/1;min-height:0;padding:6px;font-size:13px;font-weight:600;text-align:center;line-height:1.15;hyphens:auto;overflow-wrap:anywhere}
+.labtabs .lt{flex-direction:column;gap:6px;aspect-ratio:1/1;min-height:0;padding:6px;font-size:13px;font-weight:600;text-align:center;line-height:1.15;hyphens:manual}
 @media(max-width:420px){.labtabs{grid-template-columns:repeat(3,minmax(0,1fr))}.labtabs .lt{aspect-ratio:auto;min-height:84px;font-size:12px}}
 .labtabs .lt svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:900px){.labtabs{grid-template-columns:repeat(10,minmax(0,1fr))}}
@@ -45,7 +45,7 @@ const st=document.createElement('style');st.textContent=css;document.head.append
 const TOPICS=[
  {id:'hurricane',t:'Ураган',d3:true,layer:'storm'},
  {id:'volcano',t:'Вулкан',d3:true,layer:'volcano'},
- {id:'quake',t:'Землетрясение',d3:true,layer:'quake'},
+ {id:'quake',t:'Земле\u00ADтрясение',d3:true,layer:'quake'},
  {id:'fire',t:'Пожар',layer:'fire'},
  {id:'flood',t:'Наводнение',layer:'flood'},
  {id:'hail',t:'Гроза и град',layer:null},
